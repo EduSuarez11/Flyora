@@ -1,8 +1,9 @@
 import { Component, signal, ChangeDetectionStrategy, inject } from '@angular/core';
-import { form, FormField, FieldTree, TreeValidationResult, SchemaPathTree, required } from '@angular/forms/signals';
+import { form, FormField, FieldTree, TreeValidationResult, SchemaPathTree, required, FormRoot } from '@angular/forms/signals';
 import { IFormData } from '../../models/IFormData';
 import { AuthService } from '../../controllers/services/AuthService';
 import { StorageGlobal } from '../../../../_shared_/controllers/services/StorageGlobal';
+import { Router } from '@angular/router';
 
 interface ILabelLogin {
   label: string;
@@ -12,7 +13,7 @@ interface ILabelLogin {
 
 @Component({
   selector: 'app-login',
-  imports: [FormField],
+  imports: [FormField, FormRoot],
   templateUrl: './login.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './login.css',
@@ -20,6 +21,8 @@ interface ILabelLogin {
 export class Login {
   private readonly authService = inject(AuthService);
   private storeGlobal = inject(StorageGlobal);
+  private router = inject(Router);
+
   private formDataModel = signal<IFormData>({
     nombre: '',
     apellidos: '',
@@ -47,12 +50,14 @@ export class Login {
           submitted: FieldTree<unknown, string | number>
         }
       ): Promise<TreeValidationResult> => {
-        const { code, message, data } = await this.authService.requestToAuth('Login', { formData: detail.root });
+        const { code, message, data } = await this.authService.requestToAuth('Login', field().value());
+        console.log(code ,message)
         if (code === 0) {
           this.storeGlobal.LoginSession(true);
           this.storeGlobal.SetDataClient(data.client);
-          this.storeGlobal.SetTokens({ accessToken: data.tokens.accessToken, refreshToken: data.tokens.refreshToken });
+          this.storeGlobal.SetTokens({ accessToken: data.accessToken, refreshToken: data.refreshToken });
           field().reset();
+          this.router.navigate(['/']);
           return null;
         } else {
           return { kind: 'RegisterErrorAPI', message }
@@ -67,8 +72,4 @@ export class Login {
       }
     }
   });
-
-  SubmitForm(): void {
-    console.log(this.formDataModel());
-  }
 }
