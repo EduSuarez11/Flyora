@@ -1,9 +1,9 @@
+import dotenv from 'dotenv';
 import express, { Express } from 'express';
 import configurationPipeline from './config_pipeline_express/configurationPipeline';
 import { IConfig } from '../modules/_shared_/models/interfaces/IConfig';
-import { IDbService } from '../modules/_shared_/models/interfaces/IDbService';
 import { MongoService } from '../modules/_shared_/controllers/mongo/MongoService';
-
+dotenv.config();
 
 const configuration:IConfig = {
     port: process.env.PORT || 3000,
@@ -16,7 +16,7 @@ const configuration:IConfig = {
 const server: Express = express();
 const dbService = new MongoService({dbName: configuration.dbName, url: configuration.urlMongodb});
 
-configurationPipeline(server, configuration, dbService)
+configurationPipeline(server, configuration, dbService);
 
 
 server.listen(configuration.port, (error: Error | undefined) => {

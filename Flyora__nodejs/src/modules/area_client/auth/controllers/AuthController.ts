@@ -24,18 +24,20 @@ export class AuthController {
     login(): RequestHandler {
         return async (req: Request, res: Response, next: NextFunction) => {
             try {
-                const { email, password, tokenRecaptcha } = req.body;
-
+                const { email, password } = req.body;
+                
                 const clientFound = await this.dbService.selectOne('clientes', { 'cuenta.email': email });
+                console.log(clientFound)
 
                 if (!clientFound) throw new Error(`Ese usuario con ese email no existe.`);
 
-                if (!clientFound.cuenta.cuentaActiva) throw new Error('Debes activar tu cuenta.');
+                if (!clientFound.cuenta.cuentaActivada) throw new Error('Debes activar tu cuenta.');
 
                 if (!this.passwordService.comparePasswords(password, clientFound.cuenta.password)) throw new Error('Las contraseñas no coinciden.');
 
-                const token = this.jwtService.generateToken({ _id: clientFound._id, email: clientFound.cuenta.email });
-                const response = new ResponseAPI(0, `Has iniciado sesión con éxito`, { token, client: clientFound });
+                const accessToken = this.jwtService.generateToken({ _id: clientFound._id, email: clientFound.cuenta.email });
+                const refreshToken = this.jwtService.generateToken({ _id: clientFound._id, email: clientFound.cuenta.email }, '7d');
+                const response = new ResponseAPI(0, `Has iniciado sesión con éxito`, { client: clientFound, accessToken, refreshToken });
 
                 res.status(200).send(response.toPrimitives());
             } catch (error: unknown) {

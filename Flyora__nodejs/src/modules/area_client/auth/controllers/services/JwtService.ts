@@ -10,8 +10,8 @@ export class JwtService {
         this.expiration = expiration as NonNullable<SignOptions['expiresIn']>;
     }
 
-    generateToken(payload: object): string {
-        return jwt.sign(payload, this.jwtSignature, { expiresIn: this.expiration })
+    generateToken(payload: object, expirationToken?:string): string {
+        return jwt.sign(payload, this.jwtSignature, { expiresIn: expirationToken as NonNullable<SignOptions['expiresIn']> || this.expiration })
     }
 
     verifyToken(token: string): JwtPayload | string {

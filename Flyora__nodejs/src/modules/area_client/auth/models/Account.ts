@@ -1,5 +1,3 @@
-import { PasswordEncryptedService } from "../controllers/services/PasswordEncryptedService";
-
 export interface IAccount {
     email: string;
     password: string | null;
