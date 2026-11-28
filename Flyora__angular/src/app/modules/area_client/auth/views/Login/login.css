@@ -191,6 +191,10 @@
 
 /* Espacio reservado para el recaptcha que se añadirá después. */
 .auth__recaptcha {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem; 
+  margin-bottom: 1rem;
   min-height: 78px;
 }
 

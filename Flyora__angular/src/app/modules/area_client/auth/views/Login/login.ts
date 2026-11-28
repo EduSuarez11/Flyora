@@ -1,9 +1,10 @@
-import { Component, signal, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy, inject, viewChild, ElementRef, Signal } from '@angular/core';
 import { form, FormField, FieldTree, TreeValidationResult, SchemaPathTree, required, FormRoot } from '@angular/forms/signals';
 import { IFormData } from '../../models/IFormData';
 import { AuthService } from '../../controllers/services/AuthService';
 import { StorageGlobal } from '../../../../_shared_/controllers/services/StorageGlobal';
 import { Router } from '@angular/router';
+import { RecaptchaService } from '../../controllers/services/RecaptchaService';
 
 interface ILabelLogin {
   label: string;
@@ -20,8 +21,11 @@ interface ILabelLogin {
 })
 export class Login {
   private readonly authService = inject(AuthService);
+  private readonly recaptchaService = inject(RecaptchaService);
   private storeGlobal = inject(StorageGlobal);
   private router = inject(Router);
+  divRecaptcha: Signal<ElementRef<HTMLElement> | undefined> = viewChild<ElementRef<HTMLElement>>('recaptchaLogin');
+  idWidgetRecaptcha: number = 0;
 
   private formDataModel = signal<IFormData>({
     nombre: '',
@@ -38,9 +42,14 @@ export class Login {
     { label: 'Contraseña', id: 'password', placeholder: 'Introduce tu contraseña' },
   ];
 
+
+  ngOnInit() {
+    this.idWidgetRecaptcha = this.recaptchaService.showRecaptcha(this.divRecaptcha);
+  }
+
   loginForm = form(this.formDataModel, (schema: SchemaPathTree<IFormData>) => {
-    required(schema.email, {message: 'El email es obligatorio.'});
-    required(schema.password, {message: 'La contraseña es obligatoria.'});
+    required(schema.email, { message: 'El email es obligatorio.' });
+    required(schema.password, { message: 'La contraseña es obligatoria.' });
   }, {
     submission: {
       action: async (
@@ -50,8 +59,10 @@ export class Login {
           submitted: FieldTree<unknown, string | number>
         }
       ): Promise<TreeValidationResult> => {
+        const tokenRecaptcha = (window as any).grecaptcha.enterprise.getResponse(this.idWidgetRecaptcha);
+        this.formDataModel.update(oldData => ({ ...oldData, tokenRecaptcha }))
         const { code, message, data } = await this.authService.requestToAuth('Login', field().value());
-        console.log(code ,message)
+        console.log(code, message)
         if (code === 0) {
           this.storeGlobal.LoginSession(true);
           this.storeGlobal.SetDataClient(data.client);

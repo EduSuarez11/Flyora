@@ -1,8 +1,9 @@
-import { Component, signal, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy, inject, viewChild, ElementRef, Signal } from '@angular/core';
 import { email, FieldTree, form, FormField, maxLength, minLength, required, TreeValidationResult, validate, FormRoot } from '@angular/forms/signals';
 import { IFormData } from '../../models/IFormData';
 import { AuthService } from '../../controllers/services/AuthService';
 import { StorageGlobal } from '../../../../_shared_/controllers/services/StorageGlobal';
+import { RecaptchaService } from '../../controllers/services/RecaptchaService';
 
 interface IValidatePassword {
   minuscula: boolean;
@@ -21,6 +22,9 @@ interface IValidatePassword {
 export class Registro {
   private readonly authService = inject(AuthService);
   private storeGlobal = inject(StorageGlobal);
+  private recaptchaService = inject(RecaptchaService);
+  idWidgetRecaptcha: number = 0
+  recaptchaRegister: Signal<ElementRef<HTMLElement> | undefined> = viewChild<ElementRef<HTMLElement>>('recaptchaRegister')
 
   private formDataModel = signal<IFormData>({
     nombre: '',
@@ -31,6 +35,10 @@ export class Registro {
     ageAndConditions: false,
     tokenRecaptcha: '',
   });
+
+  ngOnInit() {
+    this.idWidgetRecaptcha = this.recaptchaService.showRecaptcha(this.recaptchaRegister);
+  }
 
   registerForm = form(this.formDataModel, (schema) => {
     required(schema.nombre, { message: 'El nombre es obligatorio.' });
