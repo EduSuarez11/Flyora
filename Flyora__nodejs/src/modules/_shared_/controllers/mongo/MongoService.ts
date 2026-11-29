@@ -1,4 +1,4 @@
-import { Document, Filter, WithId, UpdateFilter, DeleteResult, MongoClient, Db, Collection } from 'mongodb';
+import { Document, Filter, WithId, UpdateFilter, DeleteResult, MongoClient, Db, Collection, UpdateResult } from 'mongodb';
 //import {  } from 'mongoose';
 import { IDbService } from '../../models/interfaces/IDbService';
 
@@ -56,7 +56,7 @@ export class MongoService implements IDbService {
             throw new Error('Error en el Servicio de MongoDB (Agregar)');
         }
     }
-    async updateOne<T extends Document = Document>(tableOrCollection: string, query: Filter<T>, update: UpdateFilter<T>): Promise<UpdateFilter<T> | null> {
+    async updateOne<T extends Document = Document>(tableOrCollection: string, query: Filter<T>, update: UpdateFilter<T>): Promise<UpdateResult<T> | null> {
         try {
             await this.client.connect();
             const db = this.client.db(this.dbName);

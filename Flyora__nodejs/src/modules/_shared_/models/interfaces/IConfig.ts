@@ -4,4 +4,8 @@ export interface IConfig {
     dbName: string | undefined;
     jwtSecret: string |undefined;
     jwtExpiresIn: string | undefined;
+    recaptchaAPIKey: string | undefined;
+    recaptchaSiteKey: string | undefined;
+    mailjetAPIKey: string | undefined;
+    mailjetSecretKey: string | undefined;
 }

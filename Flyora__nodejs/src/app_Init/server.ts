@@ -10,7 +10,11 @@ const configuration:IConfig = {
     urlMongodb: process.env.URL_MONGODB,
     dbName: process.env.DBNAME,
     jwtSecret: process.env.JWT_SIGNATURE_SECRET,
-    jwtExpiresIn: process.env.JWT_EXPIRES_IN || '1h'
+    jwtExpiresIn: process.env.JWT_EXPIRES_IN || '1h',
+    recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY,
+    recaptchaAPIKey: process.env.RECAPTCHA_API_KEY,
+    mailjetAPIKey: process.env.MAILJET_API_KEY,
+    mailjetSecretKey: process.env.MAILJET_SECRET_KEY,
 }
 
 const server: Express = express();

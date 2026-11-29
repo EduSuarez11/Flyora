@@ -10,10 +10,14 @@ export function routerClient(config: IConfig, dbService: MongoService)  {
         {
             jwtSignature: config.jwtSecret as string, 
             jwtExpiresIn: config.jwtExpiresIn as string, 
+            recaptchaAPIKey: config.recaptchaAPIKey as string,
+            recaptchaSiteKey: config.recaptchaSiteKey as string,
+            mailjetAPIKey: config.mailjetAPIKey as string,
+            mailjetSecretKey: config.mailjetSecretKey as string
         }
     )
 
-
+    router.get('/ActivateAccount', authController.activateAccount());
     router.post('/Register', authController.register());
     router.post('/Login', authController.login());
 
