@@ -1,4 +1,4 @@
-import { Component, signal, ChangeDetectionStrategy, inject, viewChild, ElementRef, Signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy, inject, viewChild, ElementRef, Signal, WritableSignal } from '@angular/core';
 import { email, FieldTree, form, FormField, maxLength, minLength, required, TreeValidationResult, validate, FormRoot } from '@angular/forms/signals';
 import { IFormData } from '../../models/IFormData';
 import { AuthService } from '../../controllers/services/AuthService';
@@ -23,6 +23,7 @@ export class Registro {
   private readonly authService = inject(AuthService);
   private storeGlobal = inject(StorageGlobal);
   private recaptchaService = inject(RecaptchaService);
+  messageRegister: WritableSignal<string | null> = signal<string | null>(null);
   idWidgetRecaptcha: number = 0
   recaptchaRegister: Signal<ElementRef<HTMLElement> | undefined> = viewChild<ElementRef<HTMLElement>>('recaptchaRegister')
 
@@ -96,10 +97,13 @@ export class Registro {
             submitted: FieldTree<unknown, string | number>
           }
         ): Promise<TreeValidationResult> => {
+          const tokenRecaptcha = (window as any).grecaptcha.enterprise.getResponse(this.idWidgetRecaptcha);
+          this.formDataModel.update(oldData =>({...oldData, tokenRecaptcha }));
+          
           const {code, message, data} = await this.authService.requestToAuth('Register', {formData: detail.root});
           if (code === 0) {
             // TODO email para activar cuenta
-            
+            this.messageRegister.set(message);
             field().reset();
             return null; 
           } else {

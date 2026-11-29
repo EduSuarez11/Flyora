@@ -226,6 +226,26 @@
   cursor: pointer;
 }
 
+.auth__success {
+  margin: 0;
+  color: #21cc7c;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.auth__error {
+  margin: 0;
+  color: #ef4444;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-bottom: 1.2rem;
+}
+
+.auth__error p {
+  margin: 0;
+}
+
+
 .auth__checkbox-input::before {
   content: "";
   width: 0.65rem;

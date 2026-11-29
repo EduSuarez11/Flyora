@@ -3,8 +3,10 @@ import { form, FormField, FieldTree, TreeValidationResult, SchemaPathTree, requi
 import { IFormData } from '../../models/IFormData';
 import { AuthService } from '../../controllers/services/AuthService';
 import { StorageGlobal } from '../../../../_shared_/controllers/services/StorageGlobal';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { RecaptchaService } from '../../controllers/services/RecaptchaService';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 
 interface ILabelLogin {
   label: string;
@@ -24,8 +26,20 @@ export class Login {
   private readonly recaptchaService = inject(RecaptchaService);
   private storeGlobal = inject(StorageGlobal);
   private router = inject(Router);
+  routeActivate = inject(ActivatedRoute);
   divRecaptcha: Signal<ElementRef<HTMLElement> | undefined> = viewChild<ElementRef<HTMLElement>>('recaptchaLogin');
   idWidgetRecaptcha: number = 0;
+
+  readonly activated = toSignal(
+    this.routeActivate.queryParamMap.pipe(
+      map(queryParams => {
+        const value: string | null = queryParams.get('activated');
+        return value === 'true' ? true : value === 'false' ? false : null;
+      })
+    ),
+    { initialValue: null },
+  );
+  
 
   private formDataModel = signal<IFormData>({
     nombre: '',

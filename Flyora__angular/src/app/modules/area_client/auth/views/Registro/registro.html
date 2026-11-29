@@ -4,6 +4,9 @@
       <header class="auth__header">
         <h1 class="auth__title">Crea tu cuenta</h1>
         <p class="auth__subtitle">Regístrate para reservar tus próximos viajes y alojamientos.</p>
+        @if (messageRegister()) {
+          <div class="auth__success">{{messageRegister()}}</div>
+        }
       </header>
 
       <form class="auth__form" method="post" [formRoot]="registerForm">

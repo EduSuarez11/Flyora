@@ -31,6 +31,17 @@
         <p class="auth__subtitle">Introduce tus datos para acceder a tu cuenta.</p>
       </header>
 
+      @if(loginForm().errors().filter(error => error.kind === 'RegisterErrorAPI')[0]?.message) {
+        <div class="auth__error auth__error--checkbox">{{loginForm().errors().filter(error => error.kind === 'RegisterErrorAPI')[0]?.message}}</div>
+      }
+      
+      @if (activated() !== null) {
+        @if (activated()) {
+          <div class="auth__success">Cuenta activada con éxito.</div>
+        } @else {
+          <div class="auth__error">No se pudo activar la cuenta.</div>
+        }
+      }
 
       <form class="auth__form" method="post" [formRoot]="loginForm">
 
