@@ -1,9 +1,10 @@
 import { Routes } from "@angular/router";
+import { Home } from "../../home/views/home";
 
 export const portalRoutes: Routes = [
-    { path: '', redirectTo: 'Portal', pathMatch: 'full' },
+    { path: '', redirectTo: 'Portal', pathMatch: 'full'},
     {
-        path: 'Portal', loadComponent: () => import('../views/Layout/layout').then(m => m.Layout), children: [
+        path: 'Portal', component: Home, children: [
             
         ]
     }
