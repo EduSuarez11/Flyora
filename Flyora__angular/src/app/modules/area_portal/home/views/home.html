@@ -1,0 +1,375 @@
+<div class="home">
+  <!-- Menú móvil: se abre y cierra solo con CSS, sin lógica. -->
+  <input class="home__menu-toggle" type="checkbox" id="home-menu" />
+  <label class="home__menu-button" for="home-menu" aria-label="Abrir menú">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </label>
+  <label class="home__menu-backdrop" for="home-menu" aria-hidden="true"></label>
+
+  <aside class="home__sidebar">
+    <nav class="home__nav" aria-label="Navegación principal">
+     <nav class="home__nav">
+      @for (item of fieldsDashboard; track item.label) {
+        <a class="home__nav-link" [class.home__nav-link--active]="item.active" [href]="item.href" [attr.aria-current]="item.active ? 'page' : null">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            @for (element of item.icon.elements; track $index) {
+              @switch (element.type) {
+                @case ('path') { <path [attr.d]="element.d" /> }
+
+                @case ('rect') { <rect [attr.x]="element.x" [attr.y]="element.y" [attr.width]="element.width" [attr.height]="element.height" [attr.rx]="element.rx"/>}
+
+                @case ('circle') { <circle [attr.cx]="element.cx" [attr.cy]="element.cy" [attr.r]="element.r"/> }
+              }
+            }
+          </svg> {{item.label}}
+        </a>
+      }
+      </nav>
+    </nav>
+
+    <div class="home__promo">
+      <h2 class="home__promo-title">Tu próxima aventura<br />está más cerca</h2>
+      <p class="home__promo-text">Ofertas exclusivas y ventajas para socios.</p>
+      <a class="home__promo-button" href="#">Explorar ahora</a>
+    </div>
+
+    <a class="home__help" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2v1zM20 14a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2v1zM18 16a4 4 0 0 1-4 4h-2" /></svg>
+      <span class="home__help-text">
+        <strong>¿Necesitas ayuda?</strong>
+        <small>Atención 24/7</small>
+      </span>
+      <svg class="home__help-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+    </a>
+  </aside>
+
+  <div class="home__main">
+    <section class="home__hero" aria-label="Busca tu próximo viaje">
+      <div class="home__hero-content">
+        <p class="home__hero-eyebrow">Descubre el mundo</p>
+        <h1 class="home__hero-title">Sueña. Reserva. Viaja.</h1>
+        <p class="home__hero-text">Encuentra los mejores vuelos, hoteles y experiencias para tu próxima aventura.</p>
+      </div>
+      <div class="home__hero-dots" aria-hidden="true">
+        <span class="home__dot home__dot--active"></span>
+        <span class="home__dot"></span>
+        <span class="home__dot"></span>
+        <span class="home__dot"></span>
+      </div>
+
+      <div class="home__booking">
+        <div class="home__tabs" aria-label="Tipo de búsqueda">
+          <a class="home__tab home__tab--active" href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" /></svg>
+            Vuelos
+          </a>
+          <a class="home__tab" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 14h18" /></svg>
+            Hoteles
+          </a>
+          <a class="home__tab" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 3 7v10l9 4 9-4V7l-9-4zM3 7l9 4 9-4" /></svg>
+            Paquetes
+          </a>
+        </div>
+
+        @if (activeDropdown()) {
+          <div class="home__dropdown-overlay" (click)="close()"></div>
+        }
+
+        <div class="home__filters">
+          <div class="home__filter-wrap">
+            <div class="home__filter" (click)="openDropdown('desde')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              <span class="home__filter-text">
+                <small>Desde</small>
+                <input
+                  class="home__filter-input"
+                  type="text"
+                  placeholder="Origen"
+                  [value]="from()"
+                  (input)="onCityInput('desde', $event)"
+                  (focus)="openDropdown('desde')"
+                  aria-label="Ciudad de origen"
+                />
+              </span>
+              <svg class="home__filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </div>
+            @if (activeDropdown() === 'desde') {
+              <div class="home__dropdown home__dropdown--ciudades">
+                @for (ciudad of citiesFrom(); track ciudad.id) {
+                  <button class="home__option" type="button" (click)="chooseCity('desde', ciudad)">
+                    <span>{{ ciudad.city }}</span><span class="home__option-code">{{ ciudad.iso3 }}</span>
+                  </button>
+                } 
+              </div>
+            }@else {
+                  <p class="home__dropdown-empty">No hay ciudades que coincidan.</p>
+                }
+          </div>
+
+          <div class="home__filter-wrap">
+            <div class="home__filter" (click)="openDropdown('hasta')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              <span class="home__filter-text">
+                <small>Hasta</small>
+                <input
+                  class="home__filter-input"
+                  type="text"
+                  placeholder="Destino"
+                  [value]="to()"
+                  (input)="onCityInput('hasta', $event)"
+                  (focus)="openDropdown('hasta')"
+                  aria-label="Ciudad de destino"
+                />
+              </span>
+              <svg class="home__filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </div>
+            @if (activeDropdown() === 'hasta') {
+              <div class="home__dropdown home__dropdown--ciudades">
+                @for (ciudad of citiesTo(); track ciudad.id) {
+                  <button class="home__option" type="button" (click)="chooseCity('hasta', ciudad)">
+                    <span>{{ ciudad.city }}</span><span class="home__option-code">{{ ciudad.iso3 }}</span>
+                  </button>
+                } 
+              </div>
+            } @else {
+                  <p class="home__dropdown-empty">No hay ciudades que coincidan.</p>
+                }
+          </div>
+
+          <div class="home__filter-wrap">
+            <div class="home__filter" (click)="openDropdown('salida')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+              <span class="home__filter-text"><small>Salida</small><strong>{{ textExit() }}</strong></span>
+              <svg class="home__filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </div>
+            @if (activeDropdown() === 'salida') {
+              <div class="home__dropdown home__dropdown--calendario">
+                <div class="home__calendario-head">
+                  <button type="button" (click)="previousMonth()" aria-label="Mes anterior">‹</button>
+                  <strong>{{ monthVisible() }}</strong>
+                  <button type="button" (click)="nextMonth()" aria-label="Mes siguiente">›</button>
+                </div>
+                <div class="home__calendario-grid">
+                  @for (dia of dias_semana; track dia) {
+                    <span class="home__dia-label">{{ dia }}</span>
+                  }
+                  @for (indice of emptyBoxes(); track indice) {
+                    <span class="home__dia home__dia--vacio"></span>
+                  }
+                  @for (dia of dayOfTheMonth(); track dia) {
+                    <button class="home__dia" type="button" (click)="selectDay(dia)">{{ dia }}</button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <div class="home__filter-wrap">
+            <div class="home__filter" (click)="openDropdown('regreso')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+              <span class="home__filter-text"><small>Regreso</small><strong>{{ textReturn() }}</strong></span>
+              <svg class="home__filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </div>
+            @if (activeDropdown() === 'regreso') {
+              <div class="home__dropdown home__dropdown--calendario">
+                <div class="home__calendario-head">
+                  <button type="button" (click)="previousMonth()" aria-label="Mes anterior">‹</button>
+                  <strong>{{ monthVisible() }}</strong>
+                  <button type="button" (click)="nextMonth()" aria-label="Mes siguiente">›</button>
+                </div>
+                <div class="home__calendario-grid">
+                  @for (dia of dias_semana; track dia) {
+                    <span class="home__dia-label">{{ dia }}</span>
+                  }
+                  @for (indice of emptyBoxes(); track indice) {
+                    <span class="home__dia home__dia--vacio"></span>
+                  }
+                  @for (dia of dayOfTheMonth(); track dia) {
+                    <button class="home__dia" type="button" [disabled]="dayDisabled(dia)" (click)="selectDay(dia)">{{ dia }}</button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <div class="home__filter-wrap">
+            <div class="home__filter" (click)="openDropdown('pasajeros')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+              <span class="home__filter-text"><small>Pasajeros</small><strong>{{ passengerSummary() }} pasajero/s @if(pet()) {+ mascota}</strong></span>
+              <svg class="home__filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </div>
+            @if (activeDropdown() === 'pasajeros') {
+              <div class="home__dropdown home__dropdown--pasajeros">
+                @for (tipo of tiposPasajeros; track tipo.clave) {
+                  <div class="home__pasajero-fila">
+                    <span class="home__pasajero-texto"><strong>{{ tipo.nombre }}</strong><small>{{ tipo.detalle }}</small></span>
+                    <span class="home__contador">
+                      <button type="button" [disabled]="!canChange(tipo.clave, -1)" (click)="changePassengers(tipo.clave, -1)" aria-label="Quitar">−</button>
+                      <span>{{ passingValue(tipo.clave) }}</span>
+                      <button type="button" [disabled]="!canChange(tipo.clave, 1)" (click)="changePassengers(tipo.clave, 1)" aria-label="Añadir">+</button>
+                    </span>
+                  </div>
+                }
+                <label class="home__mascota">
+                  <input type="checkbox" [checked]="pet()" (change)="pet.set($event.target.checked)" />
+                  Viajo con mascota
+                </label>
+              </div>
+            }
+          </div>
+
+          <a class="home__search-button" href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" /></svg>
+            Buscar vuelos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="home__columns">
+      <div class="home__primary">
+        <section class="home__quick" aria-label="Accesos rápidos">
+          <a class="home__quick-card" href="#">
+            <span class="home__quick-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" /></svg>
+            </span>
+            <span class="home__quick-text"><strong>Mejores ofertas de vuelos</strong><small>Ahorra hasta un 40% en tu próximo vuelo.</small></span>
+            <svg class="home__quick-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </a>
+          <a class="home__quick-card" href="#">
+            <span class="home__quick-icon home__quick-icon--violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 14h18" /></svg>
+            </span>
+            <span class="home__quick-text"><strong>Hoteles mejor valorados</strong><small>Quédate donde quieras.</small></span>
+            <svg class="home__quick-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </a>
+          <a class="home__quick-card" href="#">
+            <span class="home__quick-icon home__quick-icon--cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 3 7v10l9 4 9-4V7l-9-4zM3 7l9 4 9-4" /></svg>
+            </span>
+            <span class="home__quick-text"><strong>Paquetes seleccionados</strong><small>Más experiencias, menos esfuerzo.</small></span>
+            <svg class="home__quick-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </a>
+        </section>
+
+        <section class="home__section" aria-labelledby="destinos-title">
+          <div class="home__section-head">
+            <h2 class="home__section-title" id="destinos-title">Destinos populares</h2>
+            <a class="home__section-link" href="#">Ver todo</a>
+          </div>
+          <div class="home__destinations">
+            <a class="home__destination home__destination--santorini" href="#">
+              <span class="home__badge">Mejor valorado</span>
+              <span class="home__destination-bottom">
+                <span class="home__destination-place">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                  <span><strong>Santorini</strong><small>Grecia</small></span>
+                </span>
+                <span class="home__destination-foot"><span>Desde <strong>$624</strong></span><span class="home__rating">★ 4.9</span></span>
+              </span>
+              <span class="home__destination-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="home__destination home__destination--tokio" href="#">
+              <span class="home__badge home__badge--orange">En tendencia</span>
+              <span class="home__destination-bottom">
+                <span class="home__destination-place">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                  <span><strong>Tokio</strong><small>Japón</small></span>
+                </span>
+                <span class="home__destination-foot"><span>Desde <strong>$812</strong></span><span class="home__rating">★ 4.8</span></span>
+              </span>
+              <span class="home__destination-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="home__destination home__destination--paris" href="#">
+              <span class="home__badge home__badge--green">Mejor precio</span>
+              <span class="home__destination-bottom">
+                <span class="home__destination-place">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                  <span><strong>París</strong><small>Francia</small></span>
+                </span>
+                <span class="home__destination-foot"><span>Desde <strong>$698</strong></span><span class="home__rating">★ 4.9</span></span>
+              </span>
+              <span class="home__destination-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="home__destination home__destination--bali" href="#">
+              <span class="home__badge home__badge--blue">Popular</span>
+              <span class="home__destination-bottom">
+                <span class="home__destination-place">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                  <span><strong>Bali</strong><small>Indonesia</small></span>
+                </span>
+                <span class="home__destination-foot"><span>Desde <strong>$553</strong></span><span class="home__rating">★ 4.8</span></span>
+              </span>
+              <span class="home__destination-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="home__section" aria-labelledby="vuelos-title">
+          <div class="home__section-head">
+            <h2 class="home__section-title" id="vuelos-title">Vuelos recomendados</h2>
+            <a class="home__section-link" href="#">Ver todo</a>
+          </div>
+          <div class="home__flights">
+            <article class="home__flight">
+              <div class="home__flight-head"><span class="home__airline home__airline--emirates">E</span><span>Emirates</span></div>
+              <p class="home__flight-route">JFK → DXB</p>
+              <p class="home__flight-time">10:25 PM – 6:40 PM (+1)</p>
+              <div class="home__flight-foot"><strong>$748</strong><a href="#">Reservar</a></div>
+            </article>
+            <article class="home__flight">
+              <div class="home__flight-head"><span class="home__airline home__airline--qatar">Q</span><span>Qatar Airways</span></div>
+              <p class="home__flight-route">LAX → DOH</p>
+              <p class="home__flight-time">11:50 PM – 7:20 PM (+1)</p>
+              <div class="home__flight-foot"><strong>$692</strong><a href="#">Reservar</a></div>
+            </article>
+            <article class="home__flight">
+              <div class="home__flight-head"><span class="home__airline home__airline--delta">D</span><span>Delta Air Lines</span></div>
+              <p class="home__flight-route">JFK → CDG</p>
+              <p class="home__flight-time">8:40 PM – 10:25 AM (+1)</p>
+              <div class="home__flight-foot"><strong>$654</strong><a href="#">Reservar</a></div>
+            </article>
+            <article class="home__flight">
+              <div class="home__flight-head"><span class="home__airline home__airline--british">B</span><span>British Airways</span></div>
+              <p class="home__flight-route">LHR → SIN</p>
+              <p class="home__flight-time">9:15 PM – 5:50 PM (+1)</p>
+              <div class="home__flight-foot"><strong>$721</strong><a href="#">Reservar</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="home__benefits" aria-label="Por qué elegir Flyora">
+          <strong>¿Por qué elegir Flyora?</strong>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4z" /><path d="m9 12 2 2 4-4" /></svg><span><b>Reserva segura</b><small>Pago 100% seguro.</small></span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2v1zM20 14a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2v1z" /></svg><span><b>Soporte 24/7</b><small>Estamos aquí siempre.</small></span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 1.5 5 4a2.5 2.5 0 0 1-5 0M12 6v12" /></svg><span><b>Mejor precio</b><small>Garantizado.</small></span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3z" /></svg><span><b>La confianza de 1M+ viajeros</b><small>Reseñas verificadas.</small></span></span>
+        </section>
+      </div>
+
+      <aside class="home__side" aria-label="Ofertas destacadas">
+        <a class="home__side-card home__side-card--bali" href="#">
+          <span class="home__side-badge">Oferta por tiempo limitado</span>
+          <span class="home__side-body">
+            <strong>Escapada a Bali</strong>
+            <small>Vuelos + Hotel + Traslados</small>
+            <span class="home__side-price"><span>Desde <b>$899</b></span><del>$1,299</del></span>
+            <span class="home__side-tags"><span>7 días</span><span>4 estrellas</span><span>Traslados</span></span>
+          </span>
+          <span class="home__side-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="home__side-card home__side-card--avion" href="#">
+          <span class="home__side-body">
+            <strong>Vuela más lejos,<br />vive más completo</strong>
+            <small>Tu próxima aventura empieza aquí.</small>
+            <span class="home__side-cta">Gran oferta</span>
+          </span>
+        </a>
+      </aside>
+    </div>
+  </div>
+</div>
