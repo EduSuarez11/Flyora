@@ -4,4 +4,6 @@ export interface IConfig {
     dbName: string | undefined;
     jwtSecret: string |undefined;
     jwtExpiresIn: string | undefined;
+    clientId: string | undefined;
+    clientSecret: string | undefined;
 }

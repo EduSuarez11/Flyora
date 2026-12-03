@@ -13,5 +13,5 @@ export default function configPipeline(server: Express, config: IConfig, dbServi
         credentials: true
     }));
 
-    server.use('/api/cityApi', routerCity(dbService))
+    server.use('/api/cityApi', routerCity(dbService, config))
 }

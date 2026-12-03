@@ -11,6 +11,8 @@ const configuration:IConfig = {
     dbName: process.env.DBNAME,
     jwtSecret: process.env.JWT_SIGNATURE_SECRET,
     jwtExpiresIn: process.env.JWT_EXPIRES_IN || '1h',
+    clientId: process.env.CLIENT_ID,
+    clientSecret: process.env.CLIENT_SECRET
 }
 
 const server: Express = express();
