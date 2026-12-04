@@ -14,7 +14,7 @@ export class CityController {
         return async (req: Request, res: Response, next: NextFunction) => {
             try {
                 const cities = await this.dbService.selectMany('ciudades', {});
-                res.status(200).send(new ResponseAPI(0, 'Ciudades obtenidas correctamente.', cities).toPrimitives());
+                res.status(200).send(new ResponseAPI(0, 'Ciudades obtenidas correctamente.', {cities}).toPrimitives());
             } catch (error: unknown) {
                 const response = new ResponseAPI(1, `${errorMessage(error)}`, null);
                 res.status(200).send(response.toPrimitives());

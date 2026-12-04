@@ -15,6 +15,7 @@ export function routerCity(dbService: MongoService, config: IConfig) {
         clientSecret: config.clientSecret as string
     })
 
+    router.post('/GetAccessToken', authController.getAccessToken());
     router.get('/AllCities', authController.verifyAccessToken(), cityController.getAllCities());
 
     return router;
