@@ -28,10 +28,12 @@ export class AuthController {
                 if (!req.headers['authorization']) throw new Error('Requiere incluir clientId y clientSecret para obtener el token');
                 if (!req.headers['authorization']?.startsWith('Basic ')) throw new Error('El tipo de autorizacion debe ser Basic');
 
-                const [client_id, clientSecret] = [...Buffer.from(`${this.clientId}:${this.clientSecret}`).toString()];
+                const basicAuthorization = req.headers['authorization'].split(' ')[1] as string;
 
-                if (this.clientId !== client_id || this.clientSecret !== clientSecret) throw new Error('Autorizacion incorrecta');
-                if (!request || request !== 'accessToken') throw new Error('Requiere enviar un cuerpo en la solicitud')
+                const [client_id, clientSecret] = [...Buffer.from(basicAuthorization, 'base64').toString().split(':')];
+
+                if (this.clientId !== client_id || this.clientSecret !== clientSecret) throw new Error('Autorizacion de cliente incorrecta');
+                if (!request || request !== 'accessToken') throw new Error('La solicitud es incorrecta');
 
                 const accessToken = this.jwtService.generateToken({ clientSecret: this.clientSecret, ip: req.ip, idjwt: new ObjectId(), fechaAccess: new Date(Date.now()).getTime() }, '15min');
 
