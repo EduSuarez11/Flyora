@@ -13,13 +13,17 @@ export function routerClient(config: IConfig, dbService: MongoService)  {
             recaptchaAPIKey: config.recaptchaAPIKey as string,
             recaptchaSiteKey: config.recaptchaSiteKey as string,
             mailjetAPIKey: config.mailjetAPIKey as string,
-            mailjetSecretKey: config.mailjetSecretKey as string
-        }
+            mailjetSecretKey: config.mailjetSecretKey as string,
+            urlCityApi: config.urlCityApi as string,
+            keyCityApi: config.keyCityApi as string
+        },
+        
     )
 
     router.get('/ActivateAccount', authController.activateAccount());
     router.post('/Register', authController.register());
     router.post('/Login', authController.login());
+    router.get('/GetAccessToken', authController.getAccessTokenCityApi());
 
     return router;
 }

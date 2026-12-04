@@ -15,6 +15,8 @@ const configuration:IConfig = {
     recaptchaAPIKey: process.env.RECAPTCHA_API_KEY,
     mailjetAPIKey: process.env.MAILJET_API_KEY,
     mailjetSecretKey: process.env.MAILJET_SECRET_KEY,
+    urlCityApi: process.env.URL_CITY_API,
+    keyCityApi: process.env.KEY_CITY_API
 }
 
 const server: Express = express();

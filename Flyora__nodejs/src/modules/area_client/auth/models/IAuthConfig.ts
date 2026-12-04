@@ -5,4 +5,6 @@ export interface IAuthConfig {
     recaptchaAPIKey: string;
     mailjetAPIKey: string;
     mailjetSecretKey: string;
+    urlCityApi: string;
+    keyCityApi: string
 }

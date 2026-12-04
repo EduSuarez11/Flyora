@@ -8,4 +8,6 @@ export interface IConfig {
     recaptchaSiteKey: string | undefined;
     mailjetAPIKey: string | undefined;
     mailjetSecretKey: string | undefined;
+    urlCityApi: string | undefined;
+    keyCityApi: string | undefined;
 }

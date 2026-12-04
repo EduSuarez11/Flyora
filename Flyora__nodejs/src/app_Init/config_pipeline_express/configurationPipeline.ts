@@ -3,6 +3,7 @@ import cors from 'cors';
 import { IConfig } from '../../modules/_shared_/models/interfaces/IConfig';
 import { routerClient } from '../../modules/area_client/_shared_/controllers/routerClient';
 import { MongoService } from '../../modules/_shared_/controllers/mongo/MongoService';
+import routerPortal from '../../modules/area_portal/_shared_/controllers/routerPortal';
 
 export default function configPipeline(server: Express, config: IConfig, dbService: MongoService) {
     server.use(express.json());
@@ -13,6 +14,6 @@ export default function configPipeline(server: Express, config: IConfig, dbServi
         credentials: true
     }));
 
-    //server.use('/api/Portal')
-    server.use('/api/Client', routerClient(config, dbService))
+    server.use('/api/Client', routerClient(config, dbService));
+    server.use('/api/Portal', routerPortal(config, dbService));
 }
