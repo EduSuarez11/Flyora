@@ -10,6 +10,7 @@ import { Client } from "../../_shared_/models/Client";
 import { RecaptchaService } from "./services/RecaptchaService";
 import { MailjetService } from "../../../_shared_/controllers/services/MailjetService";
 import { JwtPayload } from "jsonwebtoken";
+import { FetchExternalService } from "../../../_shared_/controllers/services/FetchExternalService";
 
 export class AuthController {
 
@@ -18,13 +19,15 @@ export class AuthController {
     private readonly jwtService: JwtService;
     private readonly recaptchaService: RecaptchaService;
     private readonly mailjetService: MailjetService;
+    private readonly fetchExternalService: FetchExternalService;
 
-    constructor(dbService: IDbService, { jwtSignature, jwtExpiresIn, recaptchaSiteKey, recaptchaAPIKey, mailjetAPIKey, mailjetSecretKey }: IAuthConfig) {
+    constructor(dbService: IDbService, { jwtSignature, jwtExpiresIn, recaptchaSiteKey, recaptchaAPIKey, mailjetAPIKey, mailjetSecretKey, urlCityApi, keyCityApi }: IAuthConfig, ) {
         this.dbService = dbService;
         this.passwordService = new PasswordEncryptedService();
         this.jwtService = new JwtService(jwtSignature, jwtExpiresIn);
         this.recaptchaService = new RecaptchaService({ recaptchaSiteKey, recaptchaAPIKey });
         this.mailjetService = new MailjetService({ mailjetAPIKey, mailjetSecretKey });
+        this.fetchExternalService = new FetchExternalService(urlCityApi, keyCityApi);
     }
 
 
@@ -135,6 +138,22 @@ export class AuthController {
             } catch (error) {
                 console.log(`Error al activar cuenta de cliente: ${error}`);
                 res.redirect(`${process.env.URL_FRONT}/auth/Login?activated=false`);
+            }
+        }
+    }
+
+    getAccessTokenCityApi(): RequestHandler {
+        return async (req: Request, res: Response, next: NextFunction) => {
+            try {
+                const { request } = req.body;
+
+                const { code, message, data } = await this.fetchExternalService.getAccessToken(request);
+
+                if (code !== 0) throw new Error(message);
+
+                res.status(200).send(new ResponseAPI(0, 'Token de acceso obtenido.', { accessToken: data.accessToken }).toPrimitives());
+            } catch (error: unknown) {
+                res.status(200).send(new ResponseAPI(3, errorMessage(error), null).toPrimitives());
             }
         }
     }
