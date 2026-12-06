@@ -25,19 +25,19 @@ export class AuthController {
         return (req: Request, res: Response, next: NextFunction) => {
             try {
                 const { request } = req.body;
-                if (!req.headers['authorization']) throw new Error('Requiere incluir clientId y clientSecret para obtener el token');
-                if (!req.headers['authorization']?.startsWith('Basic ')) throw new Error('El tipo de autorizacion debe ser Basic');
 
-                const basicAuthorization = req.headers['authorization'].split(' ')[1] as string;
+                if (!req.headers['x-basic-authorization']) throw new Error('Requiere incluir clientId y clientSecret para obtener el token');
+                if (!req.headers['x-basic-authorization'].includes('Basic ')) throw new Error('El tipo de autorizacion debe ser Basic');
 
-                const [client_id, clientSecret] = [...Buffer.from(basicAuthorization, 'base64').toString().split(':')];
+                const basicAuthorization = (req.headers['x-basic-authorization'] as string).split(' ')[1]!;
+                const [clientId, clientSecret] = [...Buffer.from(basicAuthorization).toString().split(':')];
 
-                if (this.clientId !== client_id || this.clientSecret !== clientSecret) throw new Error('Autorizacion de cliente incorrecta');
+                if (this.clientId !== clientId || this.clientSecret !== clientSecret) throw new Error('Autorizacion de cliente incorrecta');
                 if (!request || request !== 'accessToken') throw new Error('La solicitud es incorrecta');
 
                 const accessToken = this.jwtService.generateToken({ clientSecret: this.clientSecret, ip: req.ip, idjwt: new ObjectId(), fechaAccess: new Date(Date.now()).getTime() }, '15min');
 
-                console.log('OK, accesstoken: ', accessToken);
+                //console.log('OK, accesstoken: ', accessToken);
                 res.status(200).send(new ResponseAPI(0, 'AccessToken obtenido', {accessToken}).toPrimitives());
             } catch (error) {
                 console.log('Error al obtener el token: ', error)
