@@ -10,25 +10,24 @@ export class FetchExternalService {
         this.keyCityApi = urlKeyCityApi;
     }
 
-    private async requestToCityAPI(url: string, method: string, body: any = undefined, accessToken: string = ''): Promise<IResponseAPI> {
-        const response: Response = await fetch(url, {
-            method,
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${accessToken}`
-            },
-            body: body ? JSON.stringify(body) : null
-        });
+    private async requestToCityAPI({ url, method, body, accessToken, basicAuth }: any): Promise<IResponseAPI> {
+        let headers: HeadersInit = {};
+
+        if (method === 'POST') headers["Content-Type"] = `application/json`;
+        if (accessToken && accessToken !== '') headers["Authorization"] = `Bearer ${accessToken}`;
+        if (basicAuth) headers["x-basic-authorization"] = `Basic ${Buffer.from(basicAuth.clientId + ':' + basicAuth.clientSecret)}`;
+
+        const response: Response = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : null });
 
         return await response.json() as IResponseAPI;
     }
 
     async getAllCities(accessToken?: string): Promise<IResponseAPI> {
-        return await this.requestToCityAPI(`${this.cityApiUrl}${this.keyCityApi}/AllCities`, 'GET', undefined , accessToken);
+        return await this.requestToCityAPI({ url: `${this.cityApiUrl}${this.keyCityApi}/AllCities`, method: 'GET', body: undefined, accessToken });
     }
 
-    async getAccessToken(body: any): Promise<IResponseAPI> {
-        return await this.requestToCityAPI(`${this.cityApiUrl}${this.keyCityApi}/GetAccessToken`, 'POST', body);
-    }
+    async getAccessToken(body: any, basicAuth: Object): Promise<IResponseAPI> {
+        return await this.requestToCityAPI({url: `${this.cityApiUrl}${this.keyCityApi}/GetAccessToken`, method: 'POST', body, accessToken: null, basicAuth });
+}
 
 }
