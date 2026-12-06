@@ -10,4 +10,6 @@ export interface IConfig {
     mailjetSecretKey: string | undefined;
     urlCityApi: string | undefined;
     keyCityApi: string | undefined;
+    clientId:string | undefined;
+    clientSecret: string | undefined;
 }

@@ -10,7 +10,7 @@ export default function configPipeline(server: Express, config: IConfig, dbServi
     server.use(express.urlencoded({ extended: true }));
     server.use(cors({
         exposedHeaders: ['x-access-token'],
-        allowedHeaders: ['Content-Type','Authorization','x-refresh-token'],
+        allowedHeaders: ['Content-Type','Authorization','x-refresh-token','x-basic-authorization'],
         credentials: true
     }));
 
