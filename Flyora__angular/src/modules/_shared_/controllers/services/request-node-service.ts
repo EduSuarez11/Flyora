@@ -1,0 +1,19 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Service } from '@angular/core';
+import { Observable } from 'rxjs';
+import { IResponseAPI } from '../../models/IResponseAPI';
+import { environment } from '../../../../environments/environment.development';
+
+@Service()
+export class RequestNodeService {
+
+    private httpClient: HttpClient = inject(HttpClient);
+
+    GetAllCities(): Observable<IResponseAPI> {
+        return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/getAllCities`);
+    }
+
+    GetAccessToken() {
+
+    }
+}
