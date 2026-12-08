@@ -18,7 +18,10 @@ const configuration:IConfig = {
     urlCityApi: process.env.URL_CITY_API,
     keyCityApi: process.env.KEY_CITY_API,
     clientId: process.env.CLIENT_ID,
-    clientSecret: process.env.CLIENT_SECRET
+    clientSecret: process.env.CLIENT_SECRET,
+    hotelsBedsUrl: process.env.URL_HOTELBEDS_API,
+    hotelsBedsApiKey: process.env.HOTELBEDS_API_KEY,
+    hotelsBedsSecretKey: process.env.HOTELBEDS_SECRET_KEY
 }
 
 const server: Express = express();

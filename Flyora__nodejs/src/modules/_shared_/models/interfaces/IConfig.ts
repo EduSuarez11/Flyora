@@ -12,4 +12,7 @@ export interface IConfig {
     keyCityApi: string | undefined;
     clientId:string | undefined;
     clientSecret: string | undefined;
+    hotelsBedsUrl: string | undefined;
+    hotelsBedsApiKey: string | undefined;
+    hotelsBedsSecretKey: string | undefined;
 }
