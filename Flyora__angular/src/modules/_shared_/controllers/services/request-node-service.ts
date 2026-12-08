@@ -9,11 +9,11 @@ export class RequestNodeService {
 
     private httpClient: HttpClient = inject(HttpClient);
 
-    GetAllCities(): Observable<IResponseAPI> {
-        return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/getAllCities`);
+    GetAllCities(token: string): Observable<IResponseAPI> {
+        return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/getAllCities`, { headers: {'Authorization': `Bearer ${token}`} } );
     }
 
-    GetAccessToken() {
-
+    GetAccessToken(): Observable<IResponseAPI> {
+        return this.httpClient.post<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_CLIENT}/GetAccessToken`, {request: 'accessToken'});
     }
 }

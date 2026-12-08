@@ -1,8 +1,10 @@
-import { Component, computed, inject, Signal, signal, WritableSignal } from '@angular/core';
+import { Component, computed, inject, OnInit, Signal, signal, WritableSignal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ICity } from '../models/ICity';
 import { IFieldDashboard } from '../models/IFieldDashboard';
 import { fieldsOfDashboard } from '../models/DataFields';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 
 interface OpcionPasajero {
   clave: string;
@@ -16,8 +18,20 @@ interface OpcionPasajero {
   styleUrl: './home.css',
   templateUrl: './home.html',
 })
-export class Home {
+export class Home implements OnInit {
+  ngOnInit(): void {
+    console.log('Cities: ', this.cities())
+  }
   private activatedRoute = inject(ActivatedRoute);
+  //cities: Signal<ICity[]> = computed<ICity[]>( () => this.activatedRoute.snapshot.data['cities'] as ICity[] || [] );
+  cities = toSignal(
+    this.activatedRoute.data.pipe(
+      map(data => data['cities'] as ICity[])
+    ), 
+    {
+      initialValue: []
+    }
+  )
 
   fieldsDashboard: IFieldDashboard[] = fieldsOfDashboard;
   private meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -29,9 +43,9 @@ export class Home {
     { clave: 'bebes', nombre: 'Bebés', detalle: 'Menos de 2 años' },
   ];
 
-  ciudades: ICity[] = [
-    { city: 'Nueva York', city_ascii: 'New York', lat: 40.10, lng: -74.0, country: 'Estados Unidos', iso2: 'US', iso3: 'USA', admin_name: 'Nueva York', capital: '', population: 8335897, id: 1 },
-  ];
+  // cities: ICity[] = [
+  //   { city: 'Nueva York', city_ascii: 'New York', lat: 40.10, lng: -74.0, country: 'Estados Unidos', iso2: 'US', iso3: 'USA', admin_name: 'Nueva York', capital: '', population: 8335897, id: 1 },
+  // ];
 
   from: WritableSignal<string | null> = signal<string | null>(null);
   to: WritableSignal<string | null> = signal<string | null>(null);
@@ -71,9 +85,9 @@ export class Home {
   private filterCities(text: string): ICity[] {
     const search = text.trim().toLowerCase();
 
-    if (search.length === 0) return this.ciudades;
+    if (search.length === 0) return this.cities();
 
-    return this.ciudades.filter((ciudad) =>
+    return this.cities().filter((ciudad) =>
       ciudad.city.toLowerCase().includes(search) ||
       ciudad.city_ascii.toLowerCase().includes(search) ||
       ciudad.iso3.toLowerCase().includes(search)
@@ -93,6 +107,12 @@ export class Home {
     } else {
       this.to.set(value);
     }
+    this.activeDropdown.set(value.trim() ? field : null);
+  }
+
+  openCityDropdown(field: 'desde' | 'hasta'): void {
+    const value = field === 'desde' ? this.from() : this.to();
+    this.activeDropdown.set(value?.trim() ? field : null);
   }
 
   chooseCity(field: 'desde' | 'hasta', cityInterface: ICity): void {

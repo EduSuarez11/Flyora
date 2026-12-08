@@ -354,7 +354,7 @@
 
 .home__dropdown {
   position: absolute;
-  top: calc(100% + -1.625rem);
+  top: calc(100% + 0.375rem);
   left: 0;
   z-index: 4;
   width: 100%;
