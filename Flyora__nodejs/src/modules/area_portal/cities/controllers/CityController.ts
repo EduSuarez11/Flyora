@@ -7,7 +7,7 @@ export class CityController {
     private readonly fetchExternalService: FetchExternalService;
 
     constructor({ urlCityApi, keyCityApi }: any) {
-        this.fetchExternalService = new FetchExternalService(urlCityApi, keyCityApi);
+        this.fetchExternalService = new FetchExternalService({urlCityApi, keyCityApi});
     }
 
     getAllCities(): RequestHandler {

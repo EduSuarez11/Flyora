@@ -29,7 +29,7 @@ export class AuthController {
         this.jwtService = new JwtService(jwtSignature, jwtExpiresIn);
         this.recaptchaService = new RecaptchaService({ recaptchaSiteKey, recaptchaAPIKey });
         this.mailjetService = new MailjetService({ mailjetAPIKey, mailjetSecretKey });
-        this.fetchExternalService = new FetchExternalService(urlCityApi, keyCityApi);
+        this.fetchExternalService = new FetchExternalService({urlCityApi, keyCityApi});
         this.clientId = clientId;
         this.clientSecret = clientSecret;
     }
@@ -152,7 +152,7 @@ export class AuthController {
                 const { code, message, data } = await this.fetchExternalService.getAccessToken(req.body, {clientId: this.clientId, clientSecret: this.clientSecret});
 
                 if (code !== 0) throw new Error(message);
-                console.log(data)
+                
                 res.status(200).send(new ResponseAPI(0, 'Token de acceso obtenido.', { accessToken: data.accessToken }).toPrimitives());
             } catch (error: unknown) {
                 console.log(error)
