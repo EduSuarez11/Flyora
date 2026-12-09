@@ -30,7 +30,7 @@ export class AuthController {
                 if (!req.headers['x-basic-authorization'].includes('Basic ')) throw new Error('El tipo de autorizacion debe ser Basic');
 
                 const basicAuthorization = (req.headers['x-basic-authorization'] as string).split(' ')[1]!;
-                const [clientId, clientSecret] = [...Buffer.from(basicAuthorization).toString().split(':')];
+                const [clientId, clientSecret] = [...Buffer.from(basicAuthorization, 'base64').toString().split(':')];
 
                 if (this.clientId !== clientId || this.clientSecret !== clientSecret) throw new Error('Autorizacion de cliente incorrecta');
                 if (!request || request !== 'accessToken') throw new Error('La solicitud es incorrecta');
