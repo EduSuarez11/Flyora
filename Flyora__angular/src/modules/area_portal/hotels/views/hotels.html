@@ -1,0 +1,173 @@
+<div class="hotels">
+  <header class="hotels__header">
+    <div>
+      <p class="hotels__eyebrow">Alojamientos</p>
+      <h1 class="hotels__title">Hoteles en Kuala Lumpur</h1>
+      <p class="hotels__subtitle">{{ hoteles.length }} alojamientos disponibles · Precios verificados</p>
+    </div>
+    <span class="hotels__verified">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4z" /><path d="m9 12 2 2 4-4" /></svg>
+      Reserva segura
+    </span>
+  </header>
+
+  <div class="hotels__layout">
+    <aside class="hotels__filter" aria-label="Filtros de búsqueda">
+      <details class="hotels__filter-panel" open>
+        <summary class="hotels__filter-summary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
+          Filtros
+        </summary>
+
+        <div class="hotels__filter-body">
+          <div class="hotels__filter-group">
+            <label class="hotels__label" for="buscar">Texto de búsqueda</label>
+            <div class="hotels__search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <input class="hotels__search-input" id="buscar" type="search" placeholder="Buscar hotel o zona" />
+            </div>
+          </div>
+
+          <div class="hotels__filter-group">
+            <label class="hotels__label">Tu presupuesto (por noche)</label>
+            <div class="hotels__slider" aria-hidden="true">
+              <input type="range" class="hotels__slider-line"/>
+              <!-- <input type="range" class="hotels__slider-thumb hotels__slider-thumb--min"/> -->
+              <!-- <input type="range" class="hotels__slider-thumb hotels__slider-thumb--max"/> -->
+            </div>
+            <div class="hotels__budget">
+              <span><small>MÍN</small><strong>USD 0</strong></span>
+              <span><small>MÁX</small><strong>USD 3.920</strong></span>
+            </div>
+          </div>
+
+          <div class="hotels__filter-group">
+            <p class="hotels__label">Estrellas</p>
+            @for (estrella of estrellas; track estrella) {
+              <label class="hotels__check">
+                <input type="checkbox" />
+                <span class="hotels__stars">
+                  @for (indice of [0, 1, 2, 3]; track indice) {
+                    <svg class="hotels__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3z" /></svg>
+                  }
+                  <span class="hotels__star-count">{{ estrella }} estrellas</span>
+                </span>
+              </label>
+            }
+          </div>
+
+          <div class="hotels__filter-group">
+            <p class="hotels__label">Filtros populares</p>
+            @for (filtro of filtrosPopulares; track filtro) {
+              <label class="hotels__check">
+                <input type="checkbox" />
+                <span>{{ filtro }}</span>
+              </label>
+            }
+          </div>
+
+          <div class="hotels__filter-group">
+            <p class="hotels__label">Tipo de alojamiento</p>
+            <div class="hotels__chips">
+              <span class="hotels__chip">Hotel</span>
+              <span class="hotels__chip">Apartamento</span>
+              <span class="hotels__chip">Resort</span>
+              <span class="hotels__chip">Hostal</span>
+            </div>
+          </div>
+
+          <div class="hotels__filter-actions">
+            <button class="hotels__apply" type="button">Aplicar filtros</button>
+            <button class="hotels__clear" type="button">Limpiar</button>
+          </div>
+        </div>
+      </details>
+    </aside>
+
+    <section class="hotels__results" aria-label="Listado de hoteles">
+      <div class="hotels__toolbar">
+        <div class="hotels__sort">
+          @for (opcion of opcionesOrden; track opcion; let primero = $first) {
+            <button class="hotels__sort-button" [class.hotels__sort-button--active]="primero" type="button">{{ opcion }}</button>
+          }
+        </div>
+        <button class="hotels__map-button" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6z" /><path d="M9 3v15M15 6v15" /></svg>
+          Ver en el mapa
+        </button>
+      </div>
+
+      <div class="hotels__map" role="img" aria-label="Mapa de hoteles en Kuala Lumpur">
+        <span class="hotels__map-pin hotels__map-pin--1"></span>
+        <span class="hotels__map-pin hotels__map-pin--2"></span>
+        <span class="hotels__map-pin hotels__map-pin--3"></span>
+        <span class="hotels__map-label">Kuala Lumpur</span>
+      </div>
+
+      <div class="hotels__list">
+        @for (hotel of hoteles; track hotel.id) {
+          <article class="hotels__card">
+            <p class="hotels__card-top">{{ hotel.promocion }}</p>
+            <div class="hotels__card-body">
+              <div class="hotels__gallery">
+                <div class="hotels__photo" [style.background-image]="'url(' + hotel.imagen + ')'">
+                  <button class="hotels__favorite" type="button" aria-label="Guardar en favoritos">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8z" /></svg>
+                  </button>
+                </div>
+                <div class="hotels__thumbs">
+                  @for (miniatura of hotel.miniaturas; track miniatura) {
+                    <span class="hotels__thumb" [style.background-image]="'url(' + miniatura + ')'"></span>
+                  }
+                  <span class="hotels__thumb hotels__thumb--more">Ver todo</span>
+                </div>
+              </div>
+
+              <div class="hotels__info">
+                <div class="hotels__badges">
+                  <span class="hotels__badge">Promocionado</span>
+                  <span class="hotels__badge hotels__badge--trend">En tendencia</span>
+                  <span class="hotels__badge hotels__badge--preferred">Preferido Flyora</span>
+                </div>
+                <h2 class="hotels__name">{{ hotel.nombre }}</h2>
+                <div class="hotels__rating-stars" aria-label="{{ hotel.estrellas }} estrellas">
+                  @for (indice of [0, 1, 2, 3, 4]; track indice) {
+                    <svg class="hotels__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3z" /></svg>
+                  }
+                </div>
+                <p class="hotels__address">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                  {{ hotel.direccion }} · {{ hotel.barrio }}
+                </p>
+                <div class="hotels__tags">
+                  @for (etiqueta of hotel.etiquetas; track etiqueta) {
+                    <span class="hotels__tag">{{ etiqueta }}</span>
+                  }
+                </div>
+                <p class="hotels__popular">Reservado hace 1 hora</p>
+              </div>
+
+              <div class="hotels__price">
+                <p class="hotels__score">{{ hotel.valoracion }} <strong>{{ hotel.nota }}</strong></p>
+                <p class="hotels__reviews">{{ hotel.resenas.toLocaleString('es-ES') }} reseñas</p>
+                <span class="hotels__discount">{{ hotel.descuento }}% OFF HOY</span>
+                <p class="hotels__old-price">Por noche antes de impuestos y tasas</p>
+                <p class="hotels__previous">{{ hotel.precioAnterior }} USD</p>
+                <p class="hotels__current">{{ hotel.precio }} <small>USD</small></p>
+                <button class="hotels__detail" type="button">Ver detalles</button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <nav class="hotels__pagination" aria-label="Paginación de hoteles">
+        <button class="hotels__page" type="button" aria-label="Página anterior">‹</button>
+        @for (pagina of paginas; track pagina; let primero = $first) {
+          <button class="hotels__page" [class.hotels__page--active]="primero" type="button">{{ pagina }}</button>
+        }
+        <button class="hotels__page" type="button" aria-label="Página siguiente">›</button>
+      </nav>
+    </section>
+  </div>
+</div>

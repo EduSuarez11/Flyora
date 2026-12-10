@@ -1,0 +1,91 @@
+import { IHotel } from './IHotel';
+
+export const hoteles: IHotel[] = [
+  {
+    id: 1,
+    nombre: 'Deface Platinum 2 Kuala Lumpur',
+    estrellas: 3,
+    direccion: 'Kuala Lumpur City Centre, Kuala Lumpur',
+    barrio: 'Centro de la ciudad',
+    nota: 8.4,
+    valoracion: 'Excelente',
+    resenas: 5430,
+    precio: 46,
+    precioAnterior: 178,
+    descuento: 77,
+    etiquetas: ['Recién inaugurado en 2023', 'Hari Raya'],
+    promocion: 'Alojamiento preferido',
+    imagen: '/imagenes/hotel-1.jpg',
+    miniaturas: ['/imagenes/hotel-1a.jpg', '/imagenes/hotel-1b.jpg', '/imagenes/hotel-1c.jpg']
+  },
+  {
+    id: 2,
+    nombre: 'Hilton Garden Inn Kuala Lumpur - North',
+    estrellas: 3,
+    direccion: 'Chowkit / Putra WTC, Kuala Lumpur',
+    barrio: 'Chowkit',
+    nota: 8.3,
+    valoracion: 'Excelente',
+    resenas: 6368,
+    precio: 35,
+    precioAnterior: 79,
+    descuento: 56,
+    etiquetas: ['Desayuno', 'Wi-Fi gratis'],
+    promocion: 'Alojamiento preferido',
+    imagen: '/imagenes/hotel-2.jpg',
+    miniaturas: ['/imagenes/hotel-2a.jpg', '/imagenes/hotel-2b.jpg', '/imagenes/hotel-2c.jpg']
+  },
+  {
+    id: 3,
+    nombre: 'The Majestic Hotel Kuala Lumpur',
+    estrellas: 5,
+    direccion: 'Jalan Taman Negara, Kuala Lumpur',
+    barrio: 'Kuala Lumpur City Centre',
+    nota: 9.1,
+    valoracion: 'Fantástico',
+    resenas: 2841,
+    precio: 112,
+    precioAnterior: 189,
+    descuento: 41,
+    etiquetas: ['Piscina', 'Desayuno incluido'],
+    promocion: 'Selección Flyora',
+    imagen: '/imagenes/hotel-3.jpg',
+    miniaturas: ['/imagenes/hotel-3a.jpg', '/imagenes/hotel-3b.jpg', '/imagenes/hotel-3c.jpg']
+  },
+  {
+    id: 4,
+    nombre: 'Aloft Kuala Lumpur Sentral',
+    estrellas: 4,
+    direccion: 'Jalan Sentral, Kuala Lumpur',
+    barrio: 'KL Sentral',
+    nota: 8.7,
+    valoracion: 'Muy bueno',
+    resenas: 4120,
+    precio: 68,
+    precioAnterior: 121,
+    descuento: 44,
+    etiquetas: ['Gimnasio', 'Cancelación gratis'],
+    promocion: 'Oferta del día',
+    imagen: '/imagenes/hotel-4.jpg',
+    miniaturas: ['/imagenes/hotel-4a.jpg', '/imagenes/hotel-4b.jpg', '/imagenes/hotel-4c.jpg']
+  },
+  {
+    id: 5,
+    nombre: 'Hotel Istana Kuala Lumpur City Centre',
+    estrellas: 4,
+    direccion: 'Jalan Raja Chulan, Kuala Lumpur',
+    barrio: 'Bukit Bintang',
+    nota: 8.5,
+    valoracion: 'Excelente',
+    resenas: 3960,
+    precio: 57,
+    precioAnterior: 98,
+    descuento: 42,
+    etiquetas: ['Piscina', 'Parking'],
+    promocion: 'Alojamiento preferido',
+    imagen: '/imagenes/hotel-5.jpg',
+    miniaturas: ['/imagenes/hotel-5a.jpg', '/imagenes/hotel-5b.jpg', '/imagenes/hotel-5c.jpg']
+  }
+];
+
+export const paginas: number[] = [1, 2, 3, 4, 5];
