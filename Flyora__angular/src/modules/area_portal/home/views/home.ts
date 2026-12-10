@@ -1,5 +1,5 @@
 import { Component, computed, inject, OnInit, Signal, signal, WritableSignal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ICity } from '../models/ICity';
 import { IFieldDashboard } from '../models/IFieldDashboard';
 import { fieldsOfDashboard } from '../models/DataFields';
@@ -10,6 +10,11 @@ interface OpcionPasajero {
   clave: string;
   nombre: string;
   detalle: string;
+}
+
+interface ICountry {
+  nombre: string;
+  codigo: string;
 }
 
 @Component({
@@ -23,15 +28,16 @@ export class Home implements OnInit {
     console.log('Cities: ', this.cities())
   }
   private activatedRoute = inject(ActivatedRoute);
-  //cities: Signal<ICity[]> = computed<ICity[]>( () => this.activatedRoute.snapshot.data['cities'] as ICity[] || [] );
-  cities = toSignal(
-    this.activatedRoute.data.pipe(
-      map(data => data['cities'] as ICity[])
-    ), 
-    {
-      initialValue: []
-    }
-  )
+  private router = inject(Router);
+  cities: Signal<ICity[]> = computed<ICity[]>( () => this.activatedRoute.snapshot.data['cities'] as ICity[] || [] );
+  typeSearch = signal<string>('vuelos');
+
+  readonly countries: ICountry[] = [
+    { nombre: 'España', codigo: 'ESP' },
+    { nombre: 'Francia', codigo: 'FRA' },
+    { nombre: 'Japón', codigo: 'JPN' },
+  ];
+  country: WritableSignal<string> = signal<string>('');
 
   fieldsDashboard: IFieldDashboard[] = fieldsOfDashboard;
   private meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -42,10 +48,6 @@ export class Home implements OnInit {
     { clave: 'ninos', nombre: 'Niños', detalle: 'De 2 a 11 años' },
     { clave: 'bebes', nombre: 'Bebés', detalle: 'Menos de 2 años' },
   ];
-
-  // cities: ICity[] = [
-  //   { city: 'Nueva York', city_ascii: 'New York', lat: 40.10, lng: -74.0, country: 'Estados Unidos', iso2: 'US', iso3: 'USA', admin_name: 'Nueva York', capital: '', population: 8335897, id: 1 },
-  // ];
 
   from: WritableSignal<string | null> = signal<string | null>(null);
   to: WritableSignal<string | null> = signal<string | null>(null);
@@ -63,6 +65,13 @@ export class Home implements OnInit {
 
   citiesFrom: Signal<ICity[]> = computed<ICity[]>(() => this.filterCities(this.from()!));
   citiesTo: Signal<ICity[]> = computed<ICity[]>(() => this.filterCities(this.to()!));
+
+  filteredCountries: Signal<ICountry[]> = computed<ICountry[]>(() => {
+    const inputSearch: string = this.country().trim().toLowerCase();
+
+    if (inputSearch.length === 0) return [];
+    return this.countries.filter((country: ICountry) => country.nombre.toLowerCase().includes(inputSearch) || country.codigo.toLowerCase().includes(inputSearch));
+  });
 
   passengerSummary: Signal<number> = computed<number>(() => this.adults() + this.children() + this.babies());
 
@@ -113,6 +122,32 @@ export class Home implements OnInit {
   openCityDropdown(field: 'desde' | 'hasta'): void {
     const value = field === 'desde' ? this.from() : this.to();
     this.activeDropdown.set(value?.trim() ? field : null);
+  }
+
+  onCountryInput(event: Event): void {
+    const value: string = (event.target as HTMLInputElement).value;
+    this.country.set(value);
+    this.activeDropdown.set(value.trim() ? 'pais' : null);
+  }
+
+  chooseCountry(country: ICountry): void {
+    this.country.set(country.nombre);
+    this.close();
+  }
+
+  search(event: Event): void {
+    event.preventDefault();
+
+    switch (this.typeSearch()) {
+      case 'hoteles': {
+        if (this.country().trim() !== '') this.router.navigate(['/Portal/Hotels'], { queryParams: { country: this.country().trim() } });
+        break;
+      }
+      case 'vuelos':
+      case 'paquetes':
+      default:
+        break;
+    }
   }
 
   chooseCity(field: 'desde' | 'hasta', cityInterface: ICity): void {
