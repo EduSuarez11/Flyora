@@ -11,10 +11,12 @@ export class HotelsController {
         this.fetchExternalService = new FetchExternalService(config);
     }
 
-    getAllHotels(): RequestHandler {
+    getHotelByCountry(): RequestHandler {
         return async (req: Request, res: Response, next: NextFunction) => {
             try {
-                const { code, message, data } = await this.fetchExternalService.getAllHotels();
+                const {country} = req.query;
+                console.log('country', country);
+                const { code, message, data } = await this.fetchExternalService.getAllHotels(country as string);
 
                 if (code !== 0) throw new Error(message);
 
