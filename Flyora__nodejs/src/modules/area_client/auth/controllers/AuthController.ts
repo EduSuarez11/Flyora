@@ -20,18 +20,16 @@ export class AuthController {
     private readonly recaptchaService: RecaptchaService;
     private readonly mailjetService: MailjetService;
     private readonly fetchExternalService: FetchExternalService;
-    private readonly clientId: string;
-    private readonly clientSecret: string;
 
-    constructor(dbService: IDbService, { jwtSignature, jwtExpiresIn, recaptchaSiteKey, recaptchaAPIKey, mailjetAPIKey, mailjetSecretKey, urlCityApi, keyCityApi, clientId, clientSecret }: IAuthConfig, ) {
+
+    constructor(dbService: IDbService, config: IAuthConfig) {
+        const { jwtSignature, jwtExpiresIn, recaptchaSiteKey, recaptchaAPIKey, mailjetAPIKey, mailjetSecretKey } = config;
         this.dbService = dbService;
         this.passwordService = new PasswordEncryptedService();
         this.jwtService = new JwtService(jwtSignature, jwtExpiresIn);
         this.recaptchaService = new RecaptchaService({ recaptchaSiteKey, recaptchaAPIKey });
         this.mailjetService = new MailjetService({ mailjetAPIKey, mailjetSecretKey });
-        this.fetchExternalService = new FetchExternalService({urlCityApi, keyCityApi});
-        this.clientId = clientId;
-        this.clientSecret = clientSecret;
+        this.fetchExternalService = new FetchExternalService(config);
     }
 
 
@@ -149,10 +147,25 @@ export class AuthController {
     getAccessTokenCityApi(): RequestHandler {
         return async (req: Request, res: Response, next: NextFunction) => {
             try {
-                const { code, message, data } = await this.fetchExternalService.getAccessToken(req.body, {clientId: this.clientId, clientSecret: this.clientSecret});
+                const { code, message, data } = await this.fetchExternalService.getAccessToken(req.body, this.fetchExternalService.cityApiTarget);
 
                 if (code !== 0) throw new Error(message);
-                
+
+                res.status(200).send(new ResponseAPI(0, 'Token de acceso obtenido.', { accessToken: data.accessToken }).toPrimitives());
+            } catch (error: unknown) {
+                console.log(error)
+                res.status(200).send(new ResponseAPI(3, errorMessage(error), null).toPrimitives());
+            }
+        }
+    }
+
+    getAccessTokenCountryApi(): RequestHandler {
+        return async (req: Request, res: Response, next: NextFunction) => {
+            try {
+                const { code, message, data } = await this.fetchExternalService.getAccessToken(req.body, this.fetchExternalService.countryApiTarget);
+
+                if (code !== 0) throw new Error(message);
+
                 res.status(200).send(new ResponseAPI(0, 'Token de acceso obtenido.', { accessToken: data.accessToken }).toPrimitives());
             } catch (error: unknown) {
                 console.log(error)
