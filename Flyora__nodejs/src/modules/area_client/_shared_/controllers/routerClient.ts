@@ -16,8 +16,12 @@ export function routerClient(config: IConfig, dbService: MongoService)  {
             mailjetSecretKey: config.mailjetSecretKey as string,
             urlCityApi: config.urlCityApi as string,
             keyCityApi: config.keyCityApi as string,
-            clientId: config.clientId as string,
-            clientSecret: config.clientSecret as string 
+            urlCountryApi: config.urlCountryApi as string,
+            keyCountryApi: config.keyCountryApi as string,
+            clientIdCityApi: config.clientIdCityApi as string,
+            clientSecretCityApi: config.clientSecretCityApi as string,
+            clientIdCountryApi: config.clientIdCountryApi as string,
+            clientSecretCountryApi: config.clientSecretCountryApi as string
         },
         
     )
@@ -26,6 +30,7 @@ export function routerClient(config: IConfig, dbService: MongoService)  {
     router.post('/Register', authController.register());
     router.post('/Login', authController.login());
     router.post('/GetAccessToken', authController.getAccessTokenCityApi());
+    router.post('/GetAccessTokenCountryApi', authController.getAccessTokenCountryApi());
 
     return router;
 }
