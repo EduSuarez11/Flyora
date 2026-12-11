@@ -16,4 +16,8 @@ export class RequestNodeService {
     GetAccessToken(): Observable<IResponseAPI> {
         return this.httpClient.post<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_CLIENT}/GetAccessToken`, {request: 'accessToken'});
     }
+
+    GetHotelByCountry(countryParam: string): Observable<IResponseAPI> {
+        return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/HotelBedsAPI/getHotelByCountry?country=${countryParam}`);
+    }
 }
