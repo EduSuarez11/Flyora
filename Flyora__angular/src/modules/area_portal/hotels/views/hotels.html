@@ -3,7 +3,7 @@
     <div>
       <p class="hotels__eyebrow">Alojamientos</p>
       <h1 class="hotels__title">Hoteles en Kuala Lumpur</h1>
-      <p class="hotels__subtitle">{{ hoteles.length }} alojamientos disponibles · Precios verificados</p>
+      <p class="hotels__subtitle">{{ hoteles()!.length || 0 }} alojamientos disponibles · Precios verificados</p>
     </div>
     <span class="hotels__verified">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4z" /><path d="m9 12 2 2 4-4" /></svg>
@@ -105,7 +105,7 @@
       </div>
 
       <div class="hotels__list">
-        @for (hotel of hoteles; track hotel.id) {
+        @for (hotel of hoteles(); track hotel.id) {
           <article class="hotels__card">
             <p class="hotels__card-top">{{ hotel.promocion }}</p>
             <div class="hotels__card-body">
