@@ -17,11 +17,15 @@ const configuration:IConfig = {
     mailjetSecretKey: process.env.MAILJET_SECRET_KEY,
     urlCityApi: process.env.URL_CITY_API,
     keyCityApi: process.env.KEY_CITY_API,
-    clientId: process.env.CLIENT_ID,
-    clientSecret: process.env.CLIENT_SECRET,
+    clientIdCityApi: process.env.CLIENT_CITY_ID,
+    clientSecretCityApi: process.env.CLIENT_CITY_SECRET,
+    clientIdCountryApi: process.env.CLIENT_COUNTRY_ID,
+    clientSecretCountryApi: process.env.CLIENT_COUNTRY_SECRET,
     hotelsBedsUrl: process.env.URL_HOTELBEDS_API,
     hotelsBedsApiKey: process.env.HOTELBEDS_API_KEY,
-    hotelsBedsSecretKey: process.env.HOTELBEDS_SECRET_KEY
+    hotelsBedsSecretKey: process.env.HOTELBEDS_SECRET_KEY,
+    urlCountryApi: process.env.URL_COUNTRY_API,
+    keyCountryApi: process.env.KEY_COUNTRY_API
 }
 
 const server: Express = express();

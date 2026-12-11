@@ -7,6 +7,10 @@ export interface IAuthConfig {
     mailjetSecretKey: string;
     urlCityApi: string;
     keyCityApi: string;
-    clientId: string;
-    clientSecret: string;
+    urlCountryApi: string;
+    keyCountryApi: string;
+    clientIdCityApi: string;
+    clientSecretCityApi: string;
+    clientIdCountryApi: string;
+    clientSecretCountryApi: string;
 }

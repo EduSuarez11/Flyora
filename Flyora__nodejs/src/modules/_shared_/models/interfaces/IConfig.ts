@@ -10,9 +10,13 @@ export interface IConfig {
     mailjetSecretKey: string | undefined;
     urlCityApi: string | undefined;
     keyCityApi: string | undefined;
-    clientId:string | undefined;
-    clientSecret: string | undefined;
+    clientIdCityApi: string | undefined;
+    clientSecretCityApi: string | undefined;
+    clientIdCountryApi: string | undefined;
+    clientSecretCountryApi: string | undefined;
     hotelsBedsUrl: string | undefined;
     hotelsBedsApiKey: string | undefined;
     hotelsBedsSecretKey: string | undefined;
+    urlCountryApi: string | undefined;
+    keyCountryApi: string | undefined;
 }

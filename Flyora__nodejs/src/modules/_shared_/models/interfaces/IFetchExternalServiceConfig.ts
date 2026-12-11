@@ -4,4 +4,10 @@ export interface IFetchExternalServiceConfig {
     hotelsBedsUrl?: string | undefined;
     hotelsBedsApiKey?: string | undefined;
     hotelsBedsSecretKey?: string | undefined;
+    urlCountryApi?: string | undefined;
+    keyCountryApi?: string | undefined;
+    clientIdCityApi?: string | undefined;
+    clientSecretCityApi?: string | undefined;
+    clientIdCountryApi?: string | undefined;
+    clientSecretCountryApi?: string | undefined;
 }
