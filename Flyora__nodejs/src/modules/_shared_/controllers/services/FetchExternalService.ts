@@ -5,6 +5,7 @@ import { errorMessage } from '../../models/Errors';
 import { IFetchExternalServiceConfig } from '../../models/interfaces/IFetchExternalServiceConfig';
 import { IRequestOptions } from '../../models/interfaces/IRequestOptions';
 import { IAuth } from '../../../area_client/auth/models/IAuth';
+import { IMicroserviceTarget } from '../../models/interfaces/IMicroserviceTarget';
 
 export class FetchExternalService {
 
@@ -13,6 +14,11 @@ export class FetchExternalService {
     private readonly hotelBedsUrl: string;
     private readonly hotelBedsApiKey: string;
     private readonly hotelBedsSecretKey: string;
+    private readonly countryApiUrl: string;
+    private readonly keyCountryApi: string;
+
+    readonly cityApiTarget: IMicroserviceTarget;
+    readonly countryApiTarget: IMicroserviceTarget;
 
     constructor(config: IFetchExternalServiceConfig) {
         this.cityApiUrl = config.urlCityApi || '';
@@ -20,9 +26,29 @@ export class FetchExternalService {
         this.hotelBedsUrl = config.hotelsBedsUrl || '';
         this.hotelBedsApiKey = config.hotelsBedsApiKey || '';
         this.hotelBedsSecretKey = config.hotelsBedsSecretKey || '';
+        this.countryApiUrl = config.urlCountryApi || '';
+        this.keyCountryApi = config.keyCountryApi || '';
+
+        this.cityApiTarget = {
+            url: this.cityApiUrl,
+            path: this.keyCityApi,
+            auth: {
+                clientId: config.clientIdCityApi || '',
+                clientSecret: config.clientSecretCityApi || ''
+            }
+        };
+
+        this.countryApiTarget = {
+            url: this.countryApiUrl,
+            path: this.keyCountryApi,
+            auth: {
+                clientId: config.clientIdCountryApi || '',
+                clientSecret: config.clientSecretCountryApi || ''
+            }
+        };
     }
 
-    private async requestToCityAPI(options: IRequestOptions): Promise<IResponseAPI> {
+    private async requestToMicroserviceCityCountry(options: IRequestOptions): Promise<IResponseAPI> {
         const headers: HeadersInit = {};
 
         if (options.method === 'POST') headers["Content-Type"] = `application/json`;
@@ -41,17 +67,21 @@ export class FetchExternalService {
     }
 
     async getAllCities(accessToken?: string): Promise<IResponseAPI> {
-        return await this.requestToCityAPI({ url: `${this.cityApiUrl}${this.keyCityApi}/AllCities`, method: 'GET', accessToken });
+        return await this.requestToMicroserviceCityCountry({ url: `${this.cityApiUrl}${this.keyCityApi}/AllCities`, method: 'GET', accessToken });
     }
 
-    async getAccessToken(body: object, auth: IAuth): Promise<IResponseAPI> {
-        return await this.requestToCityAPI({
-            url: `${this.cityApiUrl}${this.keyCityApi}/GetAccessToken`,
+    async getAccessToken(body: object, target: IMicroserviceTarget): Promise<IResponseAPI> {
+        return await this.requestToMicroserviceCityCountry({
+            url: `${target.url}${target.path}/GetAccessToken`,
             method: 'POST',
             body,
             accessToken: null,
-            auth
+            auth: target.auth
         });
+    }
+
+    async getAllCountries(accessToken?: string): Promise<IResponseAPI> {
+        return await this.requestToMicroserviceCityCountry({ url: `${this.countryApiUrl}${this.keyCountryApi}/AllCountries`, method: 'GET', accessToken });
     }
 
     private async requestToHotelBeds(options: IRequestOptions): Promise<IResponseAPI> {
@@ -62,7 +92,6 @@ export class FetchExternalService {
                 .digest('hex');
 
             const headers: HeadersInit = {
-                'Content-Type': 'application/json',
                 'Api-key': this.hotelBedsApiKey,
                 'X-Signature': signature
             };
@@ -73,14 +102,15 @@ export class FetchExternalService {
                 return new ResponseAPI(1, `Error en la petición a HotelBeds (${response.status}).`, null).toPrimitives();
             }
 
-            const data: unknown = await response.json();
-            return new ResponseAPI(0, 'Hoteles obtenidos correctamente.', data).toPrimitives();
+            const data: any = await response.json();
+
+            return new ResponseAPI(0, 'Hoteles obtenidos correctamente.', {hotels: data.hotels, total: data.to }).toPrimitives();
         } catch (error: unknown) {
             return new ResponseAPI(1, errorMessage(error), null).toPrimitives();
         }
     }
 
-    async getAllHotels(): Promise<IResponseAPI> {
-        return await this.requestToHotelBeds({url: this.hotelBedsUrl, method: 'GET'});
+    async getAllHotels(countryParam: string): Promise<IResponseAPI> {
+        return await this.requestToHotelBeds({url: this.hotelBedsUrl.concat(`?countryCode=${countryParam}&from=1&to=1000`), method: 'GET'});
     }
 }
