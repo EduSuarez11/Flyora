@@ -4,6 +4,7 @@ import { IConfig } from "../../../_shared_/models/interfaces/IConfig";
 import express from 'express';
 import { CityController } from "../../cities/controllers/CityController";
 import { HotelsController } from "../../hotels/controllers/HotelsController";
+import { CountryController } from "../../cities/controllers/CountryController";
 
 export default function routerPortal(config: IConfig, dbService: MongoService): Router {
     const router = express.Router();
@@ -13,8 +14,10 @@ export default function routerPortal(config: IConfig, dbService: MongoService): 
         hotelsBedsApiKey: config.hotelsBedsApiKey,
         hotelsBedsSecretKey: config.hotelsBedsSecretKey
     });
+    const countryController = new CountryController({urlCountryApi: config.urlCountryApi,keyCountryApi: config.keyCountryApi});
 
     router.get('/getAllCities', cityController.getAllCities());
-    router.get('/HotelBedsAPI/getAllHotels', hotelsController.getAllHotels());
+    router.get('/HotelBedsAPI/getHotelByCountry', hotelsController.getHotelByCountry());
+    router.get('/getAllCountries', countryController.getAllCountries());
     return router;
 }
