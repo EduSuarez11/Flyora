@@ -13,8 +13,12 @@ export class RequestNodeService {
         return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/getAllCities`, { headers: {'Authorization': `Bearer ${token}`} } );
     }
 
-    GetAccessToken(): Observable<IResponseAPI> {
-        return this.httpClient.post<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_CLIENT}/GetAccessToken`, {request: 'accessToken'});
+    GetAccessToken(direction_microservice: string): Observable<IResponseAPI> {
+        return this.httpClient.post<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_CLIENT}/${direction_microservice}`, {request: 'accessToken'});
+    }
+
+    GetAllCountries(token: string): Observable<IResponseAPI> {
+        return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/getAllCountries`, { headers: {'Authorization': `Bearer ${token}`}} );
     }
 
     GetHotelByCountry(countryParam: string): Observable<IResponseAPI> {
