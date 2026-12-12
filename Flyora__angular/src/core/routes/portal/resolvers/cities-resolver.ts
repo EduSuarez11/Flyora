@@ -8,18 +8,14 @@ import { lastValueFrom } from 'rxjs';
 
 export const citiesResolver: ResolveFn<ICity[]> = async (route, state) => {
   const requestNode = inject(RequestNodeService);
-  //const getTokenResponse: Signal<IResponseAPI | undefined> = toSignal<IResponseAPI>(requestNode.GetAccessToken());
-
-  const { code, message, data } = await lastValueFrom(requestNode.GetAccessToken());
+  const { code, message, data } = await lastValueFrom(requestNode.GetAccessToken('GetAccessToken'));
+  
   if (code === 0) {
-    console.log(data);
-    // const citiesResponse: Signal<IResponseAPI | undefined> = toSignal<IResponseAPI>(requestNode.GetAllCities(getTokenResponse()?.data.accessToken));
     const citiesResponse = await lastValueFrom(requestNode.GetAllCities(data.accessToken));
-    console.log(citiesResponse.code, ' | ', citiesResponse.data);
+    //console.log(citiesResponse.code, ' | ', citiesResponse.data);
     if (citiesResponse.code === 0) {
       return citiesResponse?.data as ICity[];
     }
-    
   }
   return [];
 };

@@ -10,9 +10,11 @@ import { IHotel } from '../../../../modules/area_portal/hotels/models/IHotel';
 export const hotelsResolver: ResolveFn<IHotel[]> = async (route, state) => {
   try {
     const requestNode = inject(RequestNodeService);
-    const country = route.paramMap.get('country');
+    const country = route.queryParamMap.get('country');
+    //console.log('QueryParam: ', country);
     if (country) {
       const {code, message, data} = await lastValueFrom(requestNode.GetHotelByCountry(country));
+      
       if (code !== 0) throw new Error(message);
       return data.hotels as IHotel[];
     }

@@ -6,16 +6,16 @@ import { lastValueFrom } from 'rxjs';
 
 export const countriesResolver: ResolveFn<ICountry[]> = async (route, state) => {
   try {
-    const requestNode = inject(RequestNodeService);
-  
-    const responseToken = await lastValueFrom(requestNode.GetAccessToken());
+    const requestNode = inject(RequestNodeService);  
+    const responseToken = await lastValueFrom(requestNode.GetAccessToken('GetAccessTokenCountryApi'));
 
     if (responseToken.code === 0) {
-      const {code, message, data} = await lastValueFrom(requestNode.GetAllCities(responseToken.data.accessToken));
+      const {code, message, data} = await lastValueFrom(requestNode.GetAllCountries(responseToken.data.accessToken));
 
+      //console.log('Countries: ', data);
       if (code !== 0) throw new Error(message);
 
-      return data.countries as ICountry[];
+      return data as ICountry[];
     } else {
       throw new Error(responseToken.message);
     }
