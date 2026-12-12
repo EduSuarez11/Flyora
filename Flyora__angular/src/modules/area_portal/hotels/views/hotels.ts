@@ -15,10 +15,8 @@ export class Hotels implements OnInit{
   }
   private activatedRoute = inject(ActivatedRoute);
 
-  hoteles: Signal<IHotel[] | null> = computed<IHotel[] | null>(() => this.activatedRoute.snapshot.data['hotels'] || []);
+  hoteles: Signal<IHotel[]> = computed<IHotel[]>(() => this.activatedRoute.snapshot.data['hotels'] || []);
   
-
-  //readonly hoteles: IHotel[] = hoteles;
   readonly paginas: number[] = paginas;
   readonly estrellas: number[] = [4, 3, 2];
   readonly filtrosPopulares: string[] = [

@@ -105,19 +105,19 @@
       </div>
 
       <div class="hotels__list">
-        @for (hotel of hoteles(); track hotel.id) {
+        @for (hotel of hoteles(); track hotel.categoryGroupCode) {
           <article class="hotels__card">
-            <p class="hotels__card-top">{{ hotel.promocion }}</p>
+            <p class="hotels__card-top">{{ hotel.destinationCode }}</p>
             <div class="hotels__card-body">
               <div class="hotels__gallery">
-                <div class="hotels__photo" [style.background-image]="'url(' + hotel.imagen + ')'">
+                <div class="hotels__photo" [style.background-image]="'url(' + hotel.images![0].path + ')'">
                   <button class="hotels__favorite" type="button" aria-label="Guardar en favoritos">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8z" /></svg>
                   </button>
                 </div>
                 <div class="hotels__thumbs">
-                  @for (miniatura of hotel.miniaturas; track miniatura) {
-                    <span class="hotels__thumb" [style.background-image]="'url(' + miniatura + ')'"></span>
+                  @for (miniImage of hotel.images!.slice(1); track miniImage.visualOrder) {
+                    <span class="hotels__thumb" [style.background-image]="'url(' + miniImage.path + ')'"></span>
                   }
                   <span class="hotels__thumb hotels__thumb--more">Ver todo</span>
                 </div>
@@ -125,35 +125,37 @@
 
               <div class="hotels__info">
                 <div class="hotels__badges">
-                  <span class="hotels__badge">Promocionado</span>
-                  <span class="hotels__badge hotels__badge--trend">En tendencia</span>
-                  <span class="hotels__badge hotels__badge--preferred">Preferido Flyora</span>
+                  @for(phone of hotel.phone; track phone.phoneType) {
+                    <span class="hotels__badge hotels__badge--trend">{{phone.phoneNumber}}</span>
+                  }
+                  <!-- <span class="hotels__badge">Promocionado</span> 
+                  <span class="hotels__badge hotels__badge--preferred">Preferido Flyora</span> -->
                 </div>
-                <h2 class="hotels__name">{{ hotel.nombre }}</h2>
-                <div class="hotels__rating-stars" aria-label="{{ hotel.estrellas }} estrellas">
+                <h2 class="hotels__name">{{ hotel.city!.content }}</h2>
+                <div class="hotels__rating-stars" aria-label="{{ hotel.categoryCode }} estrellas">
                   @for (indice of [0, 1, 2, 3, 4]; track indice) {
                     <svg class="hotels__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3z" /></svg>
                   }
                 </div>
                 <p class="hotels__address">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-                  {{ hotel.direccion }} · {{ hotel.barrio }}
+                  {{ hotel.address!.content }} · {{ hotel.address!.street }} {{hotel.address!._number}}
                 </p>
                 <div class="hotels__tags">
-                  @for (etiqueta of hotel.etiquetas; track etiqueta) {
-                    <span class="hotels__tag">{{ etiqueta }}</span>
+                  @for (label of hotel.boardCodes; track label) {
+                    <span class="hotels__tag">{{ label }}</span>
                   }
                 </div>
                 <p class="hotels__popular">Reservado hace 1 hora</p>
               </div>
 
               <div class="hotels__price">
-                <p class="hotels__score">{{ hotel.valoracion }} <strong>{{ hotel.nota }}</strong></p>
-                <p class="hotels__reviews">{{ hotel.resenas.toLocaleString('es-ES') }} reseñas</p>
-                <span class="hotels__discount">{{ hotel.descuento }}% OFF HOY</span>
+                <p class="hotels__score">{{ hotel.categoryCode }} <strong>{{ hotel.categoryCode?.split('EST')[0] }}</strong></p>
+                <!-- <p class="hotels__reviews">{{ hotel.resenas.toLocaleString('es-ES') }} reseñas</p> -->
+                <!-- <span class="hotels__discount">{{ hotel.descuento }}% OFF HOY</span> -->
                 <p class="hotels__old-price">Por noche antes de impuestos y tasas</p>
-                <p class="hotels__previous">{{ hotel.precioAnterior }} USD</p>
-                <p class="hotels__current">{{ hotel.precio }} <small>USD</small></p>
+                <!-- <p class="hotels__previous">{{ hotel.precioAnterior }} USD</p> -->
+                <!-- <p class="hotels__current">{{ hotel.precio }} <small>USD</small></p> -->
                 <button class="hotels__detail" type="button">Ver detalles</button>
               </div>
             </div>
@@ -161,13 +163,13 @@
         }
       </div>
 
-      <nav class="hotels__pagination" aria-label="Paginación de hoteles">
+      <!-- <nav class="hotels__pagination" aria-label="Paginación de hoteles">
         <button class="hotels__page" type="button" aria-label="Página anterior">‹</button>
         @for (pagina of paginas; track pagina; let primero = $first) {
           <button class="hotels__page" [class.hotels__page--active]="primero" type="button">{{ pagina }}</button>
         }
         <button class="hotels__page" type="button" aria-label="Página siguiente">›</button>
-      </nav>
+      </nav> -->
     </section>
   </div>
 </div>
