@@ -15,8 +15,8 @@ export class HotelsController {
         return async (req: Request, res: Response, next: NextFunction) => {
             try {
                 const {country} = req.query;
-                console.log('country', country);
-                const { code, message, data } = await this.fetchExternalService.getAllHotels(country as string);
+
+                const { code, message, data } = await this.fetchExternalService.getHotelsByCountry(country as string);
 
                 if (code !== 0) throw new Error(message);
 

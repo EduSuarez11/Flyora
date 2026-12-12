@@ -96,7 +96,7 @@ export class FetchExternalService {
                 'X-Signature': signature
             };
 
-            const response: Response = await fetch(this.hotelBedsUrl, { method: options.method, headers });
+            const response: Response = await fetch(options.url, { method: options.method, headers });
 
             if (!response.ok) {
                 return new ResponseAPI(1, `Error en la petición a HotelBeds (${response.status}).`, null).toPrimitives();
@@ -110,7 +110,7 @@ export class FetchExternalService {
         }
     }
 
-    async getAllHotels(countryParam: string): Promise<IResponseAPI> {
-        return await this.requestToHotelBeds({url: this.hotelBedsUrl.concat(`?countryCode=${countryParam}&from=1&to=1000`), method: 'GET'});
+    async getHotelsByCountry(countryParam: string): Promise<IResponseAPI> {
+        return await this.requestToHotelBeds({url: `${this.hotelBedsUrl}?countryCode=${countryParam}&from=1&to=500&language=CAS`, method: 'GET'});
     }
 }
