@@ -234,20 +234,20 @@
                   class="home__filter-input"
                   type="text"
                   placeholder="¿A qué país vas?"
-                  [value]="country()"
+                  [value]="country().nameES"
                   (input)="onCountryInput($event)"
-                  (focus)="activeDropdown.set(country().trim() ? 'pais' : null)"
+                  (focus)="activeDropdown.set(country().nameES.trim() ? 'pais' : null)"
                   aria-label="País de destino"
                 />
               </span>
               <svg class="home__filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </div>
-            @if (activeDropdown() === 'pais' && country().trim()) {
+            @if (activeDropdown() === 'pais' && country().nameES.trim()) {
               <div class="home__dropdown home__dropdown--ciudades">
                 @if (filteredCountries().length > 0) {
-                  @for (pais of filteredCountries(); track pais.codigo) {
+                  @for (pais of filteredCountries(); track pais._id) {
                     <button class="home__option" type="button" (click)="chooseCountry(pais)">
-                      <span>{{ pais.nombre }}</span><span class="home__option-code">{{ pais.codigo }}</span>
+                      <span>{{ pais.nameES }}</span><span class="home__option-code">{{ pais.iso3 }}</span>
                     </button>
                   }
                 } @else {

@@ -3,18 +3,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ICity } from '../models/ICity';
 import { IFieldDashboard } from '../models/IFieldDashboard';
 import { fieldsOfDashboard } from '../models/DataFields';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
+import { ICountry } from '../../_shared_/models/ICountry';
 
 interface OpcionPasajero {
   clave: string;
   nombre: string;
   detalle: string;
-}
-
-interface ICountry {
-  nombre: string;
-  codigo: string;
 }
 
 @Component({
@@ -26,18 +20,15 @@ interface ICountry {
 export class Home implements OnInit {
   ngOnInit(): void {
     console.log('Cities: ', this.cities())
+    console.log('Countries: ', this.countries())
   }
   private activatedRoute = inject(ActivatedRoute);
   private router = inject(Router);
   cities: Signal<ICity[]> = computed<ICity[]>( () => this.activatedRoute.snapshot.data['cities'] as ICity[] || [] );
   typeSearch = signal<string>('vuelos');
 
-  readonly countries: ICountry[] = [
-    { nombre: 'España', codigo: 'ESP' },
-    { nombre: 'Francia', codigo: 'FRA' },
-    { nombre: 'Japón', codigo: 'JPN' },
-  ];
-  country: WritableSignal<string> = signal<string>('');
+  countries: Signal<ICountry[]> = computed<ICountry[]>(() => this.activatedRoute.snapshot.data['countries'] as ICountry[] || []);
+  country: WritableSignal<ICountry> = signal<ICountry>({nameEN: '', nameES: '', iso2: '', iso3: '', phoneCode: ''});
 
   fieldsDashboard: IFieldDashboard[] = fieldsOfDashboard;
   private meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -67,10 +58,10 @@ export class Home implements OnInit {
   citiesTo: Signal<ICity[]> = computed<ICity[]>(() => this.filterCities(this.to()!));
 
   filteredCountries: Signal<ICountry[]> = computed<ICountry[]>(() => {
-    const inputSearch: string = this.country().trim().toLowerCase();
+    const inputSearch: string = this.country().nameES.trim().toLowerCase();
 
     if (inputSearch.length === 0) return [];
-    return this.countries.filter((country: ICountry) => country.nombre.toLowerCase().includes(inputSearch) || country.codigo.toLowerCase().includes(inputSearch));
+    return this.countries().filter((country: ICountry) => country.nameES.toLowerCase().includes(inputSearch) || country.iso3.toLowerCase().includes(inputSearch));
   });
 
   passengerSummary: Signal<number> = computed<number>(() => this.adults() + this.children() + this.babies());
@@ -126,12 +117,12 @@ export class Home implements OnInit {
 
   onCountryInput(event: Event): void {
     const value: string = (event.target as HTMLInputElement).value;
-    this.country.set(value);
+    this.country.update((oldData: ICountry) => ({...oldData, nameES: value}));
     this.activeDropdown.set(value.trim() ? 'pais' : null);
   }
 
   chooseCountry(country: ICountry): void {
-    this.country.set(country.nombre);
+    this.country.set(country);
     this.close();
   }
 
@@ -140,7 +131,7 @@ export class Home implements OnInit {
 
     switch (this.typeSearch()) {
       case 'hoteles': {
-        if (this.country().trim() !== '') this.router.navigate(['/Portal/Hotels'], { queryParams: { country: this.country().trim() } });
+        if (this.country().nameES.trim() !== '') this.router.navigate(['/Portal/Hotels'], { queryParams: { country: this.country().iso2 } });
         break;
       }
       case 'vuelos':
