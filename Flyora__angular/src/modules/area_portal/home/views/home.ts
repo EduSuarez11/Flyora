@@ -131,7 +131,18 @@ export class Home implements OnInit {
 
     switch (this.typeSearch()) {
       case 'hoteles': {
-        if (this.country().nameES.trim() !== '') this.router.navigate(['/Portal/Hotels'], { queryParams: { country: this.country().iso2 } });
+        if (this.country().nameES.trim() !== '') {
+          this.router.navigate(
+            ['/Portal/Hotels'], 
+            { 
+              queryParams: { 
+                country: this.country().iso2, 
+                page: 1,
+                
+              } 
+            }
+          );
+        }
         break;
       }
       case 'vuelos':
