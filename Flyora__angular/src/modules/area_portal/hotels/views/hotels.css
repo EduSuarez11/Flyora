@@ -645,6 +645,38 @@
   cursor: pointer;
 }
 
+.hotels__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1.5rem;
+  border: 1px dashed var(--line);
+  border-radius: 1rem;
+  background: #fff;
+  text-align: center;
+}
+
+.hotels__empty svg {
+  width: 32px;
+  height: 32px;
+  color: var(--primary);
+}
+
+.hotels__empty-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.hotels__empty-text {
+  max-width: 26rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
 .hotels__pagination {
   display: flex;
   justify-content: center;
