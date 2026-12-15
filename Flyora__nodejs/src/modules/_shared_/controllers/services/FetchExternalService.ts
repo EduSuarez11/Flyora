@@ -113,4 +113,8 @@ export class FetchExternalService {
     async getHotelsByCountry(countryParam: string): Promise<IResponseAPI> {
         return await this.requestToHotelBeds({url: `${this.hotelBedsUrl}?countryCode=${countryParam}&from=1&to=500&language=CAS`, method: 'GET'});
     }
+
+    async getHotelsByCode(countryParam: string, code: string): Promise<IResponseAPI> {
+        return await this.requestToHotelBeds({url: `${this.hotelBedsUrl}?countryCode=${countryParam}&codes=${code}&language=CAS`, method: 'GET'});
+    }
 }
