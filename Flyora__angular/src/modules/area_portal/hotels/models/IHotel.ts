@@ -1,21 +1,21 @@
 export interface IHotel {
   S2C?: string;
   accomodationTypeCode?: string;
-  address?: IAddress;
+  address: IAddress;
   boardCodes?: Array<string>;
-  categoryCode?: string;
+  categoryCode: string;
   categoryGroupCode?: string;
-  city?: ICityName;
+  city: ICityName;
   code?: number;
   chainCode?: string;
   coordinates?: ICoordinates;
-  countryCode?: string;
-  description?: { content: string };
-  destinationCode?: string;
-  email?: string;
+  countryCode: string;
+  description: { content: string };
+  destinationCode: string;
+  email: string;
   facilities?: Array<IFacilities>;
   giataCode?: number;
-  images?: Array<IImage>;
+  images: Array<IImage>;
   interestPoints?: Array<IInterestPoint>;
   lastUpdate?: string;
   name?: { content: string };
@@ -51,7 +51,7 @@ interface ICoordinates {
   longitude: number;
 }
 
-interface IImage {
+export interface IImage {
   imageTypeCode: string;
   path: string;
   roomCode: string;
@@ -74,7 +74,7 @@ interface IFacilities {
   voucher: boolean;
 }
 
-interface IRoom {
+export interface IRoom {
   characteristicCode: string;
   isParentRoom: boolean;
   maxAdults: number;
@@ -84,6 +84,8 @@ interface IRoom {
   minPax: number;
   roomCode: string;
   roomType: string;
+  roomFacilities: Array<IRoomFacilities>
+  roomStays: Array<IRoomStays>
 }
 
 interface ITerminal {
@@ -104,4 +106,19 @@ interface IInterestPoint {
   facilityGroupCode: number;
   order: number;
   poiName: string;
+}
+
+interface IRoomFacilities {
+  facilityCode: boolean,
+  facilityGroupCode: number,
+  indLogic: boolean,
+  indFee: boolean,
+  voucher: boolean
+}
+
+interface IRoomStays {
+  stayType: string,
+  order: string,
+  description: string,
+  roomStayFacilities: Array<{facilityCode: number, facilityGroupCode: number, number: number}>
 }
