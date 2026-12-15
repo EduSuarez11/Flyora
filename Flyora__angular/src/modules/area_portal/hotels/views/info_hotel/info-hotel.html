@@ -1,0 +1,165 @@
+<div class="info-hotel">
+  <div class="info-hotel__hero" [style.background-image]="'url(' + `${url_image_hotelbeds}${hotel().images[0].path}` + ')'">
+    <div class="container-fluid px-4">
+      <p class="info-hotel__breadcrumb">Inicio &rsaquo; Hoteles &rsaquo; {{ hotel().name?.content }}</p>
+      <h1 class="info-hotel__title">{{ hotel().name?.content }}</h1>
+      <p class="info-hotel__location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+        {{ hotel().address?.content }}
+      </p>
+      <p class="info-hotel__rating">
+        <span class="info-hotel__stars">★★★★★</span>
+        <strong>{{ hotel().ranking }}</strong>
+        <span>(2.348 reseñas)</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="container-fluid px-4 py-4">
+    <div class="info-hotel__gallery">
+      @for (image of coverPhotos; track image.path) {
+        <button class="info-hotel__gallery-item" type="button" (click)="openImage(image)">
+          <span [style.background-image]="'url(' + url_image_hotelbeds + image.path + ')'"></span>
+        </button>
+      }
+      <button class="info-hotel__gallery-more" type="button" (click)="openAllImages()">Ver todas las fotos</button>
+    </div>
+
+    <div class="row g-4 mt-1">
+      <div class="col-lg-7">
+        <h2 class="info-hotel__section-title">Descubre la esencia de {{ hotel().city?.content }}</h2>
+        <p class="info-hotel__description">{{ hotel().description?.content }}</p>
+      </div>
+      <div class="col-lg-5">
+        <h2 class="info-hotel__section-title">Lo más destacado</h2>
+        <ul class="info-hotel__highlights">
+          @for (destacado of hotel().wildCards ?? []; track $index) {
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+              {{ destacado.hotelRoomDescription.content }}
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <section class="info-hotel__block">
+      <h2 class="info-hotel__section-title">Servicios del hotel</h2>
+      <div class="info-hotel__services">
+        @for (servicio of hotel().boardCodes ?? []; track servicio) {
+          <span class="info-hotel__service">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+            {{ servicio }}
+          </span>
+        }
+      </div>
+    </section>
+
+    <section class="info-hotel__block">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
+        <h2 class="info-hotel__section-title mb-0">Habitaciones disponibles</h2>
+        <span class="info-hotel__hint">Ver todas las habitaciones</span>
+      </div>
+      <div class="info-hotel__rooms">
+        @if (roomsFiltered()!.length > 0) {
+          @for (habitacion of roomsFiltered(); track $index) {
+            <article class="info-hotel__room">
+              <div
+                class="info-hotel__room-image"
+                [style.background-image]="'url(' + url_image_hotelbeds + 'nebula/hab-1.jpg)'"
+              ></div>
+              <div class="info-hotel__room-body">
+                <h3 class="info-hotel__room-name">{{ habitacion!.roomType }}</h3>
+                <p class="info-hotel__room-meta">
+                  <span>{{ habitacion!.maxPax }} personas</span>
+                  <span>{{ habitacion!.maxAdults }} adultos</span>
+                </p>
+                <p class="info-hotel__room-extra">
+                  @for (estancia of habitacion!.roomStays ?? []; track $index) {
+                    <span>{{ estancia.description }}</span>
+                  }
+                </p>
+              </div>
+              <div class="info-hotel__room-price">
+                <small>desde</small>
+                <strong>1000 €</strong>
+                <small>/ noche</small>
+                <button type="button">Reservar</button>
+              </div>
+            </article>
+          }
+        }
+         @else {
+          <p class="info-hotel__empty">No hay habitaciones disponibles.</p>
+        }
+      </div>
+      <nav class="info-hotel__pagination" aria-label="Paginación de habitaciones">
+        <button type="button" aria-label="Anterior" (click)="changePageRooms(roomsPage() - 1)">‹</button>
+        @for (pagina of numOfPagesTotal(); track pagina) {
+          <button
+            type="button"
+            [class.info-hotel__page--active]="pagina === roomsPage()"
+            (click)="changePageRooms(pagina)"
+          >{{ pagina }}</button>
+        }
+        <button type="button" aria-label="Siguiente" (click)="changePageRooms(roomsPage() + 1)">›</button>
+      </nav>
+    </section>
+
+    <section class="info-hotel__block">
+      <h2 class="info-hotel__section-title">Opiniones de nuestros huéspedes</h2>
+      <div class="row g-3 align-items-center">
+        <div class="col-md-3 info-hotel__score">
+          <strong>{{ hotel().ranking }}</strong><span>/5</span>
+          <p class="info-hotel__stars mb-1">★★★★★</p>
+          <small>Basado en 2.348 reseñas</small>
+        </div>
+        <div class="col-md-9 info-hotel__reviews">
+          <article>
+            <strong>Laura M.</strong>
+            <p>★★★★★</p>
+            <p>«Una estancia increíble. La ubicación es perfecta y el personal encantador.»</p>
+          </article>
+          <article>
+            <strong>Carlos R.</strong>
+            <p>★★★★★</p>
+            <p>«Habitación cómoda y desayuno excelente. Repetiremos seguro.»</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-hotel__block">
+      <h2 class="info-hotel__section-title">Ubicación</h2>
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div class="info-hotel__map" role="img" aria-label="Mapa de {{ hotel().city?.content }}"></div>
+        </div>
+        <div class="col-lg-4">
+          <h3 class="info-hotel__subsection-title">Lugares de interés cercanos</h3>
+          <ul class="info-hotel__places">
+            @for (points of hotel().interestPoints ?? []; track $index) {
+              <li><span>{{ points.poiName }}</span><strong>{{ points.distance }}</strong></li>
+            }
+          </ul>
+          <p class="info-hotel__coordinates">
+            Coordenadas: {{ hotel().coordinates?.latitude }}, {{ hotel().coordinates?.longitude }}
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+@if (allImagesIsOpen()) {
+  <app-modal-all-images
+    [allImages]="hotel().images"
+    [types]="typesImages"
+    (closeAll)="closeAllImages()"
+    (selected)="openImage($event)"
+  />
+}
+
+@if (selectedImage() !== null) {
+  <app-modal-per-image [image]="selectedImage()!" (close)="closeImage()" (position)="positionImage()" />
+}
