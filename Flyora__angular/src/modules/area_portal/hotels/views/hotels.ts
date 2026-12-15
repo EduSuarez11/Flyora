@@ -62,6 +62,10 @@ export class Hotels implements OnInit{
       this.router.navigate(['/Portal/Hotels'], {queryParams: {page: this.page() + 1}, queryParamsHandling: 'merge'});
     }
   }
+
+  goToHotel(code: number | undefined, countryCode: string) {
+    this.router.navigate([`/Portal/${code as unknown as string}/Hotel`],  {queryParams: {country: countryCode, pageRoom: 1} });
+  }
   
   //  readonly paginas: number[] = paginas;
   readonly estrellas: number[] = [4, 3, 2];

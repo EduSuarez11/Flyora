@@ -158,7 +158,7 @@
                   <p class="hotels__old-price">Por noche antes de impuestos y tasas</p>
                   <!-- <p class="hotels__previous">{{ hotel.precioAnterior }} USD</p> -->
                   <!-- <p class="hotels__current">{{ hotel.precio }} <small>USD</small></p> -->
-                  <button class="hotels__detail" type="button">Ver detalles</button>
+                  <button class="hotels__detail" type="button" (click)="goToHotel(hotel!.code, hotel.countryCode)">Ver detalles</button>
                 </div>
               </div>
             </article>
