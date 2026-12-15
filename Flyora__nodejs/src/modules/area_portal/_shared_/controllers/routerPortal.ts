@@ -18,6 +18,7 @@ export default function routerPortal(config: IConfig, dbService: MongoService): 
 
     router.get('/getAllCities', cityController.getAllCities());
     router.get('/HotelBedsAPI/getHotelByCountry', hotelsController.getHotelByCountry());
+    router.get('/HotelBedsAPI/getHotelByCode/:code', hotelsController.getHotelByCode());
     router.get('/getAllCountries', countryController.getAllCountries());
     return router;
 }
