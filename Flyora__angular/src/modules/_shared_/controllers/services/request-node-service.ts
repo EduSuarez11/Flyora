@@ -24,4 +24,9 @@ export class RequestNodeService {
     GetHotelByCountry(countryParam: string): Observable<IResponseAPI> {
         return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/HotelBedsAPI/getHotelByCountry?country=${countryParam}`);
     }
+
+    GetHotelByCode(countryParam: string, code: string): Observable<IResponseAPI> {
+        return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/HotelBedsAPI/getHotelByCode/${code}?country=${countryParam}`);
+    }
+
 }
