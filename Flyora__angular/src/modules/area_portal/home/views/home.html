@@ -105,7 +105,8 @@
                       <span>{{ ciudad.city }}</span><span class="home__option-code">{{ ciudad.iso3 }}</span>
                     </button>
                   }
-                } @else {
+                }
+                @if (citiesFrom().length === 0) {
                   <p class="home__dropdown-empty">No hay ciudades que coincidan.</p>
                 }
               </div>
@@ -136,7 +137,8 @@
                       <span>{{ ciudad.city }}</span><span class="home__option-code">{{ ciudad.iso3 }}</span>
                     </button>
                   }
-                } @else {
+                }
+                @if (citiesTo().length === 0) {
                   <p class="home__dropdown-empty">No hay ciudades que coincidan.</p>
                 }
               </div>
@@ -151,22 +153,13 @@
             </div>
             @if (activeDropdown() === 'salida') {
               <div class="home__dropdown home__dropdown--calendario">
-                <div class="home__calendario-head">
-                  <button type="button" (click)="previousMonth()" aria-label="Mes anterior">‹</button>
-                  <strong>{{ monthVisible() }}</strong>
-                  <button type="button" (click)="nextMonth()" aria-label="Mes siguiente">›</button>
-                </div>
-                <div class="home__calendario-grid">
-                  @for (dia of dias_semana; track dia) {
-                    <span class="home__dia-label">{{ dia }}</span>
-                  }
-                  @for (indice of emptyBoxes(); track indice) {
-                    <span class="home__dia home__dia--vacio"></span>
-                  }
-                  @for (dia of dayOfTheMonth(); track dia) {
-                    <button class="home__dia" type="button" (click)="selectDay(dia)">{{ dia }}</button>
-                  }
-                </div>
+                <app-calendar
+                  [selectedDate]="exit()"
+                  [minDate]="today"
+                  mode="entrada"
+                  (dateSelected)="exit.set($event)"
+                  (closed)="close()"
+                />
               </div>
             }
           </div>
@@ -179,51 +172,23 @@
             </div>
             @if (activeDropdown() === 'regreso') {
               <div class="home__dropdown home__dropdown--calendario">
-                <div class="home__calendario-head">
-                  <button type="button" (click)="previousMonth()" aria-label="Mes anterior">‹</button>
-                  <strong>{{ monthVisible() }}</strong>
-                  <button type="button" (click)="nextMonth()" aria-label="Mes siguiente">›</button>
-                </div>
-                <div class="home__calendario-grid">
-                  @for (dia of dias_semana; track dia) {
-                    <span class="home__dia-label">{{ dia }}</span>
-                  }
-                  @for (indice of emptyBoxes(); track indice) {
-                    <span class="home__dia home__dia--vacio"></span>
-                  }
-                  @for (dia of dayOfTheMonth(); track dia) {
-                    <button class="home__dia" type="button" [disabled]="dayDisabled(dia)" (click)="selectDay(dia)">{{ dia }}</button>
-                  }
-                </div>
+                <app-calendar
+                  [selectedDate]="_return()"
+                  [minDate]="exit()"
+                  mode="salida"
+                  (dateSelected)="_return.set($event)"
+                  (closed)="close()"
+                />
               </div>
             }
           </div>
 
-          <div class="home__filter-wrap">
-            <div class="home__filter" (click)="openDropdown('pasajeros')">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
-              <span class="home__filter-text"><small>Pasajeros</small><strong>{{ passengerSummary() }} pasajero/s @if(pet()) {+ mascota}</strong></span>
-              <svg class="home__filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-            </div>
-            @if (activeDropdown() === 'pasajeros') {
-              <div class="home__dropdown home__dropdown--pasajeros">
-                @for (tipo of tiposPasajeros; track tipo.clave) {
-                  <div class="home__pasajero-fila">
-                    <span class="home__pasajero-texto"><strong>{{ tipo.nombre }}</strong><small>{{ tipo.detalle }}</small></span>
-                    <span class="home__contador">
-                      <button type="button" [disabled]="!canChange(tipo.clave, -1)" (click)="changePassengers(tipo.clave, -1)" aria-label="Quitar">−</button>
-                      <span>{{ passingValue(tipo.clave) }}</span>
-                      <button type="button" [disabled]="!canChange(tipo.clave, 1)" (click)="changePassengers(tipo.clave, 1)" aria-label="Añadir">+</button>
-                    </span>
-                  </div>
-                }
-                <label class="home__mascota">
-                  <input type="checkbox" [checked]="pet()" (change)="pet.set($event.target.checked)" />
-                  Viajo con mascota
-                </label>
-              </div>
-            }
-          </div>
+          <app-people-filter
+            mode="vuelos"
+            [active]="activeDropdown() === 'pasajeros'"
+            (toggled)="openDropdown('pasajeros')"
+            (closed)="close()"
+          />
           } @else if (typeSearch() === 'hoteles') {
           <div class="home__filter-wrap home__filter-wrap--wide">
             <div class="home__filter">
