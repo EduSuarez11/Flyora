@@ -1,0 +1,26 @@
+<div class="calendar" [class.calendar--salida]="mode() === 'salida'">
+  <div class="calendar__head">
+    <button type="button" (click)="previousMonth()" aria-label="Mes anterior">‹</button>
+    <strong>{{ monthVisible() }}</strong>
+    <button type="button" (click)="nextMonth()" aria-label="Mes siguiente">›</button>
+  </div>
+
+  <div class="calendar__grid">
+    @for (dia of diasSemana; track dia) {
+      <span class="calendar__day-label">{{ dia }}</span>
+    }
+    @for (indice of emptyBoxes(); track indice) {
+      <span class="calendar__day calendar__day--empty"></span>
+    }
+    @for (dia of dayOfTheMonth(); track dia) {
+      <button
+        class="calendar__day"
+        type="button"
+        [disabled]="dayDisabled(dia)"
+        (click)="selectDay(dia)"
+      >{{ dia }}</button>
+    }
+  </div>
+
+  <button class="calendar__close" type="button" (click)="close()">Cerrar</button>
+</div>

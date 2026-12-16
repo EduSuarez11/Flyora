@@ -1,0 +1,45 @@
+<div class="home__filter-wrap people-filter">
+  <div class="home__filter people-filter__trigger" (click)="toggle()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+    <span class="home__filter-text">
+      <small>{{ mode() === 'hoteles' ? 'Huéspedes' : 'Pasajeros' }}</small>
+      <strong>{{ summary() }}</strong>
+    </span>
+    <svg class="home__filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </div>
+
+  @if (active()) {
+    <div class="home__dropdown home__dropdown--pasajeros">
+      @for (tipo of tiposPasajeros; track tipo.clave) {
+        <div class="home__pasajero-fila">
+          <span class="home__pasajero-texto"><strong>{{ tipo.nombre }}</strong><small>{{ tipo.detalle }}</small></span>
+          <span class="home__contador">
+            <button type="button" [disabled]="!canChange(tipo.clave, -1)" (click)="changePeople(tipo.clave, -1)" aria-label="Quitar">−</button>
+            <span>{{ passingValue(tipo.clave) }}</span>
+            <button type="button" [disabled]="!canChange(tipo.clave, 1)" (click)="changePeople(tipo.clave, 1)" aria-label="Añadir">+</button>
+          </span>
+        </div>
+      }
+
+      @if (mode() === 'hoteles') {
+        <div class="home__pasajero-fila">
+          <span class="home__pasajero-texto"><strong>Habitaciones</strong><small>De 1 a 9 habitaciones</small></span>
+          <span class="home__contador">
+            <button type="button" [disabled]="!canChange('habitaciones', -1)" (click)="changePeople('habitaciones', -1)" aria-label="Quitar">−</button>
+            <span>{{ rooms() }}</span>
+            <button type="button" [disabled]="!canChange('habitaciones', 1)" (click)="changePeople('habitaciones', 1)" aria-label="Añadir">+</button>
+          </span>
+        </div>
+      }
+
+      @if (mode() === 'vuelos') {
+        <label class="home__mascota">
+          <input type="checkbox" [checked]="pet()" (change)="togglePet($event)" />
+          Viajo con mascota
+        </label>
+      }
+
+      <button class="people-filter__done" type="button" (click)="close()">Listo</button>
+    </div>
+  }
+</div>
