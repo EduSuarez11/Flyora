@@ -1,12 +1,6 @@
-import { Component, computed, input, output, signal, Signal, WritableSignal } from '@angular/core';
-
-export interface IPeopleSelection {
-  adults: number;
-  children: number;
-  babies: number;
-  rooms: number;
-  pet: boolean;
-}
+import { Component, computed, input, model, ModelSignal, output, Signal } from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
+import { IPeopleSelection } from '../../../../area_portal/_shared_/models/IPeopleSelection';
 
 interface OpcionPasajero {
   clave: 'adultos' | 'ninos' | 'bebes';
@@ -20,7 +14,16 @@ interface OpcionPasajero {
   styleUrl: './people-filter.css',
   templateUrl: './people-filter.html',
 })
-export class PeopleFilter {
+export class PeopleFilter implements FormValueControl<IPeopleSelection> {
+  value: ModelSignal<IPeopleSelection> = model<IPeopleSelection>({
+    adults: 1,
+    children: 0,
+    babies: 0,
+    rooms: 1,
+    pet: false
+  });
+  touched: ModelSignal<boolean> = model<boolean>(false);
+
   mode = input<string>('vuelos');
   active = input<boolean>(false);
 
@@ -34,25 +37,25 @@ export class PeopleFilter {
     { clave: 'bebes', nombre: 'Bebés', detalle: 'Menos de 2 años' },
   ];
 
-  adults: WritableSignal<number> = signal<number>(1);
-  children: WritableSignal<number> = signal<number>(0);
-  babies: WritableSignal<number> = signal<number>(0);
-  rooms: WritableSignal<number> = signal<number>(1);
-  pet: WritableSignal<boolean> = signal<boolean>(false);
+  adults: Signal<number> = computed<number>(() => this.value().adults);
+  children: Signal<number> = computed<number>(() => this.value().children);
+  babies: Signal<number> = computed<number>(() => this.value().babies);
+  rooms: Signal<number> = computed<number>(() => this.value().rooms);
+  pet: Signal<boolean> = computed<boolean>(() => this.value().pet);
 
-  totalPasajeros: Signal<number> = computed<number>(
+  totalPassengers: Signal<number> = computed<number>(
     () => this.adults() + this.children() + this.babies()
   );
 
   summary: Signal<string> = computed<string>(() => {
     if (this.mode() === 'hoteles') {
-      const habitaciones: string = `${this.rooms()} ${this.rooms() === 1 ? 'habitación' : 'habitaciones'}`;
-      return `${this.adults() + this.children()} huésped/es · ${habitaciones}`;
+      const rooms: string = `${this.rooms()} ${this.rooms() === 1 ? 'habitación' : 'habitaciones'}`;
+      return `${this.totalPassengers()} huésped/es · ${rooms}`;
     }
-    return `${this.totalPasajeros()} pasajero/s${this.pet() ? ' + mascota' : ''}`;
+    return `${this.totalPassengers()} pasajero/s${this.pet() ? ' + mascota' : ''}`;
   });
 
-  passingValue(key: string): number {
+  passingValue(key: 'adultos' | 'ninos' | 'bebes' | 'habitaciones'): number {
     switch (key) {
       case 'adultos':
         return this.adults();
@@ -63,7 +66,6 @@ export class PeopleFilter {
       case 'habitaciones':
         return this.rooms();
     }
-    return 0;
   }
 
   canChange(key: 'adultos' | 'ninos' | 'bebes' | 'habitaciones', delta: number): boolean {
@@ -77,27 +79,36 @@ export class PeopleFilter {
       return;
     }
 
+    const selection: IPeopleSelection = { ...this.value() };
+
     switch (key) {
       case 'adultos':
-        this.adults.update((valor: number) => valor + delta);
+        selection.adults += delta;
         break;
       case 'ninos':
-        this.children.update((valor: number) => valor + delta);
+        selection.children += delta;
         break;
       case 'bebes':
-        this.babies.update((valor: number) => valor + delta);
+        selection.babies += delta;
         break;
       case 'habitaciones':
-        this.rooms.update((valor: number) => valor + delta);
+        selection.rooms += delta;
         break;
     }
 
-    this.selectionEmit();
+    this.value.set(selection);
+    this.touched.set(true);
+    this.selectionChange.emit(selection);
   }
 
   togglePet(event: Event): void {
-    this.pet.set((event.target as HTMLInputElement).checked);
-    this.selectionEmit();
+    const selection: IPeopleSelection = {
+      ...this.value(),
+      pet: (event.target as HTMLInputElement).checked
+    };
+    this.value.set(selection);
+    this.touched.set(true);
+    this.selectionChange.emit(selection);
   }
 
   toggle(): void {
@@ -106,17 +117,5 @@ export class PeopleFilter {
 
   close(): void {
     this.closed.emit();
-  }
-
-  private selectionEmit(): void {
-    const isHotels: boolean = this.mode() === 'hoteles';
-    const selection: IPeopleSelection = {
-      adults: this.adults(),
-      children: this.children(),
-      babies: isHotels ? 0 : this.babies(),
-      rooms: isHotels ? this.rooms() : 0,
-      pet: isHotels ? false : this.pet()
-    };
-    this.selectionChange.emit(selection);
   }
 }

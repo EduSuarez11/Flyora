@@ -1,4 +1,5 @@
-import { Component, computed, input, output, signal, Signal, WritableSignal } from '@angular/core';
+import { Component, computed, input, model, output, signal, Signal, WritableSignal } from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
 
 @Component({
   imports: [],
@@ -6,43 +7,49 @@ import { Component, computed, input, output, signal, Signal, WritableSignal } fr
   styleUrl: './calendar.css',
   templateUrl: './calendar.html',
 })
-export class Calendar {
-  selectedDate = input<Date | null>(null);
-  minDate = input<Date | null>(null);
-  mode = input<'entrada' | 'salida'>('entrada');
+export class Calendar implements FormValueControl<Date | null> {
+  readonly value = model<Date | null>(null);
+  readonly touched = model<boolean>(false);
 
-  dateSelected = output<Date>();
-  closed = output<void>();
+  readonly selectedDate = input<Date | null>(null);
+  readonly minDate = input<Date | null>(null);
+  readonly mode = input<'entrada' | 'salida'>('entrada');
 
-  private meses: string[] = [
+  readonly dateSelected = output<Date>();
+  readonly closed = output<void>();
+
+  private readonly meses: readonly string[] = [
     'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
     'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
   ];
-  diasSemana: string[] = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+  readonly diasSemana: readonly string[] = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
-  yearView: WritableSignal<number> = signal<number>( (this.selectedDate() ?? new Date()).getFullYear() );
-  monthView: WritableSignal<number> = signal<number>( (this.selectedDate() ?? new Date()).getMonth() );
+  private readonly fechaInicial: Date = this.value() ?? this.selectedDate() ?? new Date();
+  readonly yearView: WritableSignal<number> = signal<number>(this.fechaInicial.getFullYear());
+  readonly monthView: WritableSignal<number> = signal<number>(this.fechaInicial.getMonth());
 
-  dayOfTheMonth: Signal<number[]> = computed<number[]>(() => {
+  readonly dayOfTheMonth: Signal<number[]> = computed<number[]>(() => {
     const total: number = new Date(this.yearView(), this.monthView() + 1, 0).getDate();
     return Array.from({ length: total }, (_, indice: number) => indice + 1);
   });
 
-  emptyBoxes: Signal<number[]> = computed<number[]>(() => {
+  readonly emptyBoxes: Signal<number[]> = computed<number[]>(() => {
     const total: number = (new Date(this.yearView(), this.monthView(), 1).getDay() + 6) % 7;
     return Array.from({ length: total }, (_, indice: number) => indice);
   });
 
-  monthVisible: Signal<string> = computed<string>( () => `${this.meses[this.monthView()]} ${this.yearView()}` );
+  readonly monthVisible: Signal<string> = computed<string>(
+    () => `${this.meses[this.monthView()]} ${this.yearView()}`
+  );
 
-  minAvailableDate: Signal<Date> = computed<Date>(() => {
-    const min: Date = this.minDate() ?? new Date();
-    return new Date(min.getFullYear(), min.getMonth(), min.getDate());
+  readonly minAvailableDate: Signal<Date> = computed<Date>(() => {
+    const minimo: Date = this.minDate() ?? new Date();
+    return new Date(minimo.getFullYear(), minimo.getMonth(), minimo.getDate());
   });
 
-  monthHasSelectableDays: Signal<boolean> = computed<boolean>(() => {
-    const lastDay: Date = new Date(this.yearView(), this.monthView() + 1, 0);
-    return lastDay >= this.minAvailableDate();
+  readonly monthHasSelectableDays: Signal<boolean> = computed<boolean>(() => {
+    const ultimoDia: Date = new Date(this.yearView(), this.monthView() + 1, 0);
+    return ultimoDia >= this.minAvailableDate();
   });
 
   previousMonth(): void {
@@ -52,26 +59,26 @@ export class Calendar {
 
     if (this.monthView() === 0) {
       this.monthView.set(11);
-      this.yearView.update((year: number) => year - 1);
+      this.yearView.update((anio: number) => anio - 1);
       return;
     }
 
-    this.monthView.update((month: number) => month - 1);
+    this.monthView.update((mes: number) => mes - 1);
   }
 
   nextMonth(): void {
     if (this.monthView() === 11) {
       this.monthView.set(0);
-      this.yearView.update((year: number) => year + 1);
+      this.yearView.update((anio: number) => anio + 1);
       return;
     }
 
-    this.monthView.update((month: number) => month + 1);
+    this.monthView.update((mes: number) => mes + 1);
   }
 
   dayDisabled(day: number): boolean {
-    const _date: Date = new Date(this.yearView(), this.monthView(), day);
-    return _date < this.minAvailableDate();
+    const fecha: Date = new Date(this.yearView(), this.monthView(), day);
+    return fecha < this.minAvailableDate();
   }
 
   selectDay(day: number): void {
@@ -79,7 +86,10 @@ export class Calendar {
       return;
     }
 
-    this.dateSelected.emit(new Date(this.yearView(), this.monthView(), day));
+    const fecha: Date = new Date(this.yearView(), this.monthView(), day);
+    this.value.set(fecha);
+    this.touched.set(true);
+    this.dateSelected.emit(fecha);
   }
 
   close(): void {
