@@ -12,13 +12,15 @@ export default function routerPortal(config: IConfig, dbService: MongoService): 
     const hotelsController = new HotelsController({
         hotelsBedsUrl: config.hotelsBedsUrl,
         hotelsBedsApiKey: config.hotelsBedsApiKey,
-        hotelsBedsSecretKey: config.hotelsBedsSecretKey
+        hotelsBedsSecretKey: config.hotelsBedsSecretKey,
+        hotelBedsBookingUrl: config.hotelBedsBookingUrl
     });
     const countryController = new CountryController({urlCountryApi: config.urlCountryApi,keyCountryApi: config.keyCountryApi});
 
     router.get('/getAllCities', cityController.getAllCities());
     router.get('/HotelBedsAPI/getHotelByCountry', hotelsController.getHotelByCountry());
     router.get('/HotelBedsAPI/getHotelByCode/:code', hotelsController.getHotelByCode());
+    router.post('/HotelBedsAPI/getRoomsByCode', hotelsController.getRoomsByCode());
     router.get('/getAllCountries', countryController.getAllCountries());
     return router;
 }
