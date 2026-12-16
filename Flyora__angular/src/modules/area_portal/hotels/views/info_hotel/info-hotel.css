@@ -28,7 +28,7 @@
 }
 
 .info-hotel__hero {
-  min-height: 300px;
+  min-height: 240px;
   padding: 2.5rem 0 2rem;
   background-color: var(--surface);
   background-position: center;
@@ -161,6 +161,88 @@
   height: 16px;
   flex: none;
   color: #16a34a;
+}
+
+.info-hotel__dates {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+}
+
+.info-hotel__search-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.info-hotel__search-button:hover {
+  background: var(--primary-hover);
+}
+
+.info-hotel__search-button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.info-hotel__date-wrap {
+  position: relative;
+  z-index: 5;
+}
+
+.info-hotel__date-wrap app-calendar {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 6;
+  min-width: 250px;
+}
+
+.info-hotel__date-button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 170px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background: #fff;
+  color: var(--dark);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.info-hotel__date-button:hover {
+  border-color: var(--primary);
+}
+
+.info-hotel__date-button small {
+  color: var(--muted);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.info-hotel__date-button strong {
+  font-size: 0.8125rem;
 }
 
 .info-hotel__block {
@@ -358,7 +440,6 @@
   height: 240px;
   border-radius: 0.875rem;
   background-color: #dbeafe;
-  background-image: url('/imagenes/info-hotel-mapa.jpg');
   background-position: center;
   background-size: cover;
 }
