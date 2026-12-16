@@ -24,6 +24,7 @@ const configuration:IConfig = {
     hotelsBedsUrl: process.env.URL_HOTELBEDS_API,
     hotelsBedsApiKey: process.env.HOTELBEDS_API_KEY,
     hotelsBedsSecretKey: process.env.HOTELBEDS_SECRET_KEY,
+    hotelBedsBookingUrl: process.env.URL_HOTELBEDS_BOOKING_API,
     urlCountryApi: process.env.URL_COUNTRY_API,
     keyCountryApi: process.env.KEY_COUNTRY_API
 }

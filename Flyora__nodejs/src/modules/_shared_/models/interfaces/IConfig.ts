@@ -17,6 +17,7 @@ export interface IConfig {
     hotelsBedsUrl: string | undefined;
     hotelsBedsApiKey: string | undefined;
     hotelsBedsSecretKey: string | undefined;
+    hotelBedsBookingUrl: string | undefined;
     urlCountryApi: string | undefined;
     keyCountryApi: string | undefined;
 }
