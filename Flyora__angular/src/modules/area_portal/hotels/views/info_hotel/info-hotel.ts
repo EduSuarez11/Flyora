@@ -5,14 +5,19 @@ import { ModalAllImages } from './modal_all_images/modal-all-images';
 import { ModalPerImage } from './modal_per_image/modal-per-image';
 import { environment } from '../../../../../environments/environment.development';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
+import { lastValueFrom, map } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Calendar } from '../../../../_shared_/views/components/_calendar/calendar';
-import { IPeopleSelection, PeopleFilter } from '../../../../_shared_/views/components/_peopleFilter/people-filter';
+import { PeopleFilter } from '../../../../_shared_/views/components/_peopleFilter/people-filter';
 import { Map as LeafletMap, Marker as LeafletMarker } from 'leaflet';
+import { IPeopleSelection } from '../../../_shared_/models/IPeopleSelection';
+import { ISearchRoomForm } from '../../models/ISearchRoomForm';
+import { form, FormField, max, maxDate, min, minDate, required, validate, FormRoot, FieldTree, TreeValidationResult } from '@angular/forms/signals';
+import { RequestNodeService } from '../../../../_shared_/controllers/services/request-node-service';
+import { IRoomData } from '../../models/IRoomData';
 
 @Component({
-  imports: [ModalAllImages, ModalPerImage, Calendar, DatePipe, PeopleFilter],
+  imports: [ModalAllImages, ModalPerImage, Calendar, DatePipe, PeopleFilter, FormField, FormRoot],
   selector: 'app-info-hotel',
   styleUrl: './info-hotel.css',
   templateUrl: './info-hotel.html',
@@ -20,6 +25,7 @@ import { Map as LeafletMap, Marker as LeafletMarker } from 'leaflet';
 export class InfoHotel {
   private activatedRoute = inject(ActivatedRoute);
   private router = inject(Router);
+  private requestNode = inject(RequestNodeService);
   url_image_hotelbeds: string = environment.URL_IMAGE_HOTELBEDS;
   typesImages: string[] = ['', 'HAB', 'TER', 'RES', 'BAR', 'PIS', 'GEN', 'COM', 'DEP'];
   private roomsPerPage: number = 9;
@@ -49,12 +55,13 @@ export class InfoHotel {
   }
 
   hotel: Signal<IHotel> = toSignal(this.activatedRoute.data.pipe(map((data) => data['hotels'][0])), { initialValue: [] })
-  
+  rooms: WritableSignal<IRoomData[]> = signal<IRoomData[]>([{ code: '', name: '', rates: [] }]);
+
   roomsPage: Signal<number> = toSignal(this.activatedRoute.queryParamMap.pipe(map(params => Math.max(1, parseInt(params.get('pageRoom') ?? '') || 1))), { initialValue: 1 });
   totalPageRooms: Signal<number> = computed<number>(() => Math.ceil(this.hotel().rooms!.length / this.roomsPerPage));
   minRoomsForPage: Signal<number> = computed<number>(() => this.roomsPage() * this.roomsPerPage - this.roomsPerPage);
   maxRoomsForPage: Signal<number> = computed<number>(() => this.roomsPage() * this.roomsPerPage);
-  positionImage = signal<number>(1);
+  positionImage = signal<number>(1); 
 
   roomsFiltered: Signal<IRoom[]> = computed<IRoom[]>(
     () => this.hotel().rooms!.slice(this.minRoomsForPage(), this.maxRoomsForPage())
@@ -68,31 +75,108 @@ export class InfoHotel {
   });
 
   today: Date = new Date();
-  checkIn: WritableSignal<Date | null> = signal<Date | null>(null);
-  checkOut: WritableSignal<Date | null> = signal<Date | null>(null);
+
+  private formatDate(date: Date): string {
+    const year: number = date.getFullYear();
+    const month: string = String(date.getMonth() + 1).padStart(2, '0');
+    const day: string = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  searchModel = signal<ISearchRoomForm>({
+    checkIn: null,
+    checkOut: null,
+    people: { adults: 1, children: 0, babies: 0, rooms: 1, pet: false }
+  });
+
+  searchRoomForm = form(
+    this.searchModel,
+    (schema) => {
+      required(schema.checkIn, { message: 'Selecciona la fecha de entrada.' });
+      minDate(schema.checkIn, this.today, { message: 'La entrada no puede ser anterior a hoy.' });
+
+      required(schema.checkOut, { message: 'Selecciona la fecha de salida.' });
+      validate(schema.checkOut, ({ value, valueOf }) => {
+        const exit: Date | null = value();
+        const entry: Date | null = valueOf(schema.checkIn);
+
+        if (exit === null || entry === null) {
+          return null;
+        }
+
+        if (exit <= entry) {
+          return { kind: 'subsequentExit', message: 'La salida debe ser posterior a la entrada.' };
+        }
+
+        return null;
+      });
+
+      min(schema.people.adults, 1, { message: 'Debe haber al menos 1 adulto.' });
+      max(schema.people.adults, 9, { message: 'Máximo 9 adultos.' });
+      min(schema.people.rooms, 1, { message: 'Debe haber al menos 1 habitación.' });
+      max(schema.people.rooms, 9, { message: 'Máximo 9 habitaciones.' });
+      validate(schema.people, ({ value }) => {
+        const persons: IPeopleSelection = value();
+        const total: number = persons.adults + persons.children + persons.babies;
+
+        if (total > 10) {
+          return { kind: 'maxPeople', message: 'Máximo 10 personas.' };
+        }
+
+        return null;
+      });
+    },
+    {
+      submission: {
+        action: async (
+          field: FieldTree<ISearchRoomForm, string | number, "writable">,
+          detail: {
+            root: FieldTree<ISearchRoomForm, string | number, "writable">,
+            submitted: FieldTree<unknown, string | number, "writable">
+          }
+        ): Promise<TreeValidationResult> => {
+          //console.log(this.searchModel());
+          const checkIn: Date | null = field.checkIn().value();
+          const checkOut: Date | null = field.checkOut().value();
+
+          if (checkIn === null || checkOut === null) {
+            return { kind: 'missingDates', message: 'Debes seleccionar las fechas.' };
+          }
+
+          const { code, message, data } = await lastValueFrom(this.requestNode.GetRoomsByCodeHotel({
+            stay: {
+              checkIn: this.formatDate(checkIn),
+              checkOut: this.formatDate(checkOut)
+            },
+            occupancies: [
+              {
+                adults: field.people.adults().value(),
+                children: field.people.children().value(),
+                rooms: field.people.rooms().value()
+              }
+            ],
+            hotels: {
+              hotel: [this.hotel().code]
+            }
+          }));
+
+           console.log('Rooms del hotel: ', data);
+          if (code !== 0) return { kind: 'errorGetRooms', message };
+        
+          this.rooms.set(data.hotels);
+          return null;
+        },
+      }
+    }
+  );
+
   activeDateDropdown: WritableSignal<string | null> = signal<string | null>(null);
   activePeopleDropdown: WritableSignal<boolean> = signal<boolean>(false);
-  selectedPeople: WritableSignal<IPeopleSelection> = signal<IPeopleSelection>({
-    adults: 1,
-    children: 0,
-    babies: 0,
-    rooms: 1,
-    pet: false
-  });
 
   togglePeopleDropdown(): void {
     this.activePeopleDropdown.update((abierto: boolean) => !abierto);
   }
 
-  onSelectionChange(seleccion: IPeopleSelection): void {
-    this.selectedPeople.set(seleccion);
-  }
-
-  buscarHabitaciones(): void {
-    console.log('Entrada:', this.checkIn());
-    console.log('Salida:', this.checkOut());
-    console.log('Personas:', this.selectedPeople());
-  }
 
   toggleDateDropdown(campo: 'entrada' | 'salida') {
     if (this.activeDateDropdown() === campo) {

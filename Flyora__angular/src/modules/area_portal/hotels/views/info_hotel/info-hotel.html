@@ -56,49 +56,72 @@
     </section>
 
     <section class="info-hotel__block">
-      <div class="info-hotel__dates">
+      <form class="info-hotel__dates" method="post" [formRoot]="searchRoomForm">
         <div class="info-hotel__date-wrap">
           <button class="info-hotel__date-button" type="button" (click)="toggleDateDropdown('entrada')">
             <small>Entrada</small>
-            <strong>{{ checkIn() ? (checkIn() | date: 'dd MMM yyyy') : 'Elige fecha' }}</strong>
+            <strong>{{ searchModel().checkIn ? (searchModel().checkIn | date: 'dd MMM yyyy') : 'Elige fecha' }}</strong>
           </button>
           @if (activeDateDropdown() === 'entrada') {
             <app-calendar
-              [selectedDate]="checkIn()"
+              [formField]="searchRoomForm.checkIn"
               [minDate]="today"
               mode="entrada"
-              (dateSelected)="checkIn.set($event); activeDateDropdown.set(null)"
+              (dateSelected)="activeDateDropdown.set(null)"
               (closed)="activeDateDropdown.set(null)"
             />
+          }
+          @if (searchRoomForm.checkIn().touched() && searchRoomForm.checkIn().invalid()) {
+            <div class="info-hotel__error">
+              @for (error of searchRoomForm.checkIn().errors(); track error) {
+                <p>{{ error.message }}</p>
+              }
+            </div>
           }
         </div>
         <div class="info-hotel__date-wrap">
           <button class="info-hotel__date-button" type="button" (click)="toggleDateDropdown('salida')">
             <small>Salida</small>
-            <strong>{{ checkOut() ? (checkOut() | date: 'dd MMM yyyy') : 'Elige fecha' }}</strong>
+            <strong>{{ searchModel().checkOut ? (searchModel().checkOut | date: 'dd MMM yyyy') : 'Elige fecha' }}</strong>
           </button>
           @if (activeDateDropdown() === 'salida') {
-            <app-calendar
-              [selectedDate]="checkOut()"
+            <app-calendar 
+              [formField]="searchRoomForm.checkOut"
               mode="salida"
-              (dateSelected)="checkOut.set($event); activeDateDropdown.set(null)"
+              (dateSelected)="activeDateDropdown.set(null)"
               (closed)="activeDateDropdown.set(null)"
             />
           }
+          @if (searchRoomForm.checkOut().touched() && searchRoomForm.checkOut().invalid()) {
+            <div class="info-hotel__error">
+              @for (error of searchRoomForm.checkOut().errors(); track error) {
+                <p>{{ error.message }}</p>
+              }
+            </div>
+          }
         </div>
 
-        <app-people-filter
-          mode="hoteles"
-          [active]="activePeopleDropdown()"
-          (toggled)="togglePeopleDropdown()"
-          (closed)="activePeopleDropdown.set(false)"
-          (selectionChange)="onSelectionChange($event)"
-        />
-        <button class="info-hotel__search-button" type="button" (click)="buscarHabitaciones()">
+        <div class="info-hotel__people-wrap">
+          <app-people-filter
+            mode="hoteles"
+            [formField]="searchRoomForm.people"
+            [active]="activePeopleDropdown()"
+            (toggled)="togglePeopleDropdown()"
+            (closed)="activePeopleDropdown.set(false)"
+          />
+          @if (searchRoomForm.people().touched() && searchRoomForm.people().invalid()) {
+            <div class="info-hotel__error">
+              @for (error of searchRoomForm.people().errors(); track error) {
+                <p>{{ error.message }}</p>
+              }
+            </div>
+          }
+        </div>
+        <button class="info-hotel__search-button" type="submit" [disabled]="searchRoomForm().invalid()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           Buscar habitaciones
         </button>
-      </div>
+      </form>
 
       <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
         <h2 class="info-hotel__section-title mb-0">Habitaciones disponibles</h2>
