@@ -14,6 +14,7 @@ export class FetchExternalService {
     private readonly hotelBedsUrl: string;
     private readonly hotelBedsApiKey: string;
     private readonly hotelBedsSecretKey: string;
+    private readonly hotelBedsBookingUrl: string;
     private readonly countryApiUrl: string;
     private readonly keyCountryApi: string;
 
@@ -26,6 +27,7 @@ export class FetchExternalService {
         this.hotelBedsUrl = config.hotelsBedsUrl || '';
         this.hotelBedsApiKey = config.hotelsBedsApiKey || '';
         this.hotelBedsSecretKey = config.hotelsBedsSecretKey || '';
+        this.hotelBedsBookingUrl = config.hotelBedsBookingUrl || '';
         this.countryApiUrl = config.urlCountryApi || '';
         this.keyCountryApi = config.keyCountryApi || '';
 
@@ -96,7 +98,17 @@ export class FetchExternalService {
                 'X-Signature': signature
             };
 
-            const response: Response = await fetch(options.url, { method: options.method, headers });
+            if (options.method === 'POST') {
+                headers['Accept'] = 'application/json';
+                headers['Accept-Encoding'] = 'gzip';
+                headers['Content-Type'] = 'application/json';
+            }
+
+            const response: Response = await fetch(options.url, {
+                method: options.method,
+                headers,
+                body: options.body ? JSON.stringify(options.body) : null
+            });
 
             if (!response.ok) {
                 return new ResponseAPI(1, `Error en la petición a HotelBeds (${response.status}).`, null).toPrimitives();
@@ -104,7 +116,7 @@ export class FetchExternalService {
 
             const data: any = await response.json();
 
-            return new ResponseAPI(0, 'Hoteles obtenidos correctamente.', {hotels: data.hotels, total: data.to }).toPrimitives();
+            return new ResponseAPI(0, 'Hotel/es obtenidos correctamente.', {hotels: data.hotels }).toPrimitives();
         } catch (error: unknown) {
             return new ResponseAPI(1, errorMessage(error), null).toPrimitives();
         }
@@ -116,5 +128,9 @@ export class FetchExternalService {
 
     async getHotelsByCode(countryParam: string, code: string): Promise<IResponseAPI> {
         return await this.requestToHotelBeds({url: `${this.hotelBedsUrl}?countryCode=${countryParam}&codes=${code}&language=CAS`, method: 'GET'});
+    }
+
+    async getRoomsByCode(body: object): Promise<IResponseAPI> {
+        return await this.requestToHotelBeds({url: this.hotelBedsBookingUrl, method: 'POST', body});
     }
 }
