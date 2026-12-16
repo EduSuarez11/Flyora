@@ -29,4 +29,8 @@ export class RequestNodeService {
         return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/HotelBedsAPI/getHotelByCode/${code}?country=${countryParam}`);
     }
 
+    GetRoomsByCodeHotel(body: any): Observable<IResponseAPI> {
+        return this.httpClient.post<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/HotelBedsAPI/getRoomsByCode`, body);
+    }
+
 }
