@@ -1,5 +1,5 @@
 <div class="info-hotel">
-  <div class="info-hotel__hero" [style.background-image]="'url(' + `${url_image_hotelbeds}${hotel().images[0].path}` + ')'">
+  <div class="info-hotel__hero" [style.background-image]="'linear-gradient(180deg, rgba(17, 24, 39, 0.25) 0%, rgba(17, 24, 39, 0.9) 100%), url(' + `${url_image_hotelbeds}${hotel().images[0].path}` + ')'">
     <div class="container-fluid px-4">
       <p class="info-hotel__breadcrumb">Inicio &rsaquo; Hoteles &rsaquo; {{ hotel().name?.content }}</p>
       <h1 class="info-hotel__title">{{ hotel().name?.content }}</h1>
@@ -56,12 +56,56 @@
     </section>
 
     <section class="info-hotel__block">
+      <div class="info-hotel__dates">
+        <div class="info-hotel__date-wrap">
+          <button class="info-hotel__date-button" type="button" (click)="toggleDateDropdown('entrada')">
+            <small>Entrada</small>
+            <strong>{{ checkIn() ? (checkIn() | date: 'dd MMM yyyy') : 'Elige fecha' }}</strong>
+          </button>
+          @if (activeDateDropdown() === 'entrada') {
+            <app-calendar
+              [selectedDate]="checkIn()"
+              [minDate]="today"
+              mode="entrada"
+              (dateSelected)="checkIn.set($event); activeDateDropdown.set(null)"
+              (closed)="activeDateDropdown.set(null)"
+            />
+          }
+        </div>
+        <div class="info-hotel__date-wrap">
+          <button class="info-hotel__date-button" type="button" (click)="toggleDateDropdown('salida')">
+            <small>Salida</small>
+            <strong>{{ checkOut() ? (checkOut() | date: 'dd MMM yyyy') : 'Elige fecha' }}</strong>
+          </button>
+          @if (activeDateDropdown() === 'salida') {
+            <app-calendar
+              [selectedDate]="checkOut()"
+              mode="salida"
+              (dateSelected)="checkOut.set($event); activeDateDropdown.set(null)"
+              (closed)="activeDateDropdown.set(null)"
+            />
+          }
+        </div>
+
+        <app-people-filter
+          mode="hoteles"
+          [active]="activePeopleDropdown()"
+          (toggled)="togglePeopleDropdown()"
+          (closed)="activePeopleDropdown.set(false)"
+          (selectionChange)="onSelectionChange($event)"
+        />
+        <button class="info-hotel__search-button" type="button" (click)="buscarHabitaciones()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          Buscar habitaciones
+        </button>
+      </div>
+
       <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
         <h2 class="info-hotel__section-title mb-0">Habitaciones disponibles</h2>
         <span class="info-hotel__hint">Ver todas las habitaciones</span>
       </div>
       <div class="info-hotel__rooms">
-        @if (roomsFiltered()!.length > 0) {
+        <!-- @if (roomsFiltered()!.length > 0) {
           @for (habitacion of roomsFiltered(); track $index) {
             <article class="info-hotel__room">
               <div
@@ -91,7 +135,7 @@
         }
          @else {
           <p class="info-hotel__empty">No hay habitaciones disponibles.</p>
-        }
+        } -->
       </div>
       <nav class="info-hotel__pagination" aria-label="Paginación de habitaciones">
         <button type="button" aria-label="Anterior" (click)="changePageRooms(roomsPage() - 1)">‹</button>
@@ -133,7 +177,11 @@
       <h2 class="info-hotel__section-title">Ubicación</h2>
       <div class="row g-3">
         <div class="col-lg-8">
-          <div class="info-hotel__map" role="img" aria-label="Mapa de {{ hotel().city?.content }}"></div>
+          @if (mapError() !== '') {
+            <p class="text-danger">{{mapError()}}</p>
+          } @else {
+            <div #mapContainer class="info-hotel__map" aria-label="Mapa de {{ hotel().city?.content }}"></div>
+          }
         </div>
         <div class="col-lg-4">
           <h3 class="info-hotel__subsection-title">Lugares de interés cercanos</h3>
