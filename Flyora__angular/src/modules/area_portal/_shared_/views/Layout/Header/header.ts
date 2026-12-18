@@ -4,10 +4,11 @@ import { StorageGlobal } from '../../../../../_shared_/controllers/services/Stor
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, tap } from 'rxjs';
 import { IClient } from '../../../../../_shared_/models/IClient';
+import { MiniPanel } from './MiniPanelAccount/mini-panel';
 
 @Component({
   selector: 'app-header',
-  imports: [],
+  imports: [MiniPanel],
   templateUrl: './header.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './header.css',

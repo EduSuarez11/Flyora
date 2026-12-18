@@ -42,15 +42,24 @@
         <a role="button" class="header__auth-button header__auth-button--primary" (click)="router.navigateByUrl('/auth/Register')">Regístrate</a>
       </div>
     } @else {
-      <div class="header__profile">
-        <img [src]="client()?.cuenta.avatar" class="header__avatar" />
-        <span class="header__profile-text">
-          <span class="header__profile-name">{{client()?.nombre}} {{client()?.apellidos}}</span>
-          <span class="header__profile-email">{{client()?.cuenta.email}}</span>
-        </span>
-        <svg class="header__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m6 9 6 6 6-6" />
-        </svg>
+      <div class="header__profile dropdown">
+        <a
+          class="header__profile-trigger"
+          href="#"
+          role="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          <img [src]="client()?.cuenta.avatar" class="header__avatar" />
+          <span class="header__profile-text">
+            <span class="header__profile-name">{{client()?.nombre}} {{client()?.apellidos}}</span>
+            <span class="header__profile-email">{{client()?.cuenta.email}}</span>
+          </span>
+          <svg class="header__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </a>
+        <app-mini-panel />
       </div>
     }
   </div>
