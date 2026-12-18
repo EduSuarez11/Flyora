@@ -1,0 +1,180 @@
+<div class="profile profile--child">
+  <div class="profile__hero"
+    [style.background-image]="'linear-gradient(90deg, rgba(49,46,129,0.92) 0%, rgba(79,70,229,0.55) 100%), url(' + heroImage + ')'">
+    <p class="profile__eyebrow">Mi cuenta</p>
+    <h1 class="profile__title">¡Bienvenido de nuevo, {{client()?.nombre}}</h1>
+    <p class="profile__subtitle">Gestiona tu cuenta, consulta tus reservas y descubre nuevas experiencias.</p>
+  </div>
+
+  <div class="profile__main">
+    <section class="profile__card profile__summary">
+      <div class="profile__identity">
+        <div class="profile__avatar-wrap">
+          <img class="profile__avatar" [src]="client()?.cuenta.avatar" alt="Avatar de usuario" />
+          <span class="profile__avatar-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="15" r="5" />
+              <path d="m8 11-2-7h5l2 7M16 11l2-7h-5" />
+            </svg>
+          </span>
+        </div>
+        <div>
+          <h2 class="profile__name">{{ client()?.nombre }}{{ client()?.apellidos }}</h2>
+          <p class="profile__email">{{ client()?.cuenta.email }}</p>
+          <!-- <span class="profile__member">★ Miembro Premium</span> -->
+        </div>
+      </div>
+      <div class="profile__metrics">
+        @for (item of estadisticas; track item.etiqueta) {
+        <div class="profile__metric">
+          <span class="profile__metric-icon">
+            @switch (item.icon) {
+            @case ('flight') {
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" />
+            </svg>
+            }
+            @case ('hotel') {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 14h18M7 10V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v4" />
+            </svg>
+            }
+            @case ('medal') {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="15" r="5" />
+              <path d="m8 11-2-7h5l2 7M16 11l2-7h-5" />
+            </svg>
+            }
+            }
+          </span>
+          <strong>{{ item.valor }}</strong>
+          <small>{{ item.etiqueta }}</small>
+        </div>
+        }
+      </div>
+    </section>
+
+    <section class="profile__card">
+      <header class="profile__section-head">
+        <h2 class="profile__section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M3 10h18M8 3v4M16 3v4" />
+          </svg>
+          Tus próximas reservas
+        </h2>
+        <a class="profile__link" href="#">Ver todas mis reservas →</a>
+      </header>
+      <div class="profile__bookings">
+        @for (hotel of client()?.hotelesReservados; track hotel.titulo) {
+        <article class="profile__booking">
+          <div class="profile__booking-image" [style.background-image]="'url(' + `${url_image_hotelbeds}${hotel.images[0].path}` + ')'"></div>
+          <div class="profile__booking-info">
+            <h3>{{ hotel.name.content }}</h3>
+            <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M3 10h18M8 3v4M16 3v4" />
+              </svg>{{ hotel.checkIn | date: 'd MMM y' }} - {{hotel.checkOut | date: 'd MMM y'}}</p>
+            <p>
+              @if (hotel.tipo === 'vuelo') {
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" />
+              </svg>
+              } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3z" />
+              </svg>
+              }
+              {{ hotel.categoryCode.split('')[0] }} estrellas
+            </p>
+            <span class="profile__status">{{ hotel.status }}</span>
+          </div>
+          <button class="profile__detail" type="button">Ver detalles</button>
+        </article>
+        }
+      </div>
+    </section>
+
+    <div class="profile__bottom">
+      <section class="profile__card">
+        <h2 class="profile__section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="15" r="5" />
+            <path d="m8 11-2-7h5l2 7M16 11l2-7h-5" />
+          </svg>
+          Tus estadísticas
+        </h2>
+        <div class="profile__stats">
+          @for (item of estadisticas; track item.etiqueta) {
+          <div class="profile__stat">
+            <span class="profile__stat-icon">
+              @switch (item.icon) {
+              @case ('flight') {
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" />
+              </svg>
+              }
+              @case ('hotel') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 14h18M7 10V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v4" />
+              </svg>
+              }
+              @case ('medal') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="15" r="5" />
+                <path d="m8 11-2-7h5l2 7M16 11l2-7h-5" />
+              </svg>
+              }
+              }
+            </span>
+            <strong>{{ item.valor }}</strong>
+            <small>{{ item.etiqueta }}</small>
+          </div>
+          }
+        </div>
+        <div class="profile__achievements">
+          @for (logro of logros; track logro) {
+          <span class="profile__achievement">★ {{ logro }}</span>
+          }
+        </div>
+      </section>
+
+      <section class="profile__card">
+        <header class="profile__section-head">
+          <h2 class="profile__section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            Actividad reciente
+          </h2>
+          <a class="profile__link" href="#">Ver historial →</a>
+        </header>
+        <ul class="profile__activity">
+          @for (item of actividad; track item.texto) {
+          <li>
+            <span class="profile__activity-icon">
+              @if (item.icon === 'flight') {
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" />
+              </svg>
+              } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 14h18" />
+              </svg>
+              }
+            </span>
+            <span class="profile__activity-text">{{ item.texto }}</span>
+            <small>{{ item.fecha }}</small>
+            <span class="profile__activity-status">{{ item.estado }}</span>
+          </li>
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
