@@ -5,7 +5,8 @@ export interface IClient {
     nombre?: string | undefined;
     apellidos?: string | undefined;
     cuenta: IAccount;
-    ticketsComprados?: unknown[] | undefined;
-    opiniones?: unknown[] | undefined;
-    favoritos?: unknown[] | undefined;
+    ticketsComprados?: Array<any>;
+    opiniones?: Array<any>;
+    favoritos?: Array<any>;
+    hotelesReservados: Array<any>;
 }
