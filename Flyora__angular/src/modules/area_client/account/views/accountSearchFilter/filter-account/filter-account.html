@@ -1,0 +1,26 @@
+<div class="filter-account">
+  <div class="filter-account__tabs" role="tablist" aria-label="Filtro de reservas">
+    @for (tab of tabs; track tab.key) {
+      <button
+        class="filter-account__tab"
+        [class.filter-account__tab--active]="activeTab() === tab.key"
+        type="button"
+        role="tab"
+        (click)="selectTab(tab.key)"
+      >
+        @if (tab.key === 'active') {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+        }
+        @if (tab.key === 'expired') {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+        }
+        <span>{{ tab.label }} ({{ countFor(tab.key) }})</span>
+      </button>
+    }
+  </div>
+
+  <div class="filter-account__search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+    <input type="search" placeholder="Buscar en tus reservas..." aria-label="Buscar en tus reservas" (input)="onSearch($event)" />
+  </div>
+</div>
