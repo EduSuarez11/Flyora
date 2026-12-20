@@ -1,0 +1,77 @@
+<div class="plane-tickets">
+  <div class="plane-tickets__hero" [style.background-image]="'linear-gradient(90deg, rgba(49,46,129,0.92) 0%, rgba(79,70,229,0.5) 100%), url(' + 'heroImage' + ')'">
+    <h1 class="plane-tickets__title">Mis tickets de vuelos</h1>
+    <p class="plane-tickets__subtitle">Consulta todos tus vuelos reservados</p>
+  </div>
+
+  @if (client()?.ticketsComprados!.length > 0) {
+    <section class="plane-tickets__list" aria-label="Listado de tickets de vuelos">
+      @for (ticket of ticketsVisibles(); track $index) {
+        <article class="ticket">
+          <div class="ticket__image" [style.background-image]="'url(' + `${url_image_hotelbeds}${ticket.imagen}` + ')'"></div>
+
+          <div class="ticket__info">
+            <h2 class="ticket__route">{{ ticket.origen }} → {{ ticket.destino }}</h2>
+            <p class="ticket__date">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+              {{ ticket.fecha }} · {{ ticket.horaSalida }}
+            </p>
+            <p class="ticket__flight">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" /></svg>
+              {{ ticket.vuelo }} · {{ ticket.aerolinea }}
+            </p>
+          </div>
+
+          <div class="ticket__trip">
+            <div class="ticket__endpoint">
+              <strong>{{ ticket.codigoOrigen }}</strong>
+              <span>{{ ticket.ciudadOrigen }}</span>
+              <b>{{ ticket.horaSalida }}</b>
+            </div>
+            <div class="ticket__line" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" /></svg>
+              <span></span>
+            </div>
+            <div class="ticket__endpoint">
+              <strong>{{ ticket.codigoDestino }}</strong>
+              <span>{{ ticket.ciudadDestino }}</span>
+              <b>{{ ticket.horaLlegada }}</b>
+            </div>
+          </div>
+
+          <div class="ticket__actions">
+            <span class="ticket__status" [class.ticket__status--pending]="ticket.estado === 'Pendiente'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                @if (ticket.estado === 'Pendiente') {
+                  <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+                } @else {
+                  <path d="m5 12 4 4L19 6" />
+                }
+              </svg>
+              {{ ticket.estado }}
+            </span>
+            <button class="ticket__detail" type="button">Ver detalles ›</button>
+          </div>
+        </article>
+      }
+    </section>
+
+    <footer class="plane-tickets__footer">
+      <span>Mostrando {{ from() }}-{{ to() }} de {{ client()?.ticketsComprados!.length }} tickets</span>
+      <nav class="plane-tickets__pagination" aria-label="Paginación de tickets">
+        <button type="button" aria-label="Página anterior" (click)="changePage(page() - 1)">‹</button>
+        @for (_number of pageNumbers(); track _number) {
+          <button type="button" [class.plane-tickets__page--active]="_number === page()" (click)="changePage(_number)">{{ _number }}</button>
+        }
+        <button type="button" aria-label="Página siguiente" (click)="changePage(page() + 1)">›</button>
+      </nav>
+    </footer>
+  } @else {
+    <div class="plane-tickets__empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" /></svg>
+      <h2>Aún no tienes tickets de vuelos</h2>
+      <p>Cuando reserves un vuelo, aparecerá aquí con toda su información.</p>
+    </div>
+  }
+</div>
