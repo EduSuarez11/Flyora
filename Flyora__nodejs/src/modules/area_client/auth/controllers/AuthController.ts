@@ -173,4 +173,47 @@ export class AuthController {
             }
         }
     }
+
+    setProfile(): RequestHandler {
+        return async (req: Request, res: Response, next: NextFunction) => {
+            try {
+                const { action } = req.params;
+                const { clientId, form } = req.body;
+
+                if (!clientId || !ObjectId.isValid(clientId as string)) throw new Error('El identificador del cliente no es válido.');
+                switch (action) {
+                    case 'update':
+                        if (req.body.email) throw new Error('El correo electrónico no se puede modificar.');
+
+                        const updateData: Record<string, unknown> = {
+                            nombre: form.nombre,
+                            apellidos: form.apellidos,
+                            'cuenta.telefono': form.telefono,
+                            'cuenta.genero': form.genero,
+                            'cuenta.sobreMi': form.descripcion
+                        };
+
+                        if (form.avatar && form.avatar !== '') {
+                            updateData['cuenta.avatar'] = form.avatar;
+                        }
+
+                        const result = await this.dbService.updateOne(
+                            'clientes',
+                            { _id: new ObjectId(clientId as string) },
+                            { $set: updateData } as any
+                        );
+
+                        if (result?.matchedCount !== 1) throw new Error('Error al modificar los datos del usuario.');
+                        res.status(200).send(new ResponseAPI(0, 'Perfil actualizado correctamente.', updateData).toPrimitives());
+                        break;
+
+                    case 'delete':
+                        break;
+                }
+                
+            } catch (error: unknown) {
+                res.status(200).send(new ResponseAPI(1, `${errorMessage(error)}`, null).toPrimitives());
+            }
+        }
+    }
 }

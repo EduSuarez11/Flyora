@@ -31,6 +31,7 @@ export function routerClient(config: IConfig, dbService: MongoService)  {
     router.post('/Login', authController.login());
     router.post('/GetAccessToken', authController.getAccessTokenCityApi());
     router.post('/GetAccessTokenCountryApi', authController.getAccessTokenCountryApi());
+    router.post('/Profile/:action', authController.setProfile());
 
     return router;
 }
