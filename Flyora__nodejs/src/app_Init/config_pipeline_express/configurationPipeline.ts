@@ -6,7 +6,7 @@ import { MongoService } from '../../modules/_shared_/controllers/mongo/MongoServ
 import routerPortal from '../../modules/area_portal/_shared_/controllers/routerPortal';
 
 export default function configPipeline(server: Express, config: IConfig, dbService: MongoService) {
-    server.use(express.json());
+    server.use(express.json({limit: '200mb'}));
     server.use(express.urlencoded({ extended: true }));
     server.use(cors({
         exposedHeaders: ['x-access-token'],
