@@ -127,6 +127,12 @@
   height: 14px;
 }
 
+button.profile__avatar-badge {
+  padding: 0;
+  border: 3px solid #fff;
+  cursor: pointer;
+}
+
 .profile__name {
   margin: 0;
   font-size: 1.375rem;

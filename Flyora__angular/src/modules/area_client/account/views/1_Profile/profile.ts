@@ -3,6 +3,7 @@ import { StorageGlobal } from '../../../../_shared_/controllers/services/Storage
 import { IClient } from '../../../../_shared_/models/IClient';
 import { environment } from '../../../../../environments/environment.development';
 import { DatePipe } from '@angular/common';
+import { ModalEditProfile } from './modal_edit_profile/modal-edit-profile';
 
 interface MenuItem {
   label: string;
@@ -33,7 +34,7 @@ interface Actividad {
 }
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, ModalEditProfile],
   selector: 'app-profile',
   styleUrl: './profile.css',
   templateUrl: './profile.html',
