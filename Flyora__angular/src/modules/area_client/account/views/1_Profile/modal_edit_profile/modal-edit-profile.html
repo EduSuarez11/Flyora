@@ -1,0 +1,116 @@
+<div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editProfileModalLabel">Editar perfil</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <form method="post" [formRoot]="editForm">
+        <div class="modal-body edit-profile">
+          <div class="edit-profile__row">
+            <div class="edit-profile__field">
+              <label class="edit-profile__label" for="edit-nombre">Nombre</label>
+              <input class="form-control" id="edit-nombre" type="text" [formField]="editForm.nombre" />
+              @if (editForm.nombre().touched() && editForm.nombre().invalid()) {
+                <div class="edit-profile__error">
+                  @for (error of editForm.nombre().errors(); track error) {
+                    <p>{{ error.message }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="edit-profile__field">
+              <label class="edit-profile__label" for="edit-apellidos">Apellidos</label>
+              <input class="form-control" id="edit-apellidos" type="text" [formField]="editForm.apellidos" />
+              @if (editForm.apellidos().touched() && editForm.apellidos().invalid()) {
+                <div class="edit-profile__error">
+                  @for (error of editForm.apellidos().errors(); track error) {
+                    <p>{{ error.message }}</p>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="edit-profile__row">
+            <div class="edit-profile__field">
+              <label class="edit-profile__label" for="edit-email">Correo electrónico</label>
+              <input class="form-control" id="edit-email" type="text" [value]="client()?.cuenta.email" disabled />
+            </div>
+
+            <div class="edit-profile__field">
+              <label class="edit-profile__label" for="edit-genero">Género</label>
+              <select class="form-select" id="edit-genero" [formField]="editForm.genero">
+                <option value="">Selecciona una opción</option>
+                @for (genre of genres; track genre) {
+                  <option [value]="genre === 'Sin específicar' ? 'Sin especificar' : genre">{{ genre }}</option>
+                }
+              </select>
+              @if (editForm.genero().touched() && editForm.genero().invalid()) {
+                <div class="edit-profile__error">
+                  @for (error of editForm.genero().errors(); track error) {
+                    <p>{{ error.message }}</p>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="edit-profile__row">
+            <div class="edit-profile__field">
+              <label class="edit-profile__label" for="edit-imagen">Imagen de la cuenta</label>
+              <div class="edit-profile__images">
+                <div class="edit-profile__image">
+                  <span>Actual</span>
+                  <img [src]="currentImage()" alt="Imagen actual del perfil" />
+                </div>
+                <div class="edit-profile__image">
+                  <span>Nueva</span>
+                  @if (editForm.avatar().value()) {
+                    <img [src]="editForm.avatar().value()" alt="Vista previa de la nueva imagen" />
+                  } @else {
+                    <span class="edit-profile__placeholder">Sin seleccionar</span>
+                  }
+                </div>
+              </div>
+              <input class="form-control" id="edit-imagen" type="file" accept="image/*" (change)="onImageSelected($event)" />
+            </div>
+
+            <div class="edit-profile__field">
+              <label class="edit-profile__label" for="edit-telefono">Teléfono</label>
+              <input class="form-control" id="edit-telefono" type="text" [formField]="editForm.telefono" placeholder="+34 958 123 456" />
+              @if (editForm.telefono().touched() && editForm.telefono().invalid()) {
+                <div class="edit-profile__error">
+                  @for (error of editForm.telefono().errors(); track error) {
+                    <p>{{ error.message }}</p>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="edit-profile__row">
+            <div class="edit-profile__field">
+              <label class="edit-profile__label" for="edit-descripcion">Descripción</label>
+              <textarea class="form-control" id="edit-descripcion" rows="4" [formField]="editForm.descripcion"></textarea>
+              @if (editForm.descripcion().touched() && editForm.descripcion().invalid()) {
+                <div class="edit-profile__error">
+                  @for (error of editForm.descripcion().errors(); track error) {
+                    <p>{{ error.message }}</p>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="editForm().invalid()" data-bs-dismiss="modal">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

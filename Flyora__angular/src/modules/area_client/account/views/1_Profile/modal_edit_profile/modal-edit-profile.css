@@ -1,0 +1,104 @@
+:host {
+  --primary: #6366f1;
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.modal-content {
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.modal-header {
+  background: var(--primary);
+  color: #fff;
+  flex: none;
+}
+
+.modal-header .btn-close {
+  filter: invert(1);
+}
+
+.modal-body.edit-profile {
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.edit-profile__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.edit-profile__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.edit-profile__label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #374151;
+}
+
+.edit-profile__images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.edit-profile__image {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.edit-profile__image span {
+  font-size: 0.6875rem;
+  color: #6b7280;
+}
+
+.edit-profile__image img {
+  width: 50%;
+  height: 110px;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  object-fit: cover;
+  background: #f9fafb;
+}
+
+.edit-profile__placeholder {
+  display: grid;
+  place-items: center;
+  width: 50%;
+  height: 110px;
+  border: 1px dashed #e5e7eb;
+  border-radius: 0.75rem;
+  color: #9ca3af;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.edit-profile__error {
+  color: #ef4444;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+
+.edit-profile__error p {
+  margin: 0;
+}
+
+.modal-footer {
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .edit-profile__row { grid-template-columns: 1fr; }
+}
