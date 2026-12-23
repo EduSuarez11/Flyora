@@ -5,13 +5,12 @@ import { map } from 'rxjs';
 import { StorageGlobal } from '../../../../_shared_/controllers/services/StorageGlobal';
 import { IClient } from '../../../../_shared_/models/IClient';
 import { IAchievement } from '../../models/IAchievement';
-import { DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 
-type AchievementStatus = 'achieved' | 'inProgress' | 'locked';
 
 interface IAchievementView {
   achievement: IAchievement;
-  status: AchievementStatus;
+  status: string;
   level: number;
   unlockedPoints: number;
   nextLevelPoints: number;
@@ -24,8 +23,14 @@ interface ILevelTier {
   minLevels: number;
 }
 
+interface IRecentActivity {
+  titulo: string;
+  fecha: number;
+  nivel: number;
+}
+
 @Component({
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, DatePipe],
   selector: 'app-achievements',
   styleUrl: './achievements.css',
   templateUrl: './achievements.html',
@@ -71,7 +76,7 @@ export class Achievements {
       const currentValue: number = isRuleta ? this.client()?.cuenta.ruleta?.tiradasRuleta || 0 : level;
       const progress: number = objective > 0 ? Math.min(100, Math.round((currentValue / objective) * 100)) : 0;
 
-      let status: AchievementStatus = 'locked';
+      let status: string = 'locked';
       if (level >= this.maxLevels) {
         status = 'achieved';
       } else if (level > 0 || currentValue > 0) {
@@ -136,7 +141,26 @@ export class Achievements {
     return Math.min(100, Math.round(((this.totalUnlockedLevels() - previous) / (next.minLevels - previous)) * 100));
   });
 
-  starsFor(level: number): number[] {
+  recentActivity: Signal<IRecentActivity[]> = computed<IRecentActivity[]>(() => {
+    const activity: IRecentActivity[] = [];
+
+    for (const achievement of this.client()?.misLogros || []) {
+      for (const level of achievement?.nivelesDesbloqueados ?? []) {
+        if (!Number.isFinite(level?.fechaDesbloqueo as number)) continue;
+        
+        activity.push({
+          titulo: String(achievement?.titulo ?? achievement?.codigo ?? 'Logro'),
+          fecha: level?.fechaDesbloqueo as number,
+          nivel: Number(level?.nivel ?? 1)
+        });
+      }
+    }
+
+    const _now: number = Date.now();
+    return activity.sort((a: IRecentActivity, b: IRecentActivity) => Math.abs(_now - a.fecha) - Math.abs(_now - b.fecha)).slice(0, 2);
+  });
+
+  starsFor(): number[] {
     return Array.from({ length: this.maxLevels }, (_, indice: number) => indice);
   }
 

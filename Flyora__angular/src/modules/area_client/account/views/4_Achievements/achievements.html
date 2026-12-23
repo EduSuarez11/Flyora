@@ -52,17 +52,18 @@
           [class.achievements__filter--active]="activeFilter() === filtro"
           type="button"
           (click)="changeFilter(filtro)"
-        >{{ filtro }} ⌄</button>
+        >{{ filtro }}</button>
       }
     </div>
   </div>
 
+  @if (visibleAchievements().length > 0) {
   <div class="achievements__grid">
     @for (item of visibleAchievements(); track item.achievement.codigo) {
       <article class="achievement">
         <div class="achievement__stars-line" aria-label="Nivel {{ item.level }} de {{ maxLevels }}">
           <span class="achievement__stars-line-rule"></span>
-          @for (estrella of starsFor(item.level); track estrella) {
+          @for (estrella of starsFor(); track estrella) {
             <svg class="achievement__star" [class.achievement__star--active]="estrella < item.level" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3z" />
             </svg>
@@ -106,6 +107,13 @@
       </article>
     }
   </div>
+  } @else {
+    <div class="achievements__empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 6 20.9l1.2-6.9-5-4.8 6.9-.9L12 2z" /></svg>
+      <h2>No hay logros en esta categoría</h2>
+      <p>Prueba con otro filtro o sigue explorando Flyora para desbloquear nuevos logros.</p>
+    </div>
+  }
 
   <div class="achievements__bottom">
     <section class="achievements__general">
@@ -123,15 +131,21 @@
         <h2 class="achievements__section-title">Actividad reciente</h2>
         <a class="achievements__link" href="#">Ver todo ›</a>
       </header>
-      <div class="achievements__activity-item">
-        <span class="achievements__activity-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" /></svg>
-        </span>
-        <div>
-          <p>Has conseguido el logro <strong>"Amante de los hoteles"</strong></p>
-          <small>15/12/2026</small>
-        </div>
-      </div>
+      @if (recentActivity().length > 0) {
+        @for (activity of recentActivity(); track activity.titulo + activity.fecha) {
+          <div class="achievements__activity-item">
+            <!-- <span class="achievements__activity-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" /></svg>
+            </span> -->
+            <div>
+              <p>Has conseguido el nivel {{ activity.nivel }} del logro <strong>"{{ activity.titulo }}"</strong></p>
+              <small>{{ activity.fecha | date:'dd/MM/yyyy' }}</small>
+            </div>
+          </div>
+        }
+      } @else {
+        <p class="achievements__activity-empty">Aún no tienes actividad reciente. Cuando desbloquees un logro aparecerá aquí.</p>
+      }
     </section>
   </div>
 </div>
