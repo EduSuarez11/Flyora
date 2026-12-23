@@ -2,6 +2,7 @@ import { Component, computed, inject, signal, Signal, WritableSignal } from '@an
 import { StorageGlobal } from '../../../../_shared_/controllers/services/StorageGlobal';
 import { IClient } from '../../../../_shared_/models/IClient';
 import { FilterAccount } from '../accountSearchFilter/filter-account/filter-account';
+import { ModalInfoHotel } from './modal_info_hotel/modal-info-hotel';
 import { environment } from '../../../../../environments/environment.development';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
@@ -9,7 +10,7 @@ import { map } from 'rxjs';
 import { DatePipe } from '@angular/common';
 
 @Component({
-  imports: [FilterAccount, DatePipe],
+  imports: [FilterAccount, DatePipe, ModalInfoHotel],
   selector: 'app-hotels-booked',
   styleUrl: './hotels-booked.css',
   templateUrl: './hotels-booked.html',
@@ -76,6 +77,12 @@ export class HotelsBooked {
   hotelsVisible: Signal<any[]> = computed<any[]>(() => this.hotelsFiltered().slice(this.minHotel(), this.maxHotel()));
   from: Signal<number> = computed<number>(() => this.minHotel() + 1);
   to: Signal<number> = computed<number>(() => Math.min(this.maxHotel(), this.hotelsFiltered().length));
+
+  selectedHotel: WritableSignal<any | null> = signal<any | null>(null);
+
+  openDetails(hotel: any) {
+    this.selectedHotel.set(hotel);
+  }
 
   changeTab(tab: string): void {
     this.activeTab.set(tab);
