@@ -2,9 +2,12 @@ import express, { Express, Router } from 'express';
 import { IConfig } from '../../../_shared_/models/interfaces/IConfig';
 import { AuthController } from '../../auth/controllers/AuthController';
 import { MongoService } from '../../../_shared_/controllers/mongo/MongoService';
+import { AchievementController } from '../../achievements/controllers/AchievementController';
 
 export function routerClient(config: IConfig, dbService: MongoService)  {
     const router: Router = express.Router();
+
+    const achievementController = new AchievementController(dbService);
 
     const authController = new AuthController(dbService, 
         {
@@ -32,6 +35,7 @@ export function routerClient(config: IConfig, dbService: MongoService)  {
     router.post('/GetAccessToken', authController.getAccessTokenCityApi());
     router.post('/GetAccessTokenCountryApi', authController.getAccessTokenCountryApi());
     router.post('/Profile/:action', authController.setProfile());
+    router.get('/Achievements/GetAllAchievements', achievementController.getAllAchievements());
 
     return router;
 }
