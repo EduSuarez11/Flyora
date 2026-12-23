@@ -16,4 +16,8 @@ export class AuthService {
     requestToSetProfile(action: string, body: any): Observable<IResponseAPI> {
         return this.http.post<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_CLIENT}/Profile/${action}`, body);
     }
+
+    requestToGetAllAchievements(): Observable<IResponseAPI> {
+        return this.http.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_CLIENT}/Achievements/GetAllAchievements`);
+    }
 }
