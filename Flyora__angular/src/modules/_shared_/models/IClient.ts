@@ -9,4 +9,5 @@ export interface IClient {
     opiniones?: Array<any>;
     favoritos?: Array<any>;
     hotelesReservados: Array<any>;
+    misLogros: Array<any>;
 }

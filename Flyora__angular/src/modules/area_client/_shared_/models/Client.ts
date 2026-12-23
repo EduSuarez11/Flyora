@@ -8,12 +8,14 @@ export class Client {
     nombre: string;
     apellidos: string;
     cuenta: Account;
-    ticketsComprados: unknown[];
-    opiniones: unknown[];
-    favoritos: unknown[];
+    ticketsComprados: Array<any>;
+    opiniones: Array<any>;
+    favoritos: Array<any>;
+    hotelesReservados: Array<any>;
+    misLogros: Array<any>;
 
     constructor(datosCliente: IClient) {
-        const { nombre, apellidos, cuenta, _id, ticketsComprados = [], opiniones = [], favoritos } = datosCliente;
+        const { nombre, apellidos, cuenta, _id, ticketsComprados = [], opiniones = [], favoritos = [], hotelesReservados, misLogros  } = datosCliente;
         this._id = _id || new ObjectId().toString();
         this.nombre = String(nombre || '').trim();
         this.apellidos = String(apellidos || '').trim();
@@ -21,6 +23,8 @@ export class Client {
         this.ticketsComprados = ticketsComprados || [];
         this.opiniones = opiniones || [];
         this.favoritos = favoritos || [];
+        this.hotelesReservados = hotelesReservados || [];
+        this.misLogros = misLogros || [];
     }
 
     static fromPrimitives(datosCliente: IClient): Client {
@@ -35,7 +39,9 @@ export class Client {
             cuenta: this.cuenta.toPrimitives(),
             ticketsComprados: this.ticketsComprados,
             opiniones: this.opiniones,
-            favoritos: this.favoritos
+            favoritos: this.favoritos,
+            hotelesReservados: this.hotelesReservados,
+            misLogros: this.misLogros
         };
     }
 }
