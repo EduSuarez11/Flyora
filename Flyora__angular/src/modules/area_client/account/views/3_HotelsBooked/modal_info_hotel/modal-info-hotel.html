@@ -1,0 +1,72 @@
+<div class="modal fade" id="infoHotelModal" tabindex="-1" aria-labelledby="infoHotelModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="infoHotelModalLabel">Detalles de la reserva</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        @if (hotel() !== null) {
+          <div class="info-hotel">
+            <div class="info-hotel__image" [style.background-image]="'url(' + `${imageBaseUrl}${hotel()?.images[0].path}` + ')'">
+              <span class="info-hotel__status">{{ hotel()?.status }}</span>
+            </div>
+
+            <div class="info-hotel__head">
+              <div>
+                <h2 class="info-hotel__title">{{ hotel()?.name.content }}</h2>
+                <p class="info-hotel__place">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                  {{ hotel()?.city.content }}, {{ hotel()?.country }}
+                </p>
+                <div class="info-hotel__stars" aria-label="{{ numberOfStars.length}} estrellas">
+                  @for (star of numberOfStars; track star) {
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3z" /></svg>
+                  }
+                </div>
+              </div>
+              <span class="info-hotel__code">Reserva #{{ hotel()?.code }}</span>
+            </div>
+
+            <p class="info-hotel__description">{{ hotel()?.description?.content }}</p>
+
+            <div class="info-hotel__grid">
+              <div class="info-hotel__block">
+                <h3>Estancia</h3>
+                <p><small>Entrada</small><strong>{{ hotel()?.checkIn | date:'dd/MM/yyyy' }}</strong></p>
+                <p><small>Salida</small><strong>{{ hotel()?.checkOut | date:'dd/MM/yyyy' }}</strong></p>
+                <p><small>Duración</small><strong>{{ noches() }} noche(s)</strong></p>
+              </div>
+
+              <div class="info-hotel__block">
+                <h3>Habitación</h3>
+                <p><small>Tipo</small><strong>{{ hotel()?.room.name }} ({{ hotel()?.room.code }})</strong></p>
+                <p><small>Ocupación</small><strong>{{ hotel()?.room.adults }} adulto(s), {{ hotel()?.room.children }} niño(s)</strong></p>
+                <p><small>Descuento</small><strong>{{ hotel()?.room.discount }}%</strong></p>
+              </div>
+
+              <div class="info-hotel__block info-hotel__block--price">
+                <h3>Precio</h3>
+                <p><small>Precio habitación</small><strong>{{ hotel()?.room.price | number:'1.2-2' }} {{ hotel()?.currency }}</strong></p>
+                <p class="info-hotel__total"><small>Total pagado</small><strong>{{ hotel()?.totalPrice | number:'1.2-2' }} {{ hotel()?.currency }}</strong></p>
+              </div>
+            </div>
+
+            <div class="info-hotel__location">
+              <h3>Dirección</h3>
+              <p>{{ hotel()?.address.content }}</p>
+              @if (latitud() !== '' && longitud() !== '') {
+                <a [href]="urlGoogleMaps()" target="_blank" rel="noopener">Ver ubicación en Google Maps ↗</a>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
