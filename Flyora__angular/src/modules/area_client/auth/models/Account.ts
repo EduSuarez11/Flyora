@@ -13,8 +13,13 @@ export class Account {
     puntos: number;
     esMayorEdad: boolean;
     condicionesTerminos: boolean;
+    ruleta: {
+        puntosAcumulados: number;
+        puntosTotales: number;
+        tiradasRuleta: number;
+    }
 
-    constructor({ email, password, fechaCreacion, avatar = '', telefono = '', tipoCuenta, cuentaActivada = false, puntos = 0, genero = 'Sin especificar', sobreMi = '', esMayorEdad, condicionesTerminos }: IAccount) {
+    constructor({ email, password, fechaCreacion, avatar = '', telefono = '', tipoCuenta, cuentaActivada = false, puntos = 0, genero = 'Sin especificar', sobreMi = '', esMayorEdad, condicionesTerminos, ruleta }: IAccount) {
         this.email = email;//new Email(email).value;
         this.password = password;
         this.genero = genero
@@ -27,10 +32,11 @@ export class Account {
         this.puntos = puntos;
         this.esMayorEdad = esMayorEdad;
         this.condicionesTerminos = condicionesTerminos;
+        this.ruleta = ruleta;
     }
 
-    static fromPrimitives({ email, password, fechaCreacion, avatar, telefono, genero, sobreMi, tipoCuenta, cuentaActivada, puntos, esMayorEdad, condicionesTerminos }: IAccount): Account {
-        return new Account({ email, password, fechaCreacion, avatar, telefono, genero, sobreMi, tipoCuenta, cuentaActivada, puntos, esMayorEdad, condicionesTerminos });
+    static fromPrimitives({ email, password, fechaCreacion, avatar, telefono, genero, sobreMi, tipoCuenta, cuentaActivada, puntos, esMayorEdad, condicionesTerminos, ruleta }: IAccount): Account {
+        return new Account({ email, password, fechaCreacion, avatar, telefono, genero, sobreMi, tipoCuenta, cuentaActivada, puntos, esMayorEdad, condicionesTerminos, ruleta });
     }
 
     toPrimitives(): Required<IAccount> {
@@ -46,7 +52,8 @@ export class Account {
             cuentaActivada: this.cuentaActivada,
             puntos: this.puntos,
             esMayorEdad: this.esMayorEdad,
-            condicionesTerminos: this.condicionesTerminos
+            condicionesTerminos: this.condicionesTerminos,
+            ruleta: this.ruleta
         };
     }
 }
