@@ -1,0 +1,108 @@
+:host {
+  --primary: #6366f1;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.modal-content {
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.modal-header {
+  background: var(--primary);
+  color: #fff;
+}
+
+.modal-header .btn-close {
+  filter: invert(1);
+}
+
+.all-activities {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.all-activities__item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.all-activities__medal {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #cd7f32;
+  color: #fff;
+}
+
+.all-activities__medal svg {
+  width: 20px;
+  height: 20px;
+}
+
+.all-activities__medal--level-1 {
+  background: #cd7f32;
+}
+
+.all-activities__medal--level-2 {
+  background: #c0c0c0;
+  color: #374151;
+}
+
+.all-activities__medal--level-3 {
+  background: #ffd700;
+  color: #78350f;
+}
+
+.all-activities__info p {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.all-activities__info small {
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+.all-activities__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.all-activities__empty svg {
+  width: 34px;
+  height: 34px;
+  color: var(--primary);
+}
+
+.all-activities__empty h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.all-activities__empty p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}

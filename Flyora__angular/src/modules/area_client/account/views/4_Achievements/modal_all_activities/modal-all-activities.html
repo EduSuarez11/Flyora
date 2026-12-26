@@ -1,0 +1,41 @@
+<div class="modal fade" id="allActivitiesModal" tabindex="-1" aria-labelledby="allActivitiesModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="allActivitiesModalLabel">Actividad reciente ({{ activities().length }})</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        @if (activities().length > 0) {
+          <ul class="all-activities">
+            @for (activity of activities(); track activity.titulo + activity.fecha) {
+              <li class="all-activities__item">
+                <span class="all-activities__medal" [class]="['all-activities__medal', 'all-activities__medal--level-' + activity.nivel]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="12" cy="15" r="5" />
+                    <path d="m8 11-2-7h5l2 7M16 11l2-7h-5" />
+                  </svg>
+                </span>
+                <div class="all-activities__info">
+                  <p>Has conseguido el nivel {{ activity.nivel }} del logro <strong>"{{ activity.titulo }}"</strong></p>
+                  <small>{{ activity.fecha | date:'dd/MM/yyyy HH:mm' }}</small>
+                </div>
+              </li>
+            }
+          </ul>
+        } @else {
+          <div class="all-activities__empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 6 20.9l1.2-6.9-5-4.8 6.9-.9L12 2z" /></svg>
+            <h2>Aún no has desbloqueado ningún logro</h2>
+            <p>Cuando consigas un nuevo logro, aparecerá aquí con su fecha y nivel.</p>
+          </div>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
