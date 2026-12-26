@@ -17,9 +17,12 @@ export class FetchExternalService {
     private readonly hotelBedsBookingUrl: string;
     private readonly countryApiUrl: string;
     private readonly keyCountryApi: string;
+    private readonly flightApiUrl: string;
+    private readonly keyFlightApi: string;
 
     readonly cityApiTarget: IMicroserviceTarget;
     readonly countryApiTarget: IMicroserviceTarget;
+    readonly flightApiTarget: IMicroserviceTarget;
 
     constructor(config: IFetchExternalServiceConfig) {
         this.cityApiUrl = config.urlCityApi || '';
@@ -30,6 +33,8 @@ export class FetchExternalService {
         this.hotelBedsBookingUrl = config.hotelBedsBookingUrl || '';
         this.countryApiUrl = config.urlCountryApi || '';
         this.keyCountryApi = config.keyCountryApi || '';
+        this.flightApiUrl = config.urlFlightApi || '';
+        this.keyFlightApi = config.keyFlightApi || '';
 
         this.cityApiTarget = {
             url: this.cityApiUrl,
@@ -46,6 +51,15 @@ export class FetchExternalService {
             auth: {
                 clientId: config.clientIdCountryApi || '',
                 clientSecret: config.clientSecretCountryApi || ''
+            }
+        };
+
+        this.flightApiTarget = {
+            url: this.flightApiUrl,
+            path: this.keyFlightApi,
+            auth: {
+                clientId: config.clientIdFlightApi || '',
+                clientSecret: config.clientSecretFlightApi || ''
             }
         };
     }
@@ -84,6 +98,14 @@ export class FetchExternalService {
 
     async getAllCountries(accessToken?: string): Promise<IResponseAPI> {
         return await this.requestToMicroserviceCityCountry({ url: `${this.countryApiUrl}${this.keyCountryApi}/AllCountries`, method: 'GET', accessToken });
+    }
+
+    async getAllFlights(accessToken?: string): Promise<IResponseAPI> {
+        return await this.requestToMicroserviceCityCountry({ url: `${this.flightApiUrl}${this.keyFlightApi}/AllFlights`, method: 'GET', accessToken });
+    }
+
+    async getCheapestFlights(accessToken?: string): Promise<IResponseAPI> {
+        return await this.requestToMicroserviceCityCountry({ url: `${this.flightApiUrl}${this.keyFlightApi}/GetCheapestFlights`, method: 'GET', accessToken });
     }
 
     private async requestToHotelBeds(options: IRequestOptions): Promise<IResponseAPI> {
