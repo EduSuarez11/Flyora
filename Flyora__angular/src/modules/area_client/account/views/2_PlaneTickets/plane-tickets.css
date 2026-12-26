@@ -183,6 +183,24 @@
   color: #1d4ed8;
 }
 
+.ticket__status--expired {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.ticket__price {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.ticket__leg + .ticket__leg {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--line);
+}
+
 .ticket__detail {
   width: 100%;
   padding: 0.45rem 0.6rem;
