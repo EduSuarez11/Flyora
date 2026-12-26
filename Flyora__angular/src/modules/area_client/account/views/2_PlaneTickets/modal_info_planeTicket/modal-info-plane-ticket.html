@@ -1,0 +1,89 @@
+<div class="modal fade" id="infoPlaneTicketModal" tabindex="-1" aria-labelledby="infoPlaneTicketModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="infoPlaneTicketModalLabel">Detalles del ticket</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        @if (ticket() !== null) {
+          <div class="info-ticket">
+            <div class="info-ticket__image" [style.background-image]="'url(' + ticket()?.imagen.url + ')'">
+              <span class="info-ticket__status" [class.info-ticket__status--expired]="ticket()?.estado === 'Caducado'">
+                {{ ticket()?.estado }}
+              </span>
+            </div>
+
+            <div class="info-ticket__head">
+              <div>
+                <h2 class="info-ticket__title">
+                  {{ ticket()?.vuelos[0].aeropuerto_salida.ciudad }} → {{ ticket()?.vuelos[0].aeropuerto_llegada.ciudad }}
+                </h2>
+                <p class="info-ticket__meta">
+                  {{ ticket()?.tipo }} · {{ ticket()?.numero_escalas }} escala(s) · Duración total {{ formatDuration(ticket()?.duracion_total) }}
+                </p>
+              </div>
+              <div class="info-ticket__price">
+                <small>Precio total</small>
+                <strong>{{ ticket()?.precio | number:'1.2-2' }} {{ ticket()?.moneda }}</strong>
+              </div>
+            </div>
+
+            @for (vuelo of ticket()?.vuelos; track $index; let primero = $first) {
+              <section class="info-ticket__leg">
+                <h3>{{ primero ? 'Ida' : 'Vuelta' }}</h3>
+                <div class="info-ticket__leg-head">
+                  <span>{{ vuelo.aerolinea.nombre }} ({{ vuelo.aerolinea.iataCode }})</span>
+                  <span>{{ vuelo.avion }} · {{ vuelo.clase_viaje }}</span>
+                </div>
+
+                <div class="info-ticket__route">
+                  <div>
+                    <strong>{{ vuelo.aeropuerto_salida.hora | date:'dd/MM/yyyy HH:mm' }}</strong>
+                    <p>{{ vuelo.aeropuerto_salida.id }} · {{ vuelo.aeropuerto_salida.ciudad }}</p>
+                    <small>{{ vuelo.aeropuerto_salida.nombre }}</small>
+                  </div>
+                  <div class="info-ticket__route-line" aria-hidden="true">
+                    <span></span>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z" /></svg>
+                    <span></span>
+                    <small>{{ formatDuration(vuelo.duracion) }}</small>
+                  </div>
+                  <div>
+                    <strong>{{ vuelo.aeropuerto_llegada.hora | date:'dd/MM/yyyy HH:mm' }}</strong>
+                    <p>{{ vuelo.aeropuerto_llegada.id }} · {{ vuelo.aeropuerto_llegada.ciudad }}</p>
+                    <small>{{ vuelo.aeropuerto_llegada.nombre }}</small>
+                  </div>
+                </div>
+
+                @if (vuelo.extensiones?.length > 0) {
+                  <ul class="info-ticket__extras">
+                    @for (extension of vuelo.extensiones; track extension) {
+                      <li>{{ extension }}</li>
+                    }
+                  </ul>
+                }
+              </section>
+            }
+
+            @if (ticket()?.escalas?.length > 0) {
+              <section class="info-ticket__scales">
+                <h3>Escalas</h3>
+                @for (escala of ticket()?.escalas; track $index) {
+                  <p>{{ escala.nombre }} ({{ escala.id }}) · {{ formatDuration(escala.duracion) }}</p>
+                }
+              </section>
+            }
+
+            <p class="info-ticket__created">Fecha de compra: {{ ticket()?.fechaCompraTicket | date:'dd/MM/yyyy HH:mm' }}</p>
+          </div>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
