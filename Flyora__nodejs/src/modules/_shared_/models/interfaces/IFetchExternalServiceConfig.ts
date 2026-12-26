@@ -11,4 +11,8 @@ export interface IFetchExternalServiceConfig {
     clientSecretCityApi?: string | undefined;
     clientIdCountryApi?: string | undefined;
     clientSecretCountryApi?: string | undefined;
+    urlFlightApi?: string | undefined;
+    keyFlightApi?: string | undefined;
+    clientIdFlightApi?: string | undefined;
+    clientSecretFlightApi?: string | undefined;
 }

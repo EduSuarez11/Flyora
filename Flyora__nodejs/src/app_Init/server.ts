@@ -26,7 +26,11 @@ const configuration:IConfig = {
     hotelsBedsSecretKey: process.env.HOTELBEDS_SECRET_KEY,
     hotelBedsBookingUrl: process.env.URL_HOTELBEDS_BOOKING_API,
     urlCountryApi: process.env.URL_COUNTRY_API,
-    keyCountryApi: process.env.KEY_COUNTRY_API
+    keyCountryApi: process.env.KEY_COUNTRY_API,
+    urlFlightApi: process.env.URL_FLIGHT_API,
+    keyFlightApi: process.env.KEY_FLIGHT_API,
+    clientIdFlightApi: process.env.CLIENT_FLIGHT_ID,
+    clientSecretFlightApi: process.env.CLIENT_FLIGHT_SECRET
 }
 
 const server: Express = express();

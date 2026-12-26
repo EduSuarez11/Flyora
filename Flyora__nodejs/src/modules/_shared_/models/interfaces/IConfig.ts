@@ -20,4 +20,8 @@ export interface IConfig {
     hotelBedsBookingUrl: string | undefined;
     urlCountryApi: string | undefined;
     keyCountryApi: string | undefined;
+    urlFlightApi: string | undefined;
+    keyFlightApi: string | undefined;
+    clientIdFlightApi: string | undefined;
+    clientSecretFlightApi: string | undefined;
 }
