@@ -6,6 +6,7 @@ import { StorageGlobal } from '../../../../_shared_/controllers/services/Storage
 import { IClient } from '../../../../_shared_/models/IClient';
 import { IAchievement } from '../../models/IAchievement';
 import { DatePipe, DecimalPipe } from '@angular/common';
+import { ModalAllActivities } from './modal_all_activities/modal-all-activities';
 
 
 interface IAchievementView {
@@ -23,14 +24,32 @@ interface ILevelTier {
   minLevels: number;
 }
 
-interface IRecentActivity {
+export interface IRecentActivity {
   titulo: string;
   fecha: number;
   nivel: number;
 }
 
+export function collectAchievementsActivity(client: IClient | null): IRecentActivity[] {
+  const activity: IRecentActivity[] = [];
+
+  for (const achievement of client?.misLogros || []) {
+    for (const level of achievement?.nivelesDesbloqueados ?? []) {
+      if (!Number.isFinite(level?.fechaDesbloqueo as number)) continue;
+
+      activity.push({
+        titulo: String(achievement?.titulo ?? achievement?.codigo ?? 'Logro'),
+        fecha: level?.fechaDesbloqueo as number,
+        nivel: Number(level?.nivel ?? 1)
+      });
+    }
+  }
+
+  return activity;
+}
+
 @Component({
-  imports: [DecimalPipe, DatePipe],
+  imports: [DecimalPipe, DatePipe, ModalAllActivities],
   selector: 'app-achievements',
   styleUrl: './achievements.css',
   templateUrl: './achievements.html',
@@ -142,23 +161,15 @@ export class Achievements {
   });
 
   recentActivity: Signal<IRecentActivity[]> = computed<IRecentActivity[]>(() => {
-    const activity: IRecentActivity[] = [];
-
-    for (const achievement of this.client()?.misLogros || []) {
-      for (const level of achievement?.nivelesDesbloqueados ?? []) {
-        if (!Number.isFinite(level?.fechaDesbloqueo as number)) continue;
-        
-        activity.push({
-          titulo: String(achievement?.titulo ?? achievement?.codigo ?? 'Logro'),
-          fecha: level?.fechaDesbloqueo as number,
-          nivel: Number(level?.nivel ?? 1)
-        });
-      }
-    }
-
-    const _now: number = Date.now();
-    return activity.sort((a: IRecentActivity, b: IRecentActivity) => Math.abs(_now - a.fecha) - Math.abs(_now - b.fecha)).slice(0, 2);
+    const now: number = Date.now();
+    return collectAchievementsActivity(this.client())
+      .sort((a: IRecentActivity, b: IRecentActivity) => Math.abs(now - a.fecha) - Math.abs(now - b.fecha))
+      .slice(0, 2);
   });
+
+  allActivity: Signal<IRecentActivity[]> = computed<IRecentActivity[]>(() =>
+    collectAchievementsActivity(this.client()).sort((a: IRecentActivity, b: IRecentActivity) => b.fecha - a.fecha)
+  );
 
   starsFor(): number[] {
     return Array.from({ length: this.maxLevels }, (_, indice: number) => indice);

@@ -129,7 +129,7 @@
     <section class="achievements__activity">
       <header class="achievements__activity-head">
         <h2 class="achievements__section-title">Actividad reciente</h2>
-        <a class="achievements__link" href="#">Ver todo ›</a>
+        <a class="achievements__link" role="button" data-bs-toggle="modal" data-bs-target="#allActivitiesModal">Ver todo ›</a>
       </header>
       @if (recentActivity().length > 0) {
         @for (activity of recentActivity(); track activity.titulo + activity.fecha) {
@@ -148,4 +148,6 @@
       }
     </section>
   </div>
+
+  <app-modal-all-activities [activities]="allActivity()" />
 </div>
