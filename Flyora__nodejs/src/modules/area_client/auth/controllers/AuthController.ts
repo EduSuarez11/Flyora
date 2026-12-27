@@ -174,6 +174,21 @@ export class AuthController {
         }
     }
 
+    getAccessTokenFlightApi(): RequestHandler {
+        return async (req: Request, res: Response, next: NextFunction) => {
+            try {
+                const { code, message, data } = await this.fetchExternalService.getAccessToken(req.body, this.fetchExternalService.flightApiTarget);
+
+                if (code !== 0) throw new Error(message);
+
+                res.status(200).send(new ResponseAPI(0, 'Token de acceso obtenido.', { accessToken: data.accessToken }).toPrimitives());
+            } catch (error: unknown) {
+                console.log(error)
+                res.status(200).send(new ResponseAPI(3, errorMessage(error), null).toPrimitives());
+            }
+        }
+    }
+
     setProfile(): RequestHandler {
         return async (req: Request, res: Response, next: NextFunction) => {
             try {

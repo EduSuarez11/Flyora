@@ -13,4 +13,8 @@ export interface IAuthConfig {
     clientSecretCityApi: string;
     clientIdCountryApi: string;
     clientSecretCountryApi: string;
+    urlFlightApi: string;
+    keyFlightApi: string;
+    clientIdFlightApi: string;
+    clientSecretFlightApi: string;
 }
