@@ -15,6 +15,10 @@ yarn-error.log
 # Opencode
 AGENTS.md
 MEMORY.md
+*.opencode
+*.agents
+*.claude
+skills-lock.json
 
 # IDEs and editors
 .idea/
