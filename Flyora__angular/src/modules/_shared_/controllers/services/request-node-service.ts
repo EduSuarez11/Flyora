@@ -17,8 +17,16 @@ export class RequestNodeService {
         return this.httpClient.post<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_CLIENT}/${direction_microservice}`, {request: 'accessToken'});
     }
 
+    GetLimitCountries(token: string): Observable<IResponseAPI> {
+        return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/GetLimitCountries`, { headers: {'Authorization': `Bearer ${token}`}} );
+    }
+
     GetAllCountries(token: string): Observable<IResponseAPI> {
-        return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/getAllCountries`, { headers: {'Authorization': `Bearer ${token}`}} );
+        return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/GetAllCountries`, { headers: {'Authorization': `Bearer ${token}`}} );
+    }
+
+    GetFlightsMoreCheap(token: string): Observable<IResponseAPI> {
+        return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/FlightAPI/GetCheapestFlights`, { headers: {'Authorization': `Bearer ${token}`}} );
     }
 
     GetHotelByCountry(countryParam: string): Observable<IResponseAPI> {
