@@ -100,6 +100,10 @@ export class FetchExternalService {
         return await this.requestToMicroserviceCityCountry({ url: `${this.countryApiUrl}${this.keyCountryApi}/AllCountries`, method: 'GET', accessToken });
     }
 
+    async getLimitCountries(accessToken?: string): Promise<IResponseAPI> {
+        return await this.requestToMicroserviceCityCountry({ url: `${this.countryApiUrl}${this.keyCountryApi}/LimitCountries`, method: 'GET', accessToken });
+    }
+
     async getAllFlights(accessToken?: string): Promise<IResponseAPI> {
         return await this.requestToMicroserviceCityCountry({ url: `${this.flightApiUrl}${this.keyFlightApi}/AllFlights`, method: 'GET', accessToken });
     }
