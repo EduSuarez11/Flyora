@@ -24,7 +24,11 @@ export function routerClient(config: IConfig, dbService: MongoService)  {
             clientIdCityApi: config.clientIdCityApi as string,
             clientSecretCityApi: config.clientSecretCityApi as string,
             clientIdCountryApi: config.clientIdCountryApi as string,
-            clientSecretCountryApi: config.clientSecretCountryApi as string
+            clientSecretCountryApi: config.clientSecretCountryApi as string,
+            urlFlightApi: config.urlFlightApi as string,
+            keyFlightApi: config.keyFlightApi as string,
+            clientIdFlightApi: config.clientIdFlightApi as string,
+            clientSecretFlightApi: config.clientSecretFlightApi as string
         },
         
     )
@@ -34,6 +38,7 @@ export function routerClient(config: IConfig, dbService: MongoService)  {
     router.post('/Login', authController.login());
     router.post('/GetAccessToken', authController.getAccessTokenCityApi());
     router.post('/GetAccessTokenCountryApi', authController.getAccessTokenCountryApi());
+    router.post('/GetAccessTokenFlightApi', authController.getAccessTokenFlightApi());
     router.post('/Profile/:action', authController.setProfile());
     router.get('/Achievements/GetAllAchievements', achievementController.getAllAchievements());
 
