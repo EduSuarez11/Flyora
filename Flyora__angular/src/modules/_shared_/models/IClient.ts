@@ -10,4 +10,5 @@ export interface IClient {
     favoritos?: Array<any>;
     hotelesReservados: Array<any>;
     misLogros: Array<any>;
+    misCuponesDescuento: Array<any>;
 }

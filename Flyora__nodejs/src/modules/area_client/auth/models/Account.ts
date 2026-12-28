@@ -1,3 +1,16 @@
+export interface IRuletaHistoryItem {
+    premio: string;
+    fechaTirada: number;
+}
+
+export interface IRuleta {
+    puntosAcumulados: number;
+    puntosTotales: number;
+    tiradasRuleta: number;
+    historial: IRuletaHistoryItem[];
+    fechaUltimaTirada: number;
+}
+
 export interface IAccount {
     email: string;
     password: string | null;
@@ -6,9 +19,9 @@ export interface IAccount {
     telefono?: string | undefined;
     tipoCuenta: string;
     cuentaActivada?: boolean | undefined;
-    puntos?: number | undefined;
     esMayorEdad: boolean;
     condicionesTerminos: boolean;
+    ruleta: IRuleta;
 }
 
 export class Account {
@@ -19,11 +32,11 @@ export class Account {
     avatar: string;
     telefono: string;
     tipoCuenta: string;
-    puntos: number;
     esMayorEdad: boolean;
     condicionesTerminos: boolean;
+    ruleta: IRuleta;
 
-    constructor({ email, password, fechaCreacion, avatar = '', telefono = '', tipoCuenta, cuentaActivada = false, puntos = 0, esMayorEdad, condicionesTerminos }: IAccount) {
+    constructor({ email, password, fechaCreacion, avatar = '', telefono = '', tipoCuenta, cuentaActivada = false, esMayorEdad, condicionesTerminos, ruleta }: IAccount) {
         this.email = email;//new Email(email).value;
         this.password = password;
         this.fechaCreacion = fechaCreacion || Date.now();
@@ -31,13 +44,19 @@ export class Account {
         this.avatar = String(avatar ?? '').trim();
         this.telefono = String(telefono ?? '').trim();
         this.tipoCuenta = tipoCuenta?.toLowerCase();
-        this.puntos = puntos;
         this.esMayorEdad = esMayorEdad;
         this.condicionesTerminos = condicionesTerminos;
+        this.ruleta = {
+            puntosAcumulados: ruleta?.puntosAcumulados ?? 0,
+            puntosTotales: ruleta?.puntosTotales ?? 0,
+            tiradasRuleta: ruleta?.tiradasRuleta ?? 0,
+            historial: Array.isArray(ruleta?.historial) ? ruleta.historial : [],
+            fechaUltimaTirada: ruleta?.fechaUltimaTirada ?? 0
+        };
     }
     //hay q diferenciar entre la devolucion de la cuenta con passwrod o sin ella hasehada
-    static fromPrimitives({ email, password, fechaCreacion, avatar, telefono, tipoCuenta, cuentaActivada, puntos, esMayorEdad, condicionesTerminos }: IAccount): Account {
-        return new Account({ email, password, fechaCreacion, avatar, telefono, tipoCuenta, cuentaActivada, puntos, esMayorEdad, condicionesTerminos });
+    static fromPrimitives({ email, password, fechaCreacion, avatar, telefono, tipoCuenta, cuentaActivada, esMayorEdad, condicionesTerminos, ruleta }: IAccount): Account {
+        return new Account({ email, password, fechaCreacion, avatar, telefono, tipoCuenta, cuentaActivada, esMayorEdad, condicionesTerminos, ruleta });
     }
 
     toPrimitives(): Required<IAccount> {
@@ -49,9 +68,9 @@ export class Account {
             telefono: this.telefono,
             tipoCuenta: this.tipoCuenta,
             cuentaActivada: this.cuentaActivada,
-            puntos: this.puntos,
             esMayorEdad: this.esMayorEdad,
-            condicionesTerminos: this.condicionesTerminos
+            condicionesTerminos: this.condicionesTerminos,
+            ruleta: this.ruleta
         };
     }
 }

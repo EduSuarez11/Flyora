@@ -8,15 +8,21 @@ export interface IAccount {
     telefono?: string | undefined;
     tipoCuenta: string;
     cuentaActivada?: boolean | undefined;
-    puntos?: number | undefined;
     esMayorEdad: boolean;
     condicionesTerminos: boolean;
     ruleta: IRuleta;
 }
 
 
-interface IRuleta {
+export interface IRuletaHistoryItem {
+    premio: string;
+    fechaTirada: number;
+}
+
+export interface IRuleta {
     puntosAcumulados: number;
     puntosTotales: number;
     tiradasRuleta: number;
+    historial: IRuletaHistoryItem[];
+    fechaUltimaTirada: number;
 }

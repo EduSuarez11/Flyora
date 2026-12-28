@@ -10,16 +10,11 @@ export class Account {
     telefono: string;
     sobreMi: string;
     tipoCuenta: string;
-    puntos: number;
     esMayorEdad: boolean;
     condicionesTerminos: boolean;
-    ruleta: {
-        puntosAcumulados: number;
-        puntosTotales: number;
-        tiradasRuleta: number;
-    }
+    ruleta: IAccount['ruleta'];
 
-    constructor({ email, password, fechaCreacion, avatar = '', telefono = '', tipoCuenta, cuentaActivada = false, puntos = 0, genero = 'Sin especificar', sobreMi = '', esMayorEdad, condicionesTerminos, ruleta }: IAccount) {
+    constructor({ email, password, fechaCreacion, avatar = '', telefono = '', tipoCuenta, cuentaActivada = false, genero = 'Sin especificar', sobreMi = '', esMayorEdad, condicionesTerminos, ruleta }: IAccount) {
         this.email = email;//new Email(email).value;
         this.password = password;
         this.genero = genero
@@ -29,14 +24,19 @@ export class Account {
         this.sobreMi = sobreMi;
         this.telefono = String(telefono ?? '').trim();
         this.tipoCuenta = tipoCuenta?.toLowerCase();
-        this.puntos = puntos;
         this.esMayorEdad = esMayorEdad;
         this.condicionesTerminos = condicionesTerminos;
-        this.ruleta = ruleta;
+        this.ruleta = {
+            puntosAcumulados: ruleta?.puntosAcumulados ?? 0,
+            puntosTotales: ruleta?.puntosTotales ?? 0,
+            tiradasRuleta: ruleta?.tiradasRuleta ?? 0,
+            historial: ruleta?.historial ?? [],
+            fechaUltimaTirada: ruleta?.fechaUltimaTirada ?? 0
+        };
     }
 
-    static fromPrimitives({ email, password, fechaCreacion, avatar, telefono, genero, sobreMi, tipoCuenta, cuentaActivada, puntos, esMayorEdad, condicionesTerminos, ruleta }: IAccount): Account {
-        return new Account({ email, password, fechaCreacion, avatar, telefono, genero, sobreMi, tipoCuenta, cuentaActivada, puntos, esMayorEdad, condicionesTerminos, ruleta });
+    static fromPrimitives({ email, password, fechaCreacion, avatar, telefono, genero, sobreMi, tipoCuenta, cuentaActivada, esMayorEdad, condicionesTerminos, ruleta }: IAccount): Account {
+        return new Account({ email, password, fechaCreacion, avatar, telefono, genero, sobreMi, tipoCuenta, cuentaActivada, esMayorEdad, condicionesTerminos, ruleta });
     }
 
     toPrimitives(): Required<IAccount> {
@@ -50,7 +50,6 @@ export class Account {
             sobreMi: this.sobreMi,
             tipoCuenta: this.tipoCuenta,
             cuentaActivada: this.cuentaActivada,
-            puntos: this.puntos,
             esMayorEdad: this.esMayorEdad,
             condicionesTerminos: this.condicionesTerminos,
             ruleta: this.ruleta
