@@ -82,7 +82,12 @@ export class Login {
           this.storeGlobal.SetDataClient(data.client);
           this.storeGlobal.SetTokens({ accessToken: data.accessToken, refreshToken: data.refreshToken });
           field().reset();
-          this.router.navigate(['/']);
+          const returnUrl: string | null = this.routeActivate.snapshot.queryParamMap.get('returnUrl');
+          if (returnUrl && returnUrl.startsWith('/') && !returnUrl.startsWith('//')) {
+            this.router.navigateByUrl(returnUrl);
+          } else {
+            this.router.navigate(['/']);
+          }
           return null;
         } else {
           return { kind: 'RegisterErrorAPI', message }
