@@ -208,4 +208,8 @@ export class Home implements OnInit {
     this.router.navigate(['/Portal/FlightSearch']);
   }
 
+  goToRoulette(): void {
+    this.router.navigate(['/Portal/Roulette']);
+  }
+
 }
