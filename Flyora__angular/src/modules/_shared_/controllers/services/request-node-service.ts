@@ -41,4 +41,12 @@ export class RequestNodeService {
         return this.httpClient.post<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/HotelBedsAPI/getRoomsByCode`, body);
     }
 
+    GetAllPrizes(): Observable<IResponseAPI> {
+        return this.httpClient.get<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/roulette/getAllPrizes`);
+    }
+
+    ThrowRoulette(token: string): Observable<IResponseAPI> {
+        return this.httpClient.post<IResponseAPI>(`${environment.API_URL}${environment.API_BASE_PORTAL}/roulette/throwRoulette`, {}, { headers: {'Authorization': `Bearer ${token}`} } );
+    }
+
 }
