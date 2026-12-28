@@ -1,0 +1,110 @@
+<div class="roulette">
+  <div class="roulette__container">
+    <header class="roulette__header">
+      <div class="roulette__intro">
+        <p class="roulette__eyebrow">Premios Flyora</p>
+        <h1 class="roulette__title">Gira la ruleta y suma puntos</h1>
+        <p class="roulette__subtitle">Tienes 1 tirada al día. Consigue puntos para tus próximos viajes o un cupón de descuento del 10 %.</p>
+      </div>
+      <div class="roulette__balance">
+        <small>Tus puntos</small>
+        <strong>{{ client()?.cuenta.ruleta?.puntosAcumulados ?? 0 }}</strong>
+        <small class="roulette__balance-total">Total histórico: {{ client()?.cuenta.ruleta?.puntosTotales ?? 0 }}</small>
+      </div>
+    </header>
+
+    <div class="roulette__grid">
+      <section class="roulette__stage" aria-label="Ruleta de premios">
+        <div class="roulette__stage-head">
+          <h2 class="roulette__stage-title">La ruleta</h2>
+          <span class="roulette__daily">1 tirada al día</span>
+        </div>
+
+        <div class="roulette__wheel-area">
+          <div class="roulette__pointer" aria-hidden="true"></div>
+          <div
+            #wheel
+            class="roulette__wheel"
+            [class.roulette__wheel--spinning]="isSpinning()"
+            [style.background]="wheelGradient()"
+            [style.transform]="'rotate(' + rotationDeg() + 'deg)'"
+            (transitionend)="onSpinEnd($event)"
+            role="img"
+            [attr.aria-label]="'Ruleta con ' + prizes().length + ' premios'"
+          >
+            @for (prize of prizes(); track prize._id) {
+              <span class="roulette__segment-label" [style.transform]="segmentTransform($index)" [style.color]="prize.textColor">{{ prize.shortLabel }}</span>
+            }
+            <div class="roulette__hub">
+              <strong>Flyora</strong>
+              <small>Premios</small>
+            </div>
+          </div>
+        </div>
+
+        <button class="roulette__spin-button" type="button" [disabled]="isSpinning() || nextSpinDate() !== null" (click)="spin()">
+          @if (nextSpinDate()) {
+            Ya has girado hoy
+          } @else if (isSpinning()) {
+            Girando...
+          } @else {
+            Girar ruleta
+          }
+        </button>
+        @if (nextSpinDate(); as nextDate) {
+          <p class="roulette__next">Próxima tirada: {{ nextDate | date:'dd/MM/yyyy HH:mm':'UTC' }} (UTC)</p>
+        }
+        @if (errorMessage()) {
+          <p class="roulette__error" role="alert">{{ errorMessage() }}</p>
+        }
+        <p class="roulette__hint">Inicia sesión para guardar tus premios y consultar tu tirada diaria.</p>
+      </section>
+
+      <aside class="roulette__panel" aria-label="Visualizador de premios">
+        <section class="roulette__card roulette__card--result" aria-live="polite">
+          <p class="roulette__card-eyebrow">Tu último premio</p>
+          @if (lastPrize(); as wonPrize) {
+            <div class="roulette__result">
+              <span class="roulette__result-swatch" [style.background-color]="wonPrize.color"></span>
+              <div class="roulette__result-info">
+                <strong>{{ wonPrize.label }}</strong>
+                <small>Premio obtenido en tu última tirada</small>
+              </div>
+            </div>
+          } @else {
+            <p class="roulette__empty">Todavía no has girado la ruleta.</p>
+          }
+        </section>
+
+        <section class="roulette__card">
+          <p class="roulette__card-eyebrow">Premios disponibles</p>
+          <ul class="roulette__prizes">
+            @for (prize of prizes(); track prize._id) {
+              <li class="roulette__prize" [class.roulette__prize--won]="lastPrize()?.label === prize.label">
+                <span class="roulette__prize-swatch" [style.background-color]="prize.color"></span>
+                <span>{{ prize.label }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="roulette__card">
+          <p class="roulette__card-eyebrow">Historial de tiradas</p>
+          @if (ruletaHistorial().length > 0) {
+            <ul class="roulette__history">
+              @for (item of ruletaHistorial(); track item.fechaTirada) {
+                <li class="roulette__history-item">
+                  <span class="roulette__history-dot" [style.background-color]="prizeColor(item.premio)"></span>
+                  <span class="roulette__history-prize">{{ item.premio }}</span>
+                  <small>{{ item.fechaTirada | date:'dd/MM/yyyy HH:mm':'UTC' }}</small>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="roulette__empty">Aún no hay tiradas en tu historial.</p>
+          }
+        </section>
+      </aside>
+    </div>
+  </div>
+</div>
