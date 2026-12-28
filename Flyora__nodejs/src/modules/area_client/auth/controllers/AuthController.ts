@@ -7,6 +7,7 @@ import { ObjectId } from "mongodb";
 import { ResponseAPI } from "../../../_shared_/models/ResponseAPI";
 import { errorMessage } from "../../../_shared_/models/Errors";
 import { Client } from "../../_shared_/models/Client";
+import { IRuleta } from "../models/Account";
 import { RecaptchaService } from "./services/RecaptchaService";
 import { MailjetService } from "../../../_shared_/controllers/services/MailjetService";
 import { JwtPayload } from "jsonwebtoken";
@@ -82,6 +83,13 @@ export class AuthController {
                 if (!bodyResponseRecaptcha.tokenProperties.valid) throw new Error('Token inválido');
 
                 const hashPassword = this.passwordService.hashSyncPassword(password);
+                const initialRuleta: IRuleta = {
+                    puntosAcumulados: 0,
+                    puntosTotales: 0,
+                    tiradasRuleta: 0,
+                    historial: [],
+                    fechaUltimaTirada: 0
+                };
                 const client = new Client(
                     {
                         _id: '',
@@ -93,7 +101,8 @@ export class AuthController {
                             fechaCreacion: Date.now(),
                             tipoCuenta: 'email',
                             esMayorEdad: ageAndConditions,
-                            condicionesTerminos: ageAndConditions
+                            condicionesTerminos: ageAndConditions,
+                            ruleta: initialRuleta
                         },
                         favoritos: []
                     }
