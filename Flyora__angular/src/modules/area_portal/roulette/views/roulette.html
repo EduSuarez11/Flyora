@@ -63,11 +63,11 @@
       <aside class="roulette__panel" aria-label="Visualizador de premios">
         <section class="roulette__card roulette__card--result" aria-live="polite">
           <p class="roulette__card-eyebrow">Tu último premio</p>
-          @if (lastPrize(); as wonPrize) {
+          @if (lastPrize()) {
             <div class="roulette__result">
-              <span class="roulette__result-swatch" [style.background-color]="wonPrize.color"></span>
+              <span class="roulette__result-swatch" [style.background-color]="lastPrize()?.color"></span>
               <div class="roulette__result-info">
-                <strong>{{ wonPrize.label }}</strong>
+                <strong>{{ lastPrize()?.label }}</strong>
                 <small>Premio obtenido en tu última tirada</small>
               </div>
             </div>
@@ -80,7 +80,7 @@
           <p class="roulette__card-eyebrow">Premios disponibles</p>
           <ul class="roulette__prizes">
             @for (prize of prizes(); track prize._id) {
-              <li class="roulette__prize" [class.roulette__prize--won]="lastPrize()?.label === prize.label">
+              <li class="roulette__prize" [class.roulette__prize--won]="lastPrize()?._id === prize._id">
                 <span class="roulette__prize-swatch" [style.background-color]="prize.color"></span>
                 <span>{{ prize.label }}</span>
               </li>
@@ -94,7 +94,7 @@
             <ul class="roulette__history">
               @for (item of ruletaHistorial(); track item.fechaTirada) {
                 <li class="roulette__history-item">
-                  <span class="roulette__history-dot" [style.background-color]="prizeColor(item.premio)"></span>
+                  <span class="roulette__history-dot" [style.background-color]="prizeColor(item._id)"></span>
                   <span class="roulette__history-prize">{{ item.premio }}</span>
                   <small>{{ item.fechaTirada | date:'dd/MM/yyyy HH:mm':'UTC' }}</small>
                 </li>

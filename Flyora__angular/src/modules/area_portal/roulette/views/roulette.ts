@@ -42,7 +42,7 @@ export class Roulette {
   );
   lastPrize: Signal<IRoulettePrize | null> = computed<IRoulettePrize | null>(() => {
     const latest: IRuletaHistoryItem | undefined = this.ruletaHistorial()[0];
-    return latest ? this.prizes().find((prize: IRoulettePrize) => prize.label === latest.premio) ?? null : null;
+    return latest ? this.prizes().find((prize: IRoulettePrize) => prize._id === latest._id) ?? null : null;
   });
 
   isSpinning: WritableSignal<boolean> = signal<boolean>(false);
@@ -58,8 +58,8 @@ export class Roulette {
     return `rotate(${angle}deg) translateY(-106px) rotate(${-angle}deg)`;
   }
 
-  prizeColor(premio: string): string {
-    return this.prizes().find((prize: IRoulettePrize) => prize.label === premio)?.color ?? '#6366F1';
+  prizeColor(idPrize: string): string {
+    return this.prizes().find((prize: IRoulettePrize) => prize._id === idPrize)?.color ?? '#6366F1';
   }
 
   async spin(): Promise<void> {
@@ -111,6 +111,7 @@ export class Roulette {
         ...currentClient.cuenta,
         ruleta: result.ruleta ?? {
           ...currentClient.cuenta.ruleta,
+          historial: [...currentClient.cuenta.ruleta.historial, result.historial],
           fechaUltimaTirada: Number(result.fechaUltimaTirada ?? Date.now())
         }
       },
