@@ -1,0 +1,36 @@
+<div class="modal fade modal-info-prizes" id="allPrizesModal" tabindex="-1" aria-labelledby="allPrizesModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="allPrizesModalLabel">Todos los premios ({{ prizes().length }})</h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        @if (prizes().length > 0) {
+          <ul class="modal-info-prizes__list">
+            @for (prize of prizes(); track prize._id) {
+              <li class="modal-info-prizes__item" [class.modal-info-prizes__item--won]="prize._id === wonPrizeId()">
+                <span class="modal-info-prizes__swatch" [style.background-color]="prize.color"></span>
+                <div class="modal-info-prizes__info">
+                  <strong>{{ prize.label }}</strong>
+                  @if (prize._id === wonPrizeId()) {
+                    <small>Tu último premio</small>
+                  } @else {
+                    <small>{{ prize.shortLabel }}</small>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="modal-info-prizes__empty">No hay premios disponibles en este momento.</p>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="modal-info-prizes__close" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

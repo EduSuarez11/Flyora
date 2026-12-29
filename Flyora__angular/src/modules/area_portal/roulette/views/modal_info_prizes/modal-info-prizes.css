@@ -1,0 +1,121 @@
+:host {
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --accent: #22d3ee;
+  --surface: #1f2937;
+  --header: #172033;
+  --background: #111827;
+  --line: #374151;
+  --text-secondary: #9ca3af;
+}
+
+.modal-info-prizes .modal-content {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: #f9fafb;
+}
+
+.modal-info-prizes .modal-header,
+.modal-info-prizes .modal-footer {
+  border-color: var(--line);
+}
+
+.modal-info-prizes .modal-header {
+  background: var(--header);
+  border-radius: 1rem 1rem 0 0;
+}
+
+.modal-info-prizes .modal-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.modal-info-prizes__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modal-info-prizes__item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background: var(--background);
+}
+
+.modal-info-prizes__item--won {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35);
+}
+
+.modal-info-prizes__swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.modal-info-prizes__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.modal-info-prizes__info strong {
+  color: #f9fafb;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.modal-info-prizes__item--won .modal-info-prizes__info strong {
+  color: var(--accent);
+}
+
+.modal-info-prizes__info small {
+  color: var(--text-secondary);
+  font-size: 0.6875rem;
+}
+
+.modal-info-prizes__item--won .modal-info-prizes__info small {
+  color: var(--accent);
+}
+
+.modal-info-prizes__empty {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.modal-info-prizes__close {
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-info-prizes__close:hover {
+  background: var(--primary-hover);
+}
+
+@media (max-width: 768px) {
+  .modal-info-prizes__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .modal-info-prizes__list { grid-template-columns: 1fr; }
+}
