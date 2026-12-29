@@ -103,9 +103,9 @@ export class RouletteController {
                     },
                     $push: {
                         'cuenta.ruleta.historial': {
-                            $each: [{ premio: selectedPrize.label, fechaTirada: now }],
+                            $each: [{ premio: selectedPrize.label, fechaTirada: now, _id: selectedPrize._id }],
                             $position: 0,
-                            $slice: 3
+                            $slice: 25
                         }
                     }
                 };
@@ -143,7 +143,8 @@ export class RouletteController {
                     fechaUltimaTirada: now,
                     nextSpinDate,
                     ruleta: refreshed?.cuenta?.ruleta ?? null,
-                    misCuponesDescuento: refreshed?.misCuponesDescuento ?? []
+                    misCuponesDescuento: refreshed?.misCuponesDescuento ?? [],
+                    historial: { premio: selectedPrize.label, fechaTirada: now, _id: selectedPrize._id }
                 }).toPrimitives());
             } catch (error: unknown) {
                 res.status(200).send(new ResponseAPI(1, `${errorMessage(error)}`, null).toPrimitives());
