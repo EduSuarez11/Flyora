@@ -79,13 +79,16 @@
         <section class="roulette__card">
           <p class="roulette__card-eyebrow">Premios disponibles</p>
           <ul class="roulette__prizes">
-            @for (prize of prizes(); track prize._id) {
+            @for (prize of visiblePrizes(); track prize._id) {
               <li class="roulette__prize" [class.roulette__prize--won]="lastPrize()?._id === prize._id">
                 <span class="roulette__prize-swatch" [style.background-color]="prize.color"></span>
                 <span>{{ prize.label }}</span>
               </li>
             }
           </ul>
+          <div class="roulette__prizes-footer">
+            <button class="roulette__all-prizes" type="button" data-bs-toggle="modal" data-bs-target="#allPrizesModal">Ver todos los premios</button>
+          </div>
         </section>
 
         <section class="roulette__card">
@@ -108,3 +111,5 @@
     </div>
   </div>
 </div>
+
+<app-modal-info-prizes [prizes]="prizes()" [wonPrizeId]="wonPrizeId()" />

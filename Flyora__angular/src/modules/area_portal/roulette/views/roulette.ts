@@ -9,9 +9,10 @@ import { IClient } from '../../../_shared_/models/IClient';
 import { IRuletaHistoryItem } from '../../../area_client/_shared_/models/IAccount';
 import { IRoulettePrize, IRouletteThrowResult } from '../models/IRoulettePrize';
 import { buildWheelGradient, getNextSpinDate } from '../models/roulette-data';
+import { ModalInfoPrizes } from './modal_info_prizes/modal-info-prizes';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, ModalInfoPrizes],
   selector: 'app-roulette',
   styleUrl: './roulette.css',
   templateUrl: './roulette.html',
@@ -44,6 +45,8 @@ export class Roulette {
     const latest: IRuletaHistoryItem | undefined = this.ruletaHistorial()[0];
     return latest ? this.prizes().find((prize: IRoulettePrize) => prize._id === latest._id) ?? null : null;
   });
+  visiblePrizes: Signal<IRoulettePrize[]> = computed<IRoulettePrize[]>(() => this.prizes().slice(0, 3));
+  wonPrizeId: Signal<string> = computed<string>(() => this.lastPrize()?._id ?? '');
 
   isSpinning: WritableSignal<boolean> = signal<boolean>(false);
   rotationDeg: WritableSignal<number> = signal<number>(0);

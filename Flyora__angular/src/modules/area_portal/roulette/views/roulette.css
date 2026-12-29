@@ -362,6 +362,34 @@
   height: 12px;
 }
 
+.roulette__prizes-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}
+
+.roulette__all-prizes {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  border-radius: 0.5rem;
+  background: rgba(34, 211, 238, 0.08);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.roulette__all-prizes:hover {
+  background: rgba(34, 211, 238, 0.18);
+}
+
+.roulette__all-prizes:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .roulette__history-item {
   justify-content: space-between;
 }
