@@ -1,4 +1,4 @@
-import { IRuleta } from '../../../area_client/_shared_/models/IAccount';
+import { IRuleta, IRuletaHistoryItem } from '../../../area_client/_shared_/models/IAccount';
 
 export interface IRoulettePrize {
     _id: string;
@@ -23,4 +23,5 @@ export interface IRouletteThrowResult {
     nextSpinDate?: number;
     ruleta?: IRuleta | null;
     misCuponesDescuento?: Array<any>;
+    historial: IRuletaHistoryItem;
 }

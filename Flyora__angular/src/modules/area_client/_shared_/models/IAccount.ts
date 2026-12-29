@@ -15,6 +15,7 @@ export interface IAccount {
 
 
 export interface IRuletaHistoryItem {
+    _id: string;
     premio: string;
     fechaTirada: number;
 }
